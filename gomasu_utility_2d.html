@@ -18,7 +18,7 @@
   <fieldset><legend>Board</legend><label>Columns <input type="number" id="cols" min="1" max="40" value="10"></label><label>Rows <input type="number" id="rows" min="1" max="40" value="6"></label><label><input type="checkbox" id="grid" checked> Show</label><label><input type="checkbox" id="gravity"> Gravity</label></fieldset>
   <fieldset><legend>Piece</legend><button id="bRot" title="R or right-click">Rotate</button><button id="bFlip" title="F">Flip</button><button id="bDup" title="Ctrl+D">Duplicate</button><button id="bDel" title="Delete">Delete</button><button id="bUndo" title="Ctrl+Z">Undo</button><button id="bRedo" title="Ctrl+Y">Redo</button><button id="bNew">Clear</button></fieldset>
   <fieldset><legend>Style</legend><label>Colours <select id="colours"><option value="original">Original</option><option value="poster">Poster</option><option value="sorbet">Sorbet</option><option value="ocean">Ocean</option><option value="forest">Forest</option><option value="neon">Neon</option><option value="pencil">Pencil sketch</option></select></label><label>Background <select id="bg"><option value="white">White</option><option value="paper" selected>Paper</option><option value="night">Night</option><option value="dark">Dark gray</option><option value="none">Transparent</option></select></label><label><input type="checkbox" id="faces" checked> Faces</label><label><input type="checkbox" id="letters" checked> Letters</label><label><input type="checkbox" id="tilt"> 3D view</label></fieldset>
-  <fieldset><legend>Save</legend><label>Name <input type="text" id="name" value="fig_001"></label><label>Shape <select id="shape"><option value="fit">Fit</option><option value="1">Square</option><option value="0.5625">Portrait 9:16</option><option value="1.7778">Wide 16:9</option></select></label><label>Cell <input type="number" id="px" min="20" max="300" value="120"> px</label><button id="bPng" class="main" title="Ctrl+S">Save image</button><button id="bJson">Save project</button><button id="bOpen">Open project</button></fieldset>
+  <fieldset><legend>Save</legend><label>Name <input type="text" id="name" value="fig_001"></label><label>Shape <select id="shape"><option value="fit">Fit</option><option value="1">Square</option><option value="0.5625">Portrait 9:16</option><option value="1.7778">Wide 16:9</option></select></label><label>Cell <input type="number" id="px" min="20" max="300" value="120"> px</label><button id="bPng" class="main" title="Download one PNG without changing the filename. (Ctrl+S)">Save image</button><button id="bStep" title="Download one PNG and advance the filename.">Save step</button><button id="bJson" title="Save the editable composition as JSON.">Save project</button><button id="bOpen" title="Open a saved JSON project.">Open project</button></fieldset>
   <input type="file" id="file" accept=".json" hidden>
 </header>
 <div id="pool" aria-label="Pieces. Drag one onto the board, or tap to add it."></div>
@@ -35,7 +35,7 @@
 </ol>
 <div class="notes">
 <div><h2>Shortcuts</h2><dl><dt><kbd>R</kbd> or right-click</dt><dd>rotate</dd><dt><kbd>F</kbd></dt><dd>flip</dd><dt><kbd>Delete</kbd></dt><dd>remove, or drag the piece off the board</dd><dt><kbd>Arrows</kbd></dt><dd>nudge one square</dd><dt><kbd>Ctrl / ⌘</kbd> <kbd>D</kbd></dt><dd>duplicate</dd><dt><kbd>Ctrl / ⌘</kbd> <kbd>Z</kbd> / <kbd>Y</kbd></dt><dd>undo / redo</dd><dt><kbd>Ctrl / ⌘</kbd> <kbd>S</kbd></dt><dd>save image</dd></dl></div>
-<div><h2>Making a how-to</h2><p>Give each illustration a different filename before saving. Use <b>Save image</b> for the PNG and <b>Save project</b> if you want to edit it later. The <b>Pencil sketch</b> colours suit printed guides.</p></div>
+<div><h2>Making a how-to</h2><p>Start with a name such as fig_001. After each move, click Save step. It downloads only a PNG (fig_001.png, fig_002.png, fig_003.png, …) and automatically advances the filename.</p><p>When the sequence is finished, give the completed composition its own name and click Save project once to keep an editable JSON file. There is no need to save a project for every image.</p><p>Pencil sketch colours suit printed guides.</p></div>
 <div><h2>Share your work</h2><p><b>Save image</b> exports a PNG. <b>Save project</b> keeps the editable layout as JSON; use <b>Open project</b> to reopen it later or on another computer. Your last layout is saved only in this browser.</p></div>
 </div>
 </section>
@@ -506,14 +506,21 @@ function download(name, blob) {
   setTimeout(() => URL.revokeObjectURL(a.href), 60000);
 }
 let exporting = false;
-async function savePicture() {
+async function savePicture(advance = false) {
   if (drag || exporting) return false;
   exporting = true;
-  const name = fileName();
+  const rawName = $('name').value, name = fileName();
   try {
     const png = await picture();
     download(name + '.png', png);
-    say('Downloaded ' + name + '.png', name + '.png をダウンロードしました。');
+    if (advance && $('name').value === rawName) {
+      const next = nextStepName(name);
+      $('name').value = next;
+      keep();
+      say('Downloaded ' + name + '.png · Next: ' + next + '.png', name + '.png を保存しました。次は ' + next + '.png');
+    } else {
+      say('Downloaded ' + name + '.png', name + '.png をダウンロードしました。');
+    }
     return true;
   } catch (e) {
     say('Could not save: ' + e.message, '保存できませんでした：' + Pento.error(e));
@@ -536,7 +543,13 @@ function open(text) {
   thumbnails();
   commit();
 }
+// A step is a PNG only; projects are saved independently.
+function nextStepName(name) {
+  const m = /^(.*?)(\d+)$/.exec(name);
+  return m ? m[1] + String(+m[2] + 1).padStart(m[2].length, '0') : name + '_002';
+}
 $('bPng').onclick = () => savePicture();
+$('bStep').onclick = () => savePicture(true);
 $('bJson').onclick = () => download(fileName() + '.json', new Blob([data()], {type:'application/json'}));
 $('bOpen').onclick = () => $('file').click();
 $('file').onchange = async e => {

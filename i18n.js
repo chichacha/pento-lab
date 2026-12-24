@@ -179,9 +179,16 @@
   "Choose colours, background and shape, then press Save image.": "配色、背景、画像の形を選んで「画像を保存」を押そう。",
   "save image": "画像を保存",
   "Drag to spin the view and scroll to zoom, then press Save image.": "ドラッグで視点を回転、スクロールで拡大・縮小。「画像を保存」で書き出します。",
-  "Give each illustration a different filename before saving. Use": "イラストごとに違うファイル名を入力しましょう。",
-  "for the PNG and": "でPNG画像を、",
-  "if you want to edit it later. The": "であとから編集できるデータを保存します。"
+  "Save step": "ステップ保存",
+  "Download one PNG without changing the filename.": "PNG画像を1枚保存します。ファイル名は変わりません。",
+  "Download one PNG and advance the filename.": "PNG画像を1枚保存し、ファイル名の番号を1つ進めます。",
+  "Save the editable composition as JSON.": "編集できる作品データをJSONで保存します。",
+  "Open a saved JSON project.": "保存したJSONの作品データを開きます。",
+  "When the sequence is finished, give the completed composition its own name and click Save project once to keep an editable JSON file. There is no need to save a project for every image.": "手順のイラストがすべて完成したら、作品の名前をつけて「作品データを保存」を一度押すと、編集用のJSONファイルを保存できます。画像ごとに作品データを保存する必要はありません。",
+  "Pencil sketch colours suit printed guides.": "鉛筆スケッチの配色は印刷用の説明図にぴったりです。",
+  "Start with a name such as fig_001. After each move, click Save step. It downloads only a PNG (fig_001.png, fig_002.png, fig_003.png, …) and automatically advances the filename.": "名前を fig_001 などにして、1手ずつ「ステップ保存」を押します。PNG画像だけが保存され（fig_001.png、fig_002.png、fig_003.png…）、ファイル名の番号が自動で進みます。",
+  "Start with a name such as step_001. After each move, click Save step. It downloads only a PNG (step_001.png, step_002.png, step_003.png, …) and automatically advances the filename.": "名前を step_001 などにして、1手ずつ「ステップ保存」を押します。PNG画像だけが保存され（step_001.png、step_002.png、step_003.png…）、ファイル名の番号が自動で進みます。",
+  "Download one PNG without changing the filename. (Ctrl+S)": "PNG画像を1枚保存します。ファイル名は変わりません。（Ctrl+S）"
 };
   const storageKey = 'pento-lab-language';
   let language = 'ja';
