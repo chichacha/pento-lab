@@ -79,3 +79,6 @@ kbd{font:inherit;font-weight:700;background:#fff;border:1.5px solid var(--ink);b
 #animationStatus{margin:4px 0 0;font-weight:700;overflow-wrap:anywhere;min-height:1.5em}
 :lang(ja) .animation-dialog{font-family:"Zen Maru Gothic","Atkinson Hyperlegible",system-ui,sans-serif}
 @media(max-width:460px){.animation-dialog{max-height:calc(100dvh - 20px);width:calc(100% - 20px)}.animation-options label{white-space:normal}.animation-screen canvas{max-height:31dvh}.animation-actions .main{margin-right:0}#framePosition{width:100%}}
+
+/* Keep the private figure collection invisible until its Easter egg is unlocked. */
+#examples[hidden]{display:none}

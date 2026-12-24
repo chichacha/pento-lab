@@ -19,6 +19,8 @@ A pentomino is a shape made from exactly five edge-connected squares. There are 
 
 Both creative tools include illustrated instructions and keyboard shortcuts. **Save image** downloads one PNG without changing the filename. **Save step** downloads one PNG and advances the filename (for example, `fig_001.png`, `fig_002.png`, `fig_003.png`) — useful for illustrated instructions. When the sequence is finished, give your composition a name and choose **Save project** to download the editable JSON once. Use **Open project** to reopen it. Your latest composition stays in your browser; export JSON to share it or save a lasting copy.
 
+The board in PentoFigure and floor in PentoStack remain visible in the editor. Under **Style**, use **Board in artwork** (2D) or **Floor in artwork** (3D) to include or exclude the guide in exported images. PentoFigure records that setting with each animation frame.
+
 ### Animation in PentoFigure (2D)
 
 - **Save step** also records an editable animation frame, including piece placement and presentation settings. Start with an empty board if you want the animation to begin there.

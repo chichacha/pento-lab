@@ -212,7 +212,13 @@
   "Make a sequence or animation": "手順イラスト・アニメーションを作る",
   "Start with a name such as fig_001. After each move, click Save step. It downloads a PNG, records an editable animation frame, and advances the filename.": "名前を fig_001 などにして、1手ずつ「ステップ保存」を押しましょう。PNG画像を保存し、編集できるアニメーションのフレームを記録して、ファイル名の番号を自動で進めます。",
   "Open Preview & GIF to play the recorded frames, change the timing, remove unwanted frames, or export an animated GIF.": "「プレビュー・GIF」で記録したフレームを再生し、再生間隔を調整したり、不要なフレームを削除したり、GIFアニメーションを書き出したりできます。",
-  "When you finish, give the composition a name and click Save project once. The JSON includes the final layout and recorded frames, so you can reopen the whole animation later.": "完成したら作品に名前をつけ、「作品データを保存」を一度押します。JSONには完成した配置と記録済みのフレームが含まれるので、あとからアニメーション全体を開き直せます。"
+  "When you finish, give the composition a name and click Save project once. The JSON includes the final layout and recorded frames, so you can reopen the whole animation later.": "完成したら作品に名前をつけ、「作品データを保存」を一度押します。JSONには完成した配置と記録済みのフレームが含まれるので、あとからアニメーション全体を開き直せます。",
+  "Board in artwork": "作品に盤面を表示",
+  "Floor in artwork": "作品に床を表示",
+  "The board stays visible while editing. This changes PNG and GIF output only.": "制作中は盤面が常に表示されます。この設定はPNG・GIFの書き出しにのみ反映されます。",
+  "The floor stays visible while editing. This changes PNG output only.": "制作中は床が常に表示されます。この設定はPNGの書き出しにのみ反映されます。",
+  "Choose colours, background and shape, then press Save image. The board stays visible while editing; Board in artwork controls whether it appears in PNG and GIF exports.": "配色、背景、画像の形を選んで「画像を保存」を押そう。制作中は盤面が常に表示されます。「作品に盤面を表示」でPNGやGIFに盤面を含めるか選べます。",
+  "Drag to spin the view and scroll to zoom, then press Save image. The floor stays visible while editing; Floor in artwork controls whether it appears in PNG exports.": "ドラッグで視点を回転、スクロールで拡大・縮小。「画像を保存」で書き出します。制作中は床が常に表示されます。「作品に床を表示」でPNGに床を含めるか選べます。"
 };
   const storageKey = 'pento-lab-language';
   let language = 'ja';

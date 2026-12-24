@@ -14,16 +14,16 @@
 <body>
 <div id="app">
 <header>
-  <div class="title"><div class="title-copy"><h1>PentoFigure</h1><p>2D illustration</p></div><nav aria-label="Explore Pento Lab"><a href="index.html">← Pento Lab</a><a href="gomasu_utility_3d.html">PentoStack</a><a class="guide-link" href="#guide">How to use</a><div data-language-switch></div></nav></div>
-  <fieldset><legend>Board</legend><label>Columns <input type="number" id="cols" min="1" max="40" value="10"></label><label>Rows <input type="number" id="rows" min="1" max="40" value="6"></label><label><input type="checkbox" id="grid" checked> Show</label><label><input type="checkbox" id="gravity"> Gravity</label></fieldset>
+  <div class="title"><div class="title-copy"><h1 id="pentoTitle">PentoFigure</h1><p>2D illustration</p></div><nav aria-label="Explore Pento Lab"><a href="index.html">← Pento Lab</a><a href="gomasu_utility_3d.html">PentoStack</a><a class="guide-link" href="#guide">How to use</a><div data-language-switch></div></nav></div>
+  <fieldset><legend>Board</legend><label>Columns <input type="number" id="cols" min="1" max="40" value="10"></label><label>Rows <input type="number" id="rows" min="1" max="40" value="6"></label><label><input type="checkbox" id="gravity"> Gravity</label></fieldset>
   <fieldset><legend>Piece</legend><button id="bRot" title="R or right-click">Rotate</button><button id="bFlip" title="F">Flip</button><button id="bDup" title="Ctrl+D">Duplicate</button><button id="bDel" title="Delete">Delete</button><button id="bUndo" title="Ctrl+Z">Undo</button><button id="bRedo" title="Ctrl+Y">Redo</button><button id="bNew">Clear</button></fieldset>
-  <fieldset><legend>Style</legend><label>Colours <select id="colours"><option value="original">Original</option><option value="poster">Poster</option><option value="sorbet">Sorbet</option><option value="ocean">Ocean</option><option value="forest">Forest</option><option value="neon">Neon</option><option value="pencil">Pencil sketch</option></select></label><label>Background <select id="bg"><option value="white">White</option><option value="paper" selected>Paper</option><option value="night">Night</option><option value="dark">Dark gray</option><option value="none">Transparent</option></select></label><label><input type="checkbox" id="faces" checked> Faces</label><label><input type="checkbox" id="letters" checked> Letters</label><label><input type="checkbox" id="tilt"> 3D view</label></fieldset>
+  <fieldset><legend>Style</legend><label>Colours <select id="colours"><option value="original">Original</option><option value="poster">Poster</option><option value="sorbet">Sorbet</option><option value="ocean">Ocean</option><option value="forest">Forest</option><option value="neon">Neon</option><option value="pencil">Pencil sketch</option></select></label><label>Background <select id="bg"><option value="white">White</option><option value="paper" selected>Paper</option><option value="night">Night</option><option value="dark">Dark gray</option><option value="none">Transparent</option></select></label><label><input type="checkbox" id="faces" checked> Faces</label><label><input type="checkbox" id="letters" checked> Letters</label><label title="The board stays visible while editing. This changes PNG and GIF output only."><input type="checkbox" id="grid" checked> Board in artwork</label><label><input type="checkbox" id="tilt"> 3D view</label></fieldset>
   <fieldset><legend>Save</legend><label>Name <input type="text" id="name" value="fig_001"></label><label>Shape <select id="shape"><option value="fit">Fit</option><option value="1">Square</option><option value="0.5625">Portrait 9:16</option><option value="1.7778">Wide 16:9</option></select></label><label>Cell <input type="number" id="px" min="20" max="300" value="120"> px</label><button id="bPng" class="main" title="Download one PNG without changing the filename. (Ctrl+S)">Save image</button><button id="bStep" title="Record an animation frame, download one PNG, and advance the filename.">Save step</button><button id="bJson" title="Save the editable composition as JSON.">Save project</button><button id="bOpen" title="Open a saved JSON project.">Open project</button></fieldset>
   <input type="file" id="file" accept=".json" hidden>
 </header>
 <div id="pool" aria-label="Pieces. Drag one onto the board, or tap to add it."></div>
 <div id="stage" aria-label="2D illustration workspace"></div>
-<footer class="figure-footer"><span id="msg" role="status">Drag a piece onto the board.</span><div id="examples" aria-label="Example figures"><span class="strip-label">Examples</span></div><div class="animation-bar"><div><strong>Animation</strong> <span id="animationCount" role="status">0 frames recorded</span></div><button id="bAnimation" type="button">Preview &amp; GIF</button></div></footer>
+<footer class="figure-footer"><span id="msg" role="status">Drag a piece onto the board.</span><div id="examples" aria-label="Example figures" hidden><span class="strip-label">Examples</span></div><div class="animation-bar"><div><strong>Animation</strong> <span id="animationCount" role="status">0 frames recorded</span></div><button id="bAnimation" type="button">Preview &amp; GIF</button></div></footer>
 </div>
 <dialog id="animationDialog" class="animation-dialog" aria-labelledby="animationTitle">
   <div class="animation-heading"><h2 id="animationTitle">Animation</h2><button id="bCloseAnimation" type="button">Close</button></div>
@@ -58,7 +58,7 @@
 <li><svg viewBox="0 0 200 110" role="img" aria-label="A piece being dragged to the board"><rect x="40" y="24" width="22" height="22" rx="4" fill="#FFADA6" stroke="#22356f" stroke-width="2"/><rect x="62" y="24" width="22" height="22" rx="4" fill="#FFADA6" stroke="#22356f" stroke-width="2"/><rect x="18" y="46" width="22" height="22" rx="4" fill="#FFADA6" stroke="#22356f" stroke-width="2"/><rect x="40" y="46" width="22" height="22" rx="4" fill="#FFADA6" stroke="#22356f" stroke-width="2"/><rect x="40" y="68" width="22" height="22" rx="4" fill="#FFADA6" stroke="#22356f" stroke-width="2"/><path d="M96 40Q130 14 158 46" fill="none" stroke="#ff6f61" stroke-width="4" stroke-linecap="round" stroke-dasharray="7 7"/><path d="M147 45L158 47L160 35" fill="none" stroke="#ff6f61" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><rect x="130" y="56" width="56" height="44" rx="6" fill="none" stroke="#22356f" stroke-width="2" stroke-dasharray="5 5"/></svg><h3>Pick a piece</h3><p>Drag it from the side tray to the board, or just tap it. Use as many of each as you like.</p></li>
 <li><svg viewBox="0 0 200 110" role="img" aria-label="A piece being turned"><rect x="30" y="22" width="24" height="24" rx="4" fill="#6BB091" stroke="#22356f" stroke-width="2"/><rect x="54" y="22" width="24" height="24" rx="4" fill="#6BB091" stroke="#22356f" stroke-width="2"/><rect x="30" y="46" width="24" height="24" rx="4" fill="#6BB091" stroke="#22356f" stroke-width="2"/><rect x="54" y="46" width="24" height="24" rx="4" fill="#6BB091" stroke="#22356f" stroke-width="2"/><rect x="30" y="70" width="24" height="24" rx="4" fill="#6BB091" stroke="#22356f" stroke-width="2"/><path d="M100 40Q122 16 146 36" fill="none" stroke="#ff6f61" stroke-width="4" stroke-linecap="round" stroke-dasharray="7 7"/><path d="M134 37L146 37L146 25" fill="none" stroke="#ff6f61" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><rect x="118" y="48" width="22" height="22" rx="4" fill="#6BB091" stroke="#22356f" stroke-width="2"/><rect x="140" y="48" width="22" height="22" rx="4" fill="#6BB091" stroke="#22356f" stroke-width="2"/><rect x="162" y="48" width="22" height="22" rx="4" fill="#6BB091" stroke="#22356f" stroke-width="2"/><rect x="140" y="70" width="22" height="22" rx="4" fill="#6BB091" stroke="#22356f" stroke-width="2"/><rect x="162" y="70" width="22" height="22" rx="4" fill="#6BB091" stroke="#22356f" stroke-width="2"/></svg><h3>Turn or flip</h3><p>Press Rotate or Flip. The face always stays the right way up.</p></li>
 <li><svg viewBox="0 0 200 110" role="img" aria-label="A piece dropping onto a stack"><path d="M10 100H190" stroke="#22356f" stroke-width="3"/><rect x="55" y="78" width="22" height="22" rx="4" fill="#85D7EF" stroke="#22356f" stroke-width="2"/><rect x="77" y="78" width="22" height="22" rx="4" fill="#85D7EF" stroke="#22356f" stroke-width="2"/><rect x="99" y="78" width="22" height="22" rx="4" fill="#85D7EF" stroke="#22356f" stroke-width="2"/><rect x="121" y="78" width="22" height="22" rx="4" fill="#85D7EF" stroke="#22356f" stroke-width="2"/><rect x="77" y="56" width="22" height="22" rx="4" fill="#85D7EF" stroke="#22356f" stroke-width="2"/><rect x="77" y="4" width="18" height="18" rx="4" fill="#FEE1A7" stroke="#22356f" stroke-width="2"/><rect x="95" y="4" width="18" height="18" rx="4" fill="#FEE1A7" stroke="#22356f" stroke-width="2"/><rect x="113" y="4" width="18" height="18" rx="4" fill="#FEE1A7" stroke="#22356f" stroke-width="2"/><rect x="95" y="22" width="18" height="18" rx="4" fill="#FEE1A7" stroke="#22356f" stroke-width="2"/><rect x="95" y="40" width="18" height="18" rx="4" fill="#FEE1A7" stroke="#22356f" stroke-width="2"/><path d="M150 12V54" fill="none" stroke="#ff6f61" stroke-width="4" stroke-linecap="round" stroke-dasharray="7 7"/><path d="M142 45L150 55L158 45" fill="none" stroke="#ff6f61" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><h3>Drop it in</h3><p>Pieces snap to squares. Switch on Gravity to make them fall and stack.</p></li>
-<li><svg viewBox="0 0 200 110" role="img" aria-label="A saved picture"><rect x="44" y="8" width="112" height="94" rx="8" fill="#fff" stroke="#22356f" stroke-width="3"/><rect x="90" y="26" width="20" height="20" rx="4" fill="#CBBBE8" stroke="#22356f" stroke-width="2"/><rect x="110" y="26" width="20" height="20" rx="4" fill="#CBBBE8" stroke="#22356f" stroke-width="2"/><rect x="70" y="46" width="20" height="20" rx="4" fill="#CBBBE8" stroke="#22356f" stroke-width="2"/><rect x="90" y="46" width="20" height="20" rx="4" fill="#CBBBE8" stroke="#22356f" stroke-width="2"/><rect x="90" y="66" width="20" height="20" rx="4" fill="#CBBBE8" stroke="#22356f" stroke-width="2"/><circle cx="152" cy="90" r="17" fill="#ffd23f" stroke="#22356f" stroke-width="3"/><path d="M144 90l6 6 11-12" fill="none" stroke="#22356f" stroke-width="4" stroke-linecap="round"/></svg><h3>Save the image</h3><p>Choose colours, background and shape, then press Save image.</p></li>
+<li><svg viewBox="0 0 200 110" role="img" aria-label="A saved picture"><rect x="44" y="8" width="112" height="94" rx="8" fill="#fff" stroke="#22356f" stroke-width="3"/><rect x="90" y="26" width="20" height="20" rx="4" fill="#CBBBE8" stroke="#22356f" stroke-width="2"/><rect x="110" y="26" width="20" height="20" rx="4" fill="#CBBBE8" stroke="#22356f" stroke-width="2"/><rect x="70" y="46" width="20" height="20" rx="4" fill="#CBBBE8" stroke="#22356f" stroke-width="2"/><rect x="90" y="46" width="20" height="20" rx="4" fill="#CBBBE8" stroke="#22356f" stroke-width="2"/><rect x="90" y="66" width="20" height="20" rx="4" fill="#CBBBE8" stroke="#22356f" stroke-width="2"/><circle cx="152" cy="90" r="17" fill="#ffd23f" stroke="#22356f" stroke-width="3"/><path d="M144 90l6 6 11-12" fill="none" stroke="#22356f" stroke-width="4" stroke-linecap="round"/></svg><h3>Save the image</h3><p>Choose colours, background and shape, then press Save image. The board stays visible while editing; Board in artwork controls whether it appears in PNG and GIF exports.</p></li>
 </ol>
 <div class="notes">
 <div><h2>Shortcuts</h2><dl><dt><kbd>R</kbd> or right-click</dt><dd>rotate</dd><dt><kbd>F</kbd></dt><dd>flip</dd><dt><kbd>Delete</kbd></dt><dd>remove, or drag the piece off the board</dd><dt><kbd>Arrows</kbd></dt><dd>nudge one square</dd><dt><kbd>Ctrl / ⌘</kbd> <kbd>D</kbd></dt><dd>duplicate</dd><dt><kbd>Ctrl / ⌘</kbd> <kbd>Z</kbd> / <kbd>Y</kbd></dt><dd>undo / redo</dd><dt><kbd>Ctrl / ⌘</kbd> <kbd>S</kbd></dt><dd>save image</dd></dl></div>
@@ -225,7 +225,7 @@ function fillBoard(group, figure, visible) {
     group.add(m);
   }
 }
-function buildBoard() { fillBoard(board, fig, $('grid').checked); }
+function buildBoard() { fillBoard(board, fig, true); } // Always show the editing guide.
 function render() {                          // rebuild the scene from the data
   pieces.clear();
   preview.clear();
@@ -342,11 +342,12 @@ function presentation() {
   return settings;
 }
 function restorePresentation(settings) {
+  $('grid').checked = typeof settings?.grid === 'boolean' ? settings.grid : true;
   if (!settings || typeof settings !== 'object') return;
   if (settings.colours === 'original' || Object.hasOwn(PALETTES, settings.colours)) $('colours').value = settings.colours;
   if (Object.hasOwn(BG, settings.bg)) $('bg').value = settings.bg;
   for (const id of ['faces','letters']) if (typeof settings[id] === 'boolean') $(id).checked = settings[id];
-  for (const id of ['grid','tilt']) if (typeof settings[id] === 'boolean') $(id).checked = settings[id];
+  if (typeof settings.tilt === 'boolean') $('tilt').checked = settings.tilt;
   if (['fit','1','0.5625','1.7778'].includes(settings.shape)) $('shape').value = settings.shape;
   if (Number.isFinite(settings.px)) $('px').value = Math.max(20,Math.min(300,settings.px));
 }
@@ -460,6 +461,9 @@ addEventListener('keydown', e => {
   const ctrl = e.ctrlKey || e.metaKey, k = e.key.toLowerCase();
   if (ctrl && k === 's') { e.preventDefault(); return savePicture(); }
   if (['text','number'].includes(e.target.type)) return;
+  if (e.shiftKey && k === 'e' && !ctrl && !e.altKey && !['INPUT','SELECT','TEXTAREA'].includes(e.target.tagName) && !e.target.isContentEditable) {
+    e.preventDefault(); toggleExamples(); return;
+  }
   if (ctrl && k === 'z') { e.preventDefault(); return e.shiftKey ? step(redo, undo) : step(undo, redo); }
   if (ctrl && k === 'y') { e.preventDefault(); return step(redo, undo); }
   if (ctrl && k === 'd') { e.preventDefault(); return act('dup'); }
@@ -484,9 +488,9 @@ for (const id of ['cols','rows']) $(id).onchange = () => {
   commit();
 };
 $('gravity').onchange = commit;
-for (const id of ['faces','grid','tilt','bg']) $(id).onchange = () => { keep(); render(); };
+for (const id of ['faces','tilt','bg']) $(id).onchange = () => { keep(); render(); };
 $('letters').onchange = $('colours').onchange = () => { keep(); thumbnails(); render(); };
-for (const id of ['shape','px']) $(id).onchange = keep;
+for (const id of ['shape','px','grid']) $(id).onchange = keep;
 $('name').onchange = keep;
 new ResizeObserver(render).observe($('stage'));
 
@@ -495,24 +499,29 @@ const fileName = () => $('name').value.trim().replace(/[\\/:*?"<>|]/g, '_') || '
 function picture() {
   const chosen = sel, px = Math.min(300, Math.max(20, +$('px').value || 120));
   sel = null;
-  render();
-  const b = bounds($('tilt').checked ? .8 : .3);
-  let w = b.x1 - b.x0, h = b.y1 - b.y0;
-  const shape = $('shape').value === 'fit' ? w / h : +$('shape').value;
-  if (w / h < shape) w = h * shape; else h = w / shape;
-  const scale = Math.min(px, 4096 / Math.max(w, h)), W = Math.round(w * scale), H = Math.round(h * scale);
-  const cx = (b.x0 + b.x1) / 2, cy = (b.y0 + b.y1) / 2;
-  renderer.setPixelRatio(1);
-  renderer.setSize(W, H, false);
-  frame({x0:cx - w / 2, x1:cx + w / 2, y0:cy - h / 2, y1:cy + h / 2}, W, H);
-  const color = BG[$('bg').value];
-  renderer.setClearColor(color ?? '#000000', color ? 1 : 0);
-  renderer.render(scene, camera);
-  const blob = new Promise((ok, no) => renderer.domElement.toBlob(x => x ? ok(x) : no(new Error('Try a smaller cell size')), 'image/png'));
-  renderer.setClearColor('#000000', 0);
-  sel = chosen;
-  render();
-  return blob;
+  try {
+    render();
+    const b = bounds($('tilt').checked ? .8 : .3);
+    let w = b.x1 - b.x0, h = b.y1 - b.y0;
+    const shape = $('shape').value === 'fit' ? w / h : +$('shape').value;
+    if (w / h < shape) w = h * shape; else h = w / shape;
+    const scale = Math.min(px, 4096 / Math.max(w, h)), W = Math.round(w * scale), H = Math.round(h * scale);
+    const cx = (b.x0 + b.x1) / 2, cy = (b.y0 + b.y1) / 2;
+    renderer.setPixelRatio(1);
+    renderer.setSize(W, H, false);
+    frame({x0:cx - w / 2, x1:cx + w / 2, y0:cy - h / 2, y1:cy + h / 2}, W, H);
+    // Hide the guide only for this capture. The animation rig uses each snapshot's grid preference.
+    board.visible = $('grid').checked;
+    const color = BG[$('bg').value];
+    renderer.setClearColor(color ?? '#000000', color ? 1 : 0);
+    renderer.render(scene, camera);
+    return new Promise((ok, no) => renderer.domElement.toBlob(x => x ? ok(x) : no(new Error('Try a smaller cell size')), 'image/png'));
+  } finally {
+    board.visible = true;
+    renderer.setClearColor('#000000', 0);
+    sel = chosen;
+    render();
+  }
 }
 function data() {                            // same format as PentoFigure.html
   const rows = Array.from({length:fig.rows}, () => Array(fig.cols).fill('.')), inside = [], outside = [];
@@ -816,7 +825,16 @@ $('bExportGif').onclick=async()=>{
   }
 };
 
-/* ---------- examples ---------- */
+/* ---------- secret examples ---------- */
+function toggleExamples() { $('examples').hidden = !$('examples').hidden; }
+// Five quick taps on the title (or Shift+E) reveal the finished figures.
+let titleTaps = 0, lastTitleTap = 0;
+$('pentoTitle').addEventListener('click', () => {
+  const now = Date.now();
+  titleTaps = now - lastTitleTap > 1200 ? 1 : titleTaps + 1;
+  lastTitleTap = now;
+  if (titleTaps === 5) { titleTaps = 0; toggleExamples(); }
+});
 function loadExample(name) {
   if (drag) return;
   const [cols, rows, list] = EXAMPLES[name];
@@ -830,7 +848,7 @@ function loadExample(name) {
   $('colours').value = 'poster';
   thumbnails();
   commit();
-  say(`A big ${name} made of small pieces. Undo restores your previous arrangement.`, `小さなピースでできた大きな ${name}。「元に戻す」で前の配置に戻れます。`);
+  say(`A big ${name} made of small pieces. This is a finished figure, not a recorded sequence. Undo restores your previous arrangement.`, `小さなピースでできた大きな ${name}。これは完成した作例で、手順は記録されていません。「元に戻す」で前の配置に戻れます。`);
 }
 for (const [name, [cols, rows, list]] of Object.entries(EXAMPLES)) {
   const button = document.createElement('button'), c = document.createElement('canvas');
