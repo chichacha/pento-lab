@@ -76,5 +76,9 @@ pento-lab/
 
 ## Origins
 
-Pento Lab grew out of the [Gomasu project](https://github.com/chichacha/psychic-pento-guacamole), a family collaboration exploring pentomino puzzles and characters. It is now an independent playground for exploring shape, geometry, storytelling and illustration on the web.
+Pento Lab grew out of a childhood spent playing with a wooden pentomino puzzle made by my dad. The twelve pieces were familiar fixtures in our home — except when my younger sister hid one. Years later, I gave those familiar shapes names, faces and personalities.
+
+The site is an independent creative companion to my dad's [Pentomino App Series at Shonan M-Lab](https://shonan-mlab.com/info/). His [Pentomino Quest preface](https://shonan-mlab.com/info/preface.html) explores the mathematics and puzzle-making behind the series.
+
+The earlier web experiment lived in the [original project repository](https://github.com/chichacha/psychic-pento-guacamole) under the internal codename Gomasu.
 

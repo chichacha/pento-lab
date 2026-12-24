@@ -6,10 +6,7 @@
   'use strict';
   const dictionary = {
   "Pento Lab — Five squares. Endless possibilities.": "Pento Lab — 5つのマス、無限の可能性。",
-  "Explore pentominoes through 3D characters, puzzle solutions and creative illustration tools.": "3Dキャラクター、パズルの解、イラスト制作ツールでペントミノの世界を楽しもう。",
   "Five squares. Endless possibilities.": "5つのマス、無限の可能性。",
-  "Meet the characters. Explore the puzzles.": "仲間に会いに行こう。パズルを眺めよう。",
-  "Make something of your own.": "そして、自分だけの作品を作ろう。",
   "Explore": "見る",
   "Create": "つくる",
   "Meet the twelve": "12人の仲間たち。",
@@ -178,7 +175,17 @@
   "A saved picture": "保存した画像",
   "The view spinning around a stack": "積み重ねたピースの周りを回る視点",
   "R or right-click": "R または右クリック",
-  "PENTOMINO": "ペントミノ"
+  "PENTOMINO": "ペントミノ",
+  "A playful companion to the Pentomino App Series: childhood puzzle pieces become twelve characters, with 3D galleries and creative tools.": "子どもの頃から遊んできたペントミノに、12人分の名前をつけてみました。3Dのキャラクターやパズル、作品づくりを楽しむサイトです。",
+  "I gave the puzzle pieces names.": "いつものパズルに、名前をつけてみた。",
+  "Years later, I looked at those familiar twelve shapes a little differently. I gave them names, faces, and personalities. Now there's a whole new way to play with an old favourite.": "そんな見慣れた12種類のかたちを、今度は少し違う目線で眺めてみました。名前をつけて、顔をつけて、性格まで考えてみたら、なんだかみんな愛おしくなってきました。",
+  "Meet the twelve →": "12人に会いに行く →",
+  "Five squares. Twelve personalities.": "5つのマス、12の個性。",
+  "The puzzle behind Pento Lab": "Pento Lab の原点",
+  "My dad explores the puzzle and its mathematics. I like imagining the little characters who live inside it. Pento Lab is a creative companion to his Pentomino App Series.": "父はペントミノの解き方や数学のふしぎを探究し、私はそのピースたちのことを想像して遊んでいます。Pento Lab は父のペントミノ パズル シリーズから生まれた、もうひとつの遊び場です。",
+  "Explore the Pentomino App Series": "ペントミノ パズル シリーズを見る",
+  "Read the Pentomino Quest preface": "Pentomino Quest の前書きを読む",
+  "When I was growing up, my dad's handmade wooden pentomino puzzle was always somewhere in the house. We could never quite put it away neatly. And sometimes there weren't even twelve pieces to put away — my little sister had hidden one.": "子どもの頃、父が木で作ったペントミノのパズルが、いつも家のどこかにありました。なかなかきれいにしまえない。しかも時々、ピースが足りない。犯人は、妹でした。"
 };
   const storageKey = 'pento-lab-language';
   let language = 'en';
