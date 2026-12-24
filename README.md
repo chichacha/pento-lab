@@ -1,54 +1,115 @@
-# 12人の仲間たち。 — 3D character experiment
+# Pento Lab
 
-A standalone prototype in the Secret Lab, not a change to the existing character page or the Unity app.
+**Five squares. Endless possibilities.**
 
-**[五マスの制作室。 — Gomasu Studio](index.html)** is the family workshop entrance for all four experiences.
+A playful exploration of pentominoes through interactive 3D characters, puzzle visualizations, and creative illustration tools.
 
-- [models.html](models.html): meet each of the twelve original Blender characters; select a piece on the board, drag horizontally and vertically to orbit it (including from above or below), or reset to the front and back. Arrow keys also change the view.
-- [puzzle.html](puzzle.html): animate between the real 6 × 10 layouts in the exported solutions file. Browse by index, shuffle, autoplay, or view the board straight on.
+A pentomino is a shape made from exactly five edge-connected squares. There are twelve distinct free pentominoes, conventionally named F, I, L, N, P, T, U, V, W, X, Y and Z. Together they occupy 60 squares. Pento Lab gives each of these shapes a personality and invites you to explore what happens when they come together.
+
+[Enter Pento Lab](index.html) · English / 日本語
+
+## Explore and create
+
+| Experience | Description |
+| --- | --- |
+| [Meet the twelve](models.html) | Meet the original 3D characters, read their stories, select a friend from the interactive board and orbit around the sculpture. |
+| [Solution gallery](puzzle.html) | Explore 2,339 arrangements of the twelve pieces on a 6 × 10 board. Browse, shuffle or autoplay the layouts and switch between front and angled views. |
+| [PentoFigure — 2D](gomasu_utility_2d.html) | Compose illustrations on a configurable grid. Rotate, flip, duplicate and arrange pieces; experiment with colour palettes and presentation settings. |
+| [PentoStack — 3D](gomasu_utility_3d.html) | Create spatial compositions by turning, tipping, rolling and stacking pieces. Orbit, zoom and capture the sculpture from different viewpoints with adjustable artwork framing or separate top-down floor plans. |
+
+Both creative tools include illustrated instructions and keyboard shortcuts. Each piece-tray tile shows its live usage count (e.g. F × 1): neutral for unused, green for one, and amber for repeats. Counts include pieces in the composition (including an already-placed piece being moved), not a new piece awaiting placement. Multiple copies remain allowed. PentoFigure boards support 1–40 columns and rows; PentoStack floors support 1–16 cells in width and depth, with automatic height up to 200 cells. Enter a **Project name** once, and choose the current **Step** number (starts at 1). The next PNG filename is shown before saving. **Save image** saves the current numbered PNG without changing the step; **Save step** saves the same PNG and advances the number after a successful save. **Save project** uses the unnumbered project name for its editable JSON and remembers the next step. **Open project** restores the name, numbering and layout. The latest composition also stays in browser localStorage; export JSON to keep a lasting copy. The broom icon resets the current studio to its original blank workspace after confirmation. It removes only that studio's stored workspace (not the other studio, exported files or language preference).
+
+The board in PentoFigure and floor in PentoStack remain visible in **Edit** mode. **Board in artwork** (2D) or **Floor in artwork** (3D) immediately switches to **Artwork preview**, which uses the PNG export framing and style. Return to Edit to place pieces. **Reset style** restores the original look and export settings without clearing the layout or recorded step snapshots (and resets the camera in PentoStack). PentoFigure records the board preference with each recorded step.
+
+In PentoStack, **Image framing** controls the PNG independently of the placement floor and editor zoom. **Fit** frames the visible 3D geometry (including the floor only when enabled), avoiding unused board space. Choose another aspect ratio if needed, set the long edge in pixels (256–4096) and margin (0–30%), and check the resulting PNG dimensions in the toolbar. The camera's viewing angle is preserved, and preview uses the same framing as the full-size export. The default is Fit, 2000 px, 6% margin. Framing choices are saved in the project JSON; older projects use these defaults. The sculpture's physical height is derived from its stacked pieces, not a fixed board dimension.
+
+PentoStack offers two **Placement** modes. **Drop from above** follows the falling path down to the first obstruction. **Direct placement** uses a selected column, row and base floor (1F touches the floor), allowing interlocking pieces to fit beside or around other pieces. Click an existing piece to pick it up; its original coordinates are prefilled in Direct placement. A red preview indicates blocked/out-of-bounds cells, and Place piece is enabled only when the final coordinates are valid. Other pieces do not settle when using Direct placement. This is a composition tool: direct placement checks final occupancy, not whether a physical insertion path exists. Arrow keys move the held piece horizontally, Page Up/Page Down change elevation, and Enter places it. The optional **Coordinate guides** label columns C1, C2… and rows R1, R2… on the floor edges and highlight the selected Direct placement coordinates with guide lines. These guides are editor overlays and never appear in the saved artwork or layer sheets. Labels declutter when the view is at a shallow angle; the top view gives the clearest coordinate reference.
+
+Switch to **Layers** for a top-down decomposition of the stack: 1F, 2F, and so on, aligned to the floor's width and depth. Choose all floors as a sheet or an individual floor. For all floors, set Layer columns to Auto or 1–6; Auto with Fit puts up to four floors in one row, while fixed image shapes choose an efficient arrangement. With the floor hidden, all diagrams crop to the same occupied footprint rather than reserving empty board space, preserving alignment even in individual floor exports. The diagrams use the selected colour palette, piece letters and background; the floor checkbox controls empty grid cells. Fit preview shows the entire image, Fit width fills the viewport width for tall sheets, and 100% shows it at the configured PNG resolution. Both detail views are scrollable. Preview zoom never changes the export. Faces are not drawn in these schematic plans. **Save image** and **Save step** export the displayed layer view with the same image shape, long-edge resolution and margin settings. The view itself is read-only, and all geometry remains editable in the original project.
+
+Use **Choose location** in either studio to select a parent folder once. The studio creates (or reuses) the subfolder matching the project name on the first save, unless you selected that exact folder already. For a project named `flower`, the 2D output is:
+
+```text
+flower/
+  flower_001.png
+  flower_002.png
+  flower_003.png
+  flower.json
+```
+
+Existing files require confirmation before replacement. The folder handle lasts for the current tab only; **Use downloads** switches back to normal browser downloads. With no selected location, files still get the same project-based filenames in the browser's usual download location. Web browsers cannot silently create a directory in Downloads without explicit folder access. On browsers without directory access, use the standard download and JSON file picker workflow. Old projects with names such as `fig_007` open as project `fig` at step 7.
+
+### Recorded steps in PentoFigure (2D)
+
+- **Save step** also stores an editable snapshot (piece placement and presentation) in the project JSON, in addition to saving a numbered PNG.
+- **Save project** retains the current layout, next step number and up to 120 recorded snapshots. Existing projects with or without an animation timeline still open. Previously saved animation settings are retained for compatibility.
+- **Clear recorded steps** is available when a project contains snapshots. It requires confirmation and does not change the layout, step number or existing PNG files.
+- Animation playback and GIF export are intentionally not part of the illustration workspace for now. A future standalone animation studio can use the saved project snapshots; the reusable timeline, framing and GIF encoding module remains in the repository.
+
+Japanese is the default language. Choose **EN** in any page header to switch the entire experience to English. The language preference is remembered across pages when local browser storage is available.
 
 ## Run locally
 
-From the repository root:
+No build step, package installation or Quarto project is required. Clone the repository and serve its root:
 
 ```sh
+git clone https://github.com/chichacha/pento-lab.git
+cd pento-lab
 python3 -m http.server 8000
 ```
 
-Open [Gomasu Studio](http://localhost:8000/experimental/character-3d/) to reach the two galleries and both illustration utilities. Loading from `file://` does not work because the browser fetches JSON/GLB resources and ES modules.
+Open [http://localhost:8000/](http://localhost:8000/) in a modern browser with WebGL support. Opening files directly via `file://` is not supported because the app fetches JSON, GLB files and JavaScript modules.
 
-The Quarto project includes this experiment as a resource and links to it from the Secret Lab index. Run `quarto render` when you are ready to refresh the published `docs/` output; the experiment does not modify generated HTML in this branch.
+Three.js is loaded from jsDelivr (pinned to 0.170.0), and Google Fonts provides optional typography. An internet connection is needed for those external resources. The models and puzzle data are served from this repository.
 
-Requires WebGL and a connection to jsDelivr for Three.js (pinned at 0.170.0). Google Fonts is optional; Japanese system fonts are the fallback.
+## Publish as a standalone site
 
-## Illustration utilities · 家族の制作ツール
+The repository root is the site root. For GitHub Pages, select **Settings → Pages**, choose **Deploy from a branch**, then select the desired branch and **/ (root)**. No generated `docs/` directory is needed. All internal links and runtime asset paths are relative, including when the site is hosted under a project URL.
 
-These are standalone creation tools intended for the Gomasu family workflow. They are listed together on the local studio entrance, not added to the main website navigation. Both include illustrated instructions, shortcut reference, colour palettes, and sequential Save step exports.
+## Repository structure
 
-| Tool | What you can make |
-| --- | --- |
-| [gomasu_utility_2d.html](gomasu_utility_2d.html) · PentoFigure | Flat arrangements on a configurable grid with rendered 3D pieces, rotation, flips, duplication, optional gravity, board/face/letter toggles, adjustable aspect ratio and PNG export. Save and open editable PentoFigure JSON, and explore the optional examples. |
-| [gomasu_utility_3d.html](gomasu_utility_3d.html) · PentoStack | Spatial stacks of pentomino pieces, drop-to-place, turn/tip/roll, orbit and zoom, camera presets, PNG export, and editable PentoStack JSON. |
+```text
+pento-lab/
+├── index.html              # Entry point
+├── models.html             # Character gallery
+├── models.js
+├── puzzle.html             # Solution gallery
+├── puzzle.js
+├── gomasu_utility_2d.html  # PentoFigure
+├── gomasu_utility_3d.html  # PentoStack
+├── scene.js                # Shared Three.js scene and asset loading
+├── pento-placement.js      # PentoStack grid collision and placement
+├── pento-layers.js         # PentoStack sliced floor-plan diagrams
+├── pento-framing.js        # PentoStack camera-space artwork fitting
+├── studio-tools.js         # Shared folder destination and artwork preview
+├── pento-animation.js      # PentoFigure timeline, framing and GIF encoding
+├── i18n.js                 # Bilingual UI, state and translation helpers
+├── i18n.css                # Language switch styling
+├── studio.css
+├── style.css
+├── utility.css
+└── data/
+    ├── characters.json     # Bilingual names and stories, colours, orientations
+    └── models/
+        ├── F.glb … Z.glb   # Twelve individual character models
+        ├── puzzle.glb     # Clickable character board
+        ├── kit.glb        # Reusable cubes, faces and letters
+        └── solutions.json # 6 × 10 layouts
+```
 
-Both load the existing `data/models/kit.glb` automatically, use their original stand-in pieces if the asset cannot load, and support manually loading an alternative kit. Both remember their last composition in local browser storage; save JSON to share editable layouts with another family member. The PNG captures the chosen presentation; JSON retains the underlying piece data and optional presentation settings (including colour palette and background) while older JSON remains readable. Nothing is uploaded by the illustration tools.
+## Data and design
 
-To use the tools with the local HTTP server above:
+- The original GLB character sculptures, props and materials were exported from Blender.
+- The solution viewer uses the actual exported layouts. Animation between layouts is a visual transition, not a solving algorithm.
+- Piece identity comes from the pentomino letter in the data rather than the position of an entry in the JSON array.
+- The illustration tools automatically load the shared kit and use stand-in pieces if the asset is unavailable. Both support browser downloads, plus writing directly to a user-selected folder on compatible browsers.
+- To edit the language copy, see `i18n.js` for static text, `Pento.set` calls for changing UI messages, and `data/characters.json` for the character profiles.
 
-- [PentoFigure (2D)](http://localhost:8000/experimental/character-3d/gomasu_utility_2d.html)
-- [PentoStack (3D)](http://localhost:8000/experimental/character-3d/gomasu_utility_3d.html)
+## Origins
 
-PentoFigure's optional Choose folder feature is available only in browsers supporting the File System Access API; otherwise use the standard downloads. The internal studio and utilities ask search engines not to index them. If the Quarto site is published publicly, the studio and tools may still be reachable — not adding site-wide links is not access control.
+Pento Lab grew out of a childhood spent playing with a wooden pentomino puzzle made by my dad. The twelve pieces were familiar fixtures in our home — except when my younger sister hid one. Years later, I gave those familiar shapes names, faces and personalities.
 
-## Shared data
+The site is an independent creative companion to my dad's [Pentomino App Series at Shonan M-Lab](https://shonan-mlab.com/info/). His [Pentomino Quest preface](https://shonan-mlab.com/info/preface.html) explores the mathematics and puzzle-making behind the series.
 
-| Asset | Use |
-| --- | --- |
-| `data/characters.json` | Character names, colours, dialogue, stories and orientation counts |
-| `data/models/F.glb` through `Z.glb` (12 files) | Individual character sculptures with their original materials and props |
-| `data/models/puzzle.glb` | Clickable collection of 12 named `piece_<ID>` meshes/groups |
-| `data/models/kit.glb` | Reusable `cube_<ID>`, `face_<ID>` and `letter_<ID>` groups |
-| `data/models/solutions.json` | Width, height, solution ID, level and cell placements |
+The earlier web experiment lived in the [original project repository](https://github.com/chichacha/psychic-pento-guacamole) under the internal codename Gomasu.
 
-The character and solution galleries have no duplicate model files, no hard-coded board solution and no procedural substitute for a missing model. The puzzle gallery maps pieces by ID rather than depending on their JSON array order; faces and letters use the first and last cells, as defined by the export. Animation between layouts is a visual transition, not a solving algorithm.
-
-The gallery preserves the GLB materials. Blender procedural textures are not automatically available in the browser. The neutral stage lighting and tray are web-only presentation.

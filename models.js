@@ -7,7 +7,7 @@ const CAMERA_DISTANCE = Math.hypot(2.7, 25);
 const pivot = new THREE.Group();
 stage.scene.add(pivot);
 stage.renderer.domElement.tabIndex = 0;
-stage.renderer.domElement.setAttribute('aria-label', '3Dキャラクター。ドラッグまたは上下左右の矢印キーで視点を変えられます。');
+Pento.set(stage.renderer.domElement, '3D character. Drag or use the arrow keys to orbit.', '3Dキャラクター。ドラッグまたは上下左右の矢印キーで視点を変えられます。', 'aria-label');
 
 const board = createStage($('board'));
 const tray = new THREE.Group();
@@ -32,7 +32,7 @@ let rotors = [];
 function setSpin(value) {
   spinning = value;
   $('spin').setAttribute('aria-pressed', String(value));
-  $('spin').textContent = value ? '回転を止める' : '自動で回す';
+  Pento.set($('spin'), value ? 'Stop spinning' : 'Auto-spin', value ? '回転を止める' : '自動で回す');
 }
 setSpin(spinning);
 // Yaw turns the sculpture; elevation orbits the camera around its centre.
@@ -58,18 +58,18 @@ function turnTo(value) {
   setElevation(DEFAULT_ELEVATION);
 }
 
-function showStatus(el, message) {
-  el.textContent = message;
-  el.hidden = !message;
+function showStatus(el, en, ja = en) {
+  Pento.set(el, en, ja);
+  el.hidden = !en;
 }
 function showInfo(id) {
   const d = details.get(id);
   $('stage-letter').textContent = id;
   $('shape').textContent = id;
-  $('name').textContent = d?.name_ja ?? id;
+  Pento.set($('name'), d?.name_en ?? id, d?.name_ja ?? id);
   $('english').textContent = d?.title_en ?? '';
-  $('quote').textContent = d?.quote ?? '';
-  $('story').textContent = d?.story ?? '';
+  Pento.set($('quote'), d?.quote_en ?? '', d?.quote ?? '');
+  Pento.set($('story'), d?.story_en ?? '', d?.story ?? '');
   $('orientations').textContent = d?.orientation_count ?? '—';
   document.documentElement.style.setProperty('--accent', d?.color ?? '#e3d9da');
   for (const [letter, button] of buttons) button.setAttribute('aria-pressed', String(letter === id));
@@ -86,7 +86,7 @@ async function show(id) {
   pivot.rotation.y = 0;
   sculptureSize = null;
   setElevation(DEFAULT_ELEVATION);
-  showStatus($('model-status'), `${details.get(id)?.name_ja ?? id} を読み込んでいます…`);
+  showStatus($('model-status'), `Loading ${details.get(id)?.name_en ?? id}…`, `${details.get(id)?.name_ja ?? id} を読み込んでいます…`);
 
   try {
     const source = await model(id);
@@ -113,7 +113,7 @@ async function show(id) {
   } catch (error) {
     if (token !== request) return;
     console.error(error);
-    showStatus($('model-status'), `${id}.glb を読み込めませんでした。もう一度キャラクターを選んでください。`);
+    showStatus($('model-status'), `Could not load ${id}.glb. Please choose the character again.`, `${id}.glb を読み込めませんでした。もう一度キャラクターを選んでください。`);
   }
 }
 
@@ -177,13 +177,13 @@ json('characters.json').then(list => {
     const b = buttons.get(d.shape);
     if (!b) continue;
     b.style.setProperty('--chip', d.color);
-    b.setAttribute('aria-label', `${d.shape} ${d.name_ja}`);
-    b.title = d.name_ja;
+    Pento.set(b, `${d.shape} ${d.name_en}`, `${d.shape} ${d.name_ja}`, 'aria-label');
+    Pento.set(b, d.name_en, d.name_ja, 'title');
   }
   showInfo(current);
 }).catch(error => {
   console.error(error);
-  $('story').textContent = 'キャラクターのお話を読み込めませんでした。';
+  Pento.set($('story'), 'Could not load the character stories.', 'キャラクターのお話を読み込めませんでした。');
 });
 
 model('puzzle').then(asset => {
@@ -199,7 +199,7 @@ model('puzzle').then(asset => {
 }).catch(error => {
   console.error(error);
   pieces.clear();
-  showStatus($('board-status'), '盤面を読み込めませんでした。下の文字から選んでください。');
+  showStatus($('board-status'), 'Could not load the board. Choose a character using the letters below.', '盤面を読み込めませんでした。下の文字から選んでください。');
 });
 
 const ray = new THREE.Raycaster();

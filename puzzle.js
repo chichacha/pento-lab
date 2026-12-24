@@ -12,7 +12,7 @@ let solutions = [], current = 0, timer = null, flat = false;
 function stop() {
   clearInterval(timer);
   timer = null;
-  $('play').textContent = '▶ 自動で見る';
+  Pento.set($('play'), '▶ Autoplay', '▶ 自動で見る');
   $('play').setAttribute('aria-pressed', 'false');
 }
 function show(index, jump = false) {
@@ -29,8 +29,9 @@ function show(index, jump = false) {
   }
   $('number').value = $('slider').value = String(current + 1);
   $('solution-id').textContent = solution.id;
-  $('level').textContent = 'レベル ' + solution.level;
-  $('progress').textContent = `${current + 1} / ${solutions.length.toLocaleString('ja-JP')} の解`;
+  Pento.set($('level'), 'Level ' + solution.level, 'レベル ' + solution.level);
+  const total = solutions.length.toLocaleString('en-US');
+  Pento.set($('progress'), `Solution ${current + 1} / ${total}`, `${current + 1} / ${total} の解`);
 }
 
 function go(index) { stop(); show(index); }
@@ -41,14 +42,14 @@ $('slider').oninput = e => go(Number(e.target.value) - 1);
 $('number').onchange = e => go(THREE.MathUtils.clamp(Math.round(Number(e.target.value) || 1), 1, solutions.length) - 1);
 $('play').onclick = () => {
   if (timer !== null) return stop();
-  $('play').textContent = '■ 止める';
+  Pento.set($('play'), '■ Stop', '■ 止める');
   $('play').setAttribute('aria-pressed', 'true');
   show(current + 1);
   timer = setInterval(() => show(current + 1), 2200);
 };
 $('view').onclick = () => {
   flat = !flat;
-  $('view').textContent = flat ? '斜めから見る' : '正面から見る';
+  Pento.set($('view'), flat ? 'Angled view' : 'Front view', flat ? '斜めから見る' : '正面から見る');
   $('view').setAttribute('aria-pressed', String(flat));
 };
 document.addEventListener('visibilitychange', () => { if (document.hidden) stop(); });
@@ -100,13 +101,13 @@ try {
     moving.set(id, cubes);
   }
   $('slider').max = $('number').max = String(solutions.length);
-  $('total').textContent = '/ ' + solutions.length.toLocaleString('ja-JP');
+  $('total').textContent = '/ ' + solutions.length.toLocaleString('en-US');
   show(0, true);
   $('status').hidden = true;
   for (const id of ['prev','next','play','random','view','slider','number']) $(id).disabled = false;
 } catch (error) {
   console.error(error);
-  $('status').textContent = 'kit.glb または solutions.json を読み込めませんでした。data/models/ を確認してください。';
+  Pento.set($('status'), 'Could not load kit.glb or solutions.json. Check data/models/.', 'kit.glb または solutions.json を読み込めませんでした。data/models/ を確認してください。');
 }
 
 const clock = new THREE.Clock();
