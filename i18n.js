@@ -5,6 +5,23 @@
 (() => {
   'use strict';
   const dictionary = {
+  "Select folder": "フォルダを選択",
+  "Use downloads": "ダウンロードに戻す",
+  "Browser downloads": "ブラウザのダウンロード",
+  "Workspace view": "作業画面の表示",
+  "Edit": "編集",
+  "Artwork preview": "作品プレビュー",
+  "Artwork preview · Return to Edit to place pieces.": "作品プレビュー · ピースの配置は「編集」に戻って行います。",
+  "Artwork as it will be saved": "保存する作品のプレビュー",
+  "Preparing preview…": "プレビューを準備中…",
+  "Reset style": "スタイルを初期化",
+  "Reset appearance without changing your pieces": "ピースを変えずに見た目を初期設定に戻します",
+  "Hatch the egg": "たまごを割ってみよう",
+  "Close examples": "作例を閉じる",
+  "See the change in Artwork preview. The editing guide stays visible in Edit.": "作品プレビューで仕上がりを確認できます。編集画面では盤面が常に表示されます。",
+  "Choose colours, background and shape. Changing Board in artwork opens Artwork preview so you can see the result. Return to Edit to arrange pieces.": "配色、背景、画像の形を選びましょう。「作品に盤面を表示」を変更すると作品プレビューに切り替わります。ピースを並べるには「編集」に戻ります。",
+  "Drag to spin the view and scroll to zoom. Changing Floor in artwork opens Artwork preview so you can see the result. Return to Edit to arrange pieces.": "ドラッグで視点を回転、スクロールで拡大・縮小。「作品に床を表示」を変更すると作品プレビューに切り替わります。ピースを配置するには「編集」に戻ります。",
+  "Choose Select folder to save your PNGs and project JSON together. If folder selection is not supported, files use your browser downloads as usual.": "「フォルダを選択」でPNG画像と作品データを同じ場所に保存できます。対応していないブラウザでは通常どおりダウンロードされます。",
   "Pento Lab — Five squares. Endless possibilities.": "Pento Lab — 5つのマス、無限の可能性。",
   "Five squares. Endless possibilities.": "5つのマス、無限の可能性。",
   "Explore": "見る",

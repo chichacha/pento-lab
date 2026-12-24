@@ -14,16 +14,16 @@
 <body>
 <div id="app">
 <header>
-  <div class="title"><div class="title-copy"><h1 id="pentoTitle">PentoFigure</h1><p>2D illustration</p></div><nav aria-label="Explore Pento Lab"><a href="index.html">← Pento Lab</a><a href="gomasu_utility_3d.html">PentoStack</a><a class="guide-link" href="#guide">How to use</a><div data-language-switch></div></nav></div>
+  <div class="title"><div class="title-copy"><h1>PentoFigure</h1><p>2D illustration</p></div><nav aria-label="Explore Pento Lab"><a href="index.html">← Pento Lab</a><a href="gomasu_utility_3d.html">PentoStack</a><a class="guide-link" href="#guide">How to use</a><div data-language-switch></div></nav></div>
   <fieldset><legend>Board</legend><label>Columns <input type="number" id="cols" min="1" max="40" value="10"></label><label>Rows <input type="number" id="rows" min="1" max="40" value="6"></label><label><input type="checkbox" id="gravity"> Gravity</label></fieldset>
   <fieldset><legend>Piece</legend><button id="bRot" title="R or right-click">Rotate</button><button id="bFlip" title="F">Flip</button><button id="bDup" title="Ctrl+D">Duplicate</button><button id="bDel" title="Delete">Delete</button><button id="bUndo" title="Ctrl+Z">Undo</button><button id="bRedo" title="Ctrl+Y">Redo</button><button id="bNew">Clear</button></fieldset>
-  <fieldset><legend>Style</legend><label>Colours <select id="colours"><option value="original">Original</option><option value="poster">Poster</option><option value="sorbet">Sorbet</option><option value="ocean">Ocean</option><option value="forest">Forest</option><option value="neon">Neon</option><option value="pencil">Pencil sketch</option></select></label><label>Background <select id="bg"><option value="white">White</option><option value="paper" selected>Paper</option><option value="night">Night</option><option value="dark">Dark gray</option><option value="none">Transparent</option></select></label><label><input type="checkbox" id="faces" checked> Faces</label><label><input type="checkbox" id="letters" checked> Letters</label><label title="The board stays visible while editing. This changes PNG and GIF output only."><input type="checkbox" id="grid" checked> Board in artwork</label><label><input type="checkbox" id="tilt"> 3D view</label></fieldset>
-  <fieldset><legend>Save</legend><label>Name <input type="text" id="name" value="fig_001"></label><label>Shape <select id="shape"><option value="fit">Fit</option><option value="1">Square</option><option value="0.5625">Portrait 9:16</option><option value="1.7778">Wide 16:9</option></select></label><label>Cell <input type="number" id="px" min="20" max="300" value="120"> px</label><button id="bPng" class="main" title="Download one PNG without changing the filename. (Ctrl+S)">Save image</button><button id="bStep" title="Record an animation frame, download one PNG, and advance the filename.">Save step</button><button id="bJson" title="Save the editable composition as JSON.">Save project</button><button id="bOpen" title="Open a saved JSON project.">Open project</button></fieldset>
+  <fieldset><legend>Style</legend><label>Colours <select id="colours"><option value="original">Original</option><option value="poster">Poster</option><option value="sorbet">Sorbet</option><option value="ocean">Ocean</option><option value="forest">Forest</option><option value="neon">Neon</option><option value="pencil">Pencil sketch</option></select></label><label>Background <select id="bg"><option value="white">White</option><option value="paper" selected>Paper</option><option value="night">Night</option><option value="dark">Dark gray</option><option value="none">Transparent</option></select></label><label><input type="checkbox" id="faces" checked> Faces</label><label><input type="checkbox" id="letters" checked> Letters</label><label title="See the change in Artwork preview. The editing guide stays visible in Edit."><input type="checkbox" id="grid" checked> Board in artwork</label><label><input type="checkbox" id="tilt"> 3D view</label><button id="bResetStyle" type="button" title="Reset appearance without changing your pieces">Reset style</button></fieldset>
+  <fieldset><legend>Save</legend><label>Name <input type="text" id="name" value="fig_001"></label><label>Shape <select id="shape"><option value="fit">Fit</option><option value="1">Square</option><option value="0.5625">Portrait 9:16</option><option value="1.7778">Wide 16:9</option></select></label><label>Cell <input type="number" id="px" min="20" max="300" value="120"> px</label><button id="bPng" class="main" title="Download one PNG without changing the filename. (Ctrl+S)">Save image</button><button id="bStep" title="Record an animation frame, download one PNG, and advance the filename.">Save step</button><button id="bJson" title="Save the editable composition as JSON.">Save project</button><button id="bOpen" title="Open a saved JSON project.">Open project</button><div class="save-location"><button id="bFolder" type="button">Select folder</button><button id="bDownloads" type="button" hidden>Use downloads</button><span id="saveDestination" role="status">Browser downloads</span></div></fieldset>
   <input type="file" id="file" accept=".json" hidden>
 </header>
 <div id="pool" aria-label="Pieces. Drag one onto the board, or tap to add it."></div>
-<div id="stage" aria-label="2D illustration workspace"></div>
-<footer class="figure-footer"><span id="msg" role="status">Drag a piece onto the board.</span><div id="examples" aria-label="Example figures" hidden><span class="strip-label">Examples</span></div><div class="animation-bar"><div><strong>Animation</strong> <span id="animationCount" role="status">0 frames recorded</span></div><button id="bAnimation" type="button">Preview &amp; GIF</button></div></footer>
+<div id="stage" aria-label="2D illustration workspace"><div class="studio-view" role="group" aria-label="Workspace view"><button id="bEditView" type="button" aria-pressed="true">Edit</button><button id="bArtworkView" type="button" aria-pressed="false">Artwork preview</button></div><div id="artworkPreview" class="artwork-preview" hidden><div class="artwork-caption">Artwork preview · Return to Edit to place pieces.</div><div class="artwork-image-wrap"><img id="artworkImage" alt="Artwork as it will be saved" hidden><p id="artworkStatus" role="status">Preparing preview…</p></div></div></div>
+<footer class="figure-footer"><div class="figure-message"><span id="msg" role="status">Drag a piece onto the board.</span><button id="bEgg" class="egg-button" type="button" aria-label="Hatch the egg" title="Hatch the egg" aria-expanded="false" aria-controls="examples"><span aria-hidden="true">🥚</span></button></div><div id="examples" aria-label="Example figures" hidden><span class="strip-label">Examples</span></div><div class="animation-bar"><div><strong>Animation</strong> <span id="animationCount" role="status">0 frames recorded</span></div><button id="bAnimation" type="button">Preview &amp; GIF</button></div></footer>
 </div>
 <dialog id="animationDialog" class="animation-dialog" aria-labelledby="animationTitle">
   <div class="animation-heading"><h2 id="animationTitle">Animation</h2><button id="bCloseAnimation" type="button">Close</button></div>
@@ -58,12 +58,12 @@
 <li><svg viewBox="0 0 200 110" role="img" aria-label="A piece being dragged to the board"><rect x="40" y="24" width="22" height="22" rx="4" fill="#FFADA6" stroke="#22356f" stroke-width="2"/><rect x="62" y="24" width="22" height="22" rx="4" fill="#FFADA6" stroke="#22356f" stroke-width="2"/><rect x="18" y="46" width="22" height="22" rx="4" fill="#FFADA6" stroke="#22356f" stroke-width="2"/><rect x="40" y="46" width="22" height="22" rx="4" fill="#FFADA6" stroke="#22356f" stroke-width="2"/><rect x="40" y="68" width="22" height="22" rx="4" fill="#FFADA6" stroke="#22356f" stroke-width="2"/><path d="M96 40Q130 14 158 46" fill="none" stroke="#ff6f61" stroke-width="4" stroke-linecap="round" stroke-dasharray="7 7"/><path d="M147 45L158 47L160 35" fill="none" stroke="#ff6f61" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><rect x="130" y="56" width="56" height="44" rx="6" fill="none" stroke="#22356f" stroke-width="2" stroke-dasharray="5 5"/></svg><h3>Pick a piece</h3><p>Drag it from the side tray to the board, or just tap it. Use as many of each as you like.</p></li>
 <li><svg viewBox="0 0 200 110" role="img" aria-label="A piece being turned"><rect x="30" y="22" width="24" height="24" rx="4" fill="#6BB091" stroke="#22356f" stroke-width="2"/><rect x="54" y="22" width="24" height="24" rx="4" fill="#6BB091" stroke="#22356f" stroke-width="2"/><rect x="30" y="46" width="24" height="24" rx="4" fill="#6BB091" stroke="#22356f" stroke-width="2"/><rect x="54" y="46" width="24" height="24" rx="4" fill="#6BB091" stroke="#22356f" stroke-width="2"/><rect x="30" y="70" width="24" height="24" rx="4" fill="#6BB091" stroke="#22356f" stroke-width="2"/><path d="M100 40Q122 16 146 36" fill="none" stroke="#ff6f61" stroke-width="4" stroke-linecap="round" stroke-dasharray="7 7"/><path d="M134 37L146 37L146 25" fill="none" stroke="#ff6f61" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><rect x="118" y="48" width="22" height="22" rx="4" fill="#6BB091" stroke="#22356f" stroke-width="2"/><rect x="140" y="48" width="22" height="22" rx="4" fill="#6BB091" stroke="#22356f" stroke-width="2"/><rect x="162" y="48" width="22" height="22" rx="4" fill="#6BB091" stroke="#22356f" stroke-width="2"/><rect x="140" y="70" width="22" height="22" rx="4" fill="#6BB091" stroke="#22356f" stroke-width="2"/><rect x="162" y="70" width="22" height="22" rx="4" fill="#6BB091" stroke="#22356f" stroke-width="2"/></svg><h3>Turn or flip</h3><p>Press Rotate or Flip. The face always stays the right way up.</p></li>
 <li><svg viewBox="0 0 200 110" role="img" aria-label="A piece dropping onto a stack"><path d="M10 100H190" stroke="#22356f" stroke-width="3"/><rect x="55" y="78" width="22" height="22" rx="4" fill="#85D7EF" stroke="#22356f" stroke-width="2"/><rect x="77" y="78" width="22" height="22" rx="4" fill="#85D7EF" stroke="#22356f" stroke-width="2"/><rect x="99" y="78" width="22" height="22" rx="4" fill="#85D7EF" stroke="#22356f" stroke-width="2"/><rect x="121" y="78" width="22" height="22" rx="4" fill="#85D7EF" stroke="#22356f" stroke-width="2"/><rect x="77" y="56" width="22" height="22" rx="4" fill="#85D7EF" stroke="#22356f" stroke-width="2"/><rect x="77" y="4" width="18" height="18" rx="4" fill="#FEE1A7" stroke="#22356f" stroke-width="2"/><rect x="95" y="4" width="18" height="18" rx="4" fill="#FEE1A7" stroke="#22356f" stroke-width="2"/><rect x="113" y="4" width="18" height="18" rx="4" fill="#FEE1A7" stroke="#22356f" stroke-width="2"/><rect x="95" y="22" width="18" height="18" rx="4" fill="#FEE1A7" stroke="#22356f" stroke-width="2"/><rect x="95" y="40" width="18" height="18" rx="4" fill="#FEE1A7" stroke="#22356f" stroke-width="2"/><path d="M150 12V54" fill="none" stroke="#ff6f61" stroke-width="4" stroke-linecap="round" stroke-dasharray="7 7"/><path d="M142 45L150 55L158 45" fill="none" stroke="#ff6f61" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><h3>Drop it in</h3><p>Pieces snap to squares. Switch on Gravity to make them fall and stack.</p></li>
-<li><svg viewBox="0 0 200 110" role="img" aria-label="A saved picture"><rect x="44" y="8" width="112" height="94" rx="8" fill="#fff" stroke="#22356f" stroke-width="3"/><rect x="90" y="26" width="20" height="20" rx="4" fill="#CBBBE8" stroke="#22356f" stroke-width="2"/><rect x="110" y="26" width="20" height="20" rx="4" fill="#CBBBE8" stroke="#22356f" stroke-width="2"/><rect x="70" y="46" width="20" height="20" rx="4" fill="#CBBBE8" stroke="#22356f" stroke-width="2"/><rect x="90" y="46" width="20" height="20" rx="4" fill="#CBBBE8" stroke="#22356f" stroke-width="2"/><rect x="90" y="66" width="20" height="20" rx="4" fill="#CBBBE8" stroke="#22356f" stroke-width="2"/><circle cx="152" cy="90" r="17" fill="#ffd23f" stroke="#22356f" stroke-width="3"/><path d="M144 90l6 6 11-12" fill="none" stroke="#22356f" stroke-width="4" stroke-linecap="round"/></svg><h3>Save the image</h3><p>Choose colours, background and shape, then press Save image. The board stays visible while editing; Board in artwork controls whether it appears in PNG and GIF exports.</p></li>
+<li><svg viewBox="0 0 200 110" role="img" aria-label="A saved picture"><rect x="44" y="8" width="112" height="94" rx="8" fill="#fff" stroke="#22356f" stroke-width="3"/><rect x="90" y="26" width="20" height="20" rx="4" fill="#CBBBE8" stroke="#22356f" stroke-width="2"/><rect x="110" y="26" width="20" height="20" rx="4" fill="#CBBBE8" stroke="#22356f" stroke-width="2"/><rect x="70" y="46" width="20" height="20" rx="4" fill="#CBBBE8" stroke="#22356f" stroke-width="2"/><rect x="90" y="46" width="20" height="20" rx="4" fill="#CBBBE8" stroke="#22356f" stroke-width="2"/><rect x="90" y="66" width="20" height="20" rx="4" fill="#CBBBE8" stroke="#22356f" stroke-width="2"/><circle cx="152" cy="90" r="17" fill="#ffd23f" stroke="#22356f" stroke-width="3"/><path d="M144 90l6 6 11-12" fill="none" stroke="#22356f" stroke-width="4" stroke-linecap="round"/></svg><h3>Save the image</h3><p>Choose colours, background and shape. Changing Board in artwork opens Artwork preview so you can see the result. Return to Edit to arrange pieces.</p></li>
 </ol>
 <div class="notes">
 <div><h2>Shortcuts</h2><dl><dt><kbd>R</kbd> or right-click</dt><dd>rotate</dd><dt><kbd>F</kbd></dt><dd>flip</dd><dt><kbd>Delete</kbd></dt><dd>remove, or drag the piece off the board</dd><dt><kbd>Arrows</kbd></dt><dd>nudge one square</dd><dt><kbd>Ctrl / ⌘</kbd> <kbd>D</kbd></dt><dd>duplicate</dd><dt><kbd>Ctrl / ⌘</kbd> <kbd>Z</kbd> / <kbd>Y</kbd></dt><dd>undo / redo</dd><dt><kbd>Ctrl / ⌘</kbd> <kbd>S</kbd></dt><dd>save image</dd></dl></div>
 <div><h2>Make a sequence or animation</h2><p>Start with a name such as fig_001. After each move, click Save step. It downloads a PNG, records an editable animation frame, and advances the filename.</p><p>Open Preview &amp; GIF to play the recorded frames, change the timing, remove unwanted frames, or export an animated GIF.</p><p>When you finish, give the composition a name and click Save project once. The JSON includes the final layout and recorded frames, so you can reopen the whole animation later.</p><p>Pencil sketch colours suit printed guides.</p></div>
-<div><h2>Share your work</h2><p><b>Save image</b> exports a PNG. <b>Save project</b> keeps the editable layout as JSON; use <b>Open project</b> to reopen it later or on another computer. Your last layout is saved only in this browser.</p></div>
+<div><h2>Share your work</h2><p>Choose Select folder to save your PNGs and project JSON together. If folder selection is not supported, files use your browser downloads as usual.</p><p><b>Save image</b> exports a PNG. <b>Save project</b> keeps the editable layout as JSON; use <b>Open project</b> to reopen it later or on another computer. Your last layout is saved only in this browser.</p></div>
 </div>
 </section>
 <script>Pento.init();</script>
@@ -71,6 +71,7 @@
 import * as THREE from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
+import {studioFiles,artworkPreview} from './studio-tools.js';
 import {MAX_FRAMES,newAnimation,readAnimation,snapshotFrame,animationSettings,animationLayout,delayFor,encodeAnimation} from './pento-animation.js';
 
 // Same starting shapes as PentoFigure.html, so saved data means the same thing in both
@@ -87,6 +88,7 @@ const POSTER = {"I":"#206E72","P":"#822D2F","L":"#3D4F49","N":"#5E362E","U":"#C4
 // name: [columns, rows, [[piece, quarter turns, flipped, column, row], ...]]
 const EXAMPLES = {"F":[9,9,[["I",1,0,3,0],["P",2,0,7,0],["L",1,0,3,1],["N",3,1,3,2],["U",1,0,0,3],["X",0,0,1,3],["Y",2,1,4,3],["Z",0,0,3,5],["V",0,0,3,6]]],"I":[3,15,[["P",1,0,0,0],["F",3,0,0,1],["N",2,1,0,3],["Y",2,1,1,3],["T",3,0,0,6],["U",3,0,1,8],["L",2,1,0,9],["Z",0,1,0,11],["V",3,0,0,12]]],"L":[6,12,[["I",0,0,0,0],["P",0,1,1,0],["N",0,1,1,2],["F",2,1,0,4],["T",3,0,0,6],["W",1,0,0,8],["Z",1,1,2,9],["V",2,0,3,9],["Y",1,0,0,10]]],"N":[6,12,[["L",2,1,3,0],["P",2,0,4,0],["F",0,0,3,3],["I",0,0,5,4],["Z",1,0,1,5],["Y",0,1,0,6],["T",1,0,2,6],["W",1,0,1,8],["U",0,0,0,10]]],"P":[6,9,[["F",0,1,0,0],["L",3,1,2,0],["I",0,0,0,1],["W",3,0,1,1],["N",0,1,4,1],["Z",1,0,1,3],["T",2,0,3,3],["Y",0,0,1,5],["U",1,0,0,6]]],"T":[9,9,[["I",1,0,0,0],["F",0,1,5,0],["U",3,0,7,0],["P",3,0,0,1],["L",3,1,2,1],["W",2,0,3,2],["Y",2,0,3,3],["Z",0,1,3,5],["V",3,0,3,6]]],"U":[9,6,[["I",0,0,0,0],["L",2,1,1,0],["V",1,0,6,0],["N",2,1,2,1],["Z",0,1,6,1],["Y",0,0,7,2],["T",2,0,3,3],["W",0,0,5,3],["P",1,1,0,4]]],"V":[9,9,[["L",2,1,6,0],["N",0,0,7,0],["I",0,0,8,2],["P",0,1,6,4],["U",1,0,0,6],["F",0,0,1,6],["W",1,0,3,6],["Z",1,1,6,6],["Y",1,0,4,7]]],"W":[9,9,[["I",0,0,0,0],["L",2,1,1,0],["N",2,1,2,1],["Z",0,1,3,3],["P",1,1,0,4],["T",2,0,4,4],["V",0,0,3,6],["U",3,0,7,6],["Y",3,0,4,7]]],"X":[9,9,[["I",0,0,3,0],["L",2,1,4,0],["V",0,0,5,1],["U",2,0,0,3],["T",1,0,6,3],["Y",1,0,0,4],["N",3,0,4,4],["F",3,1,3,5],["P",1,1,3,7]]],"Y":[6,12,[["L",2,0,3,0],["I",0,0,5,0],["V",3,0,1,1],["T",3,0,0,3],["N",1,1,1,4],["P",0,1,4,5],["W",0,0,3,6],["F",3,0,3,8],["U",0,0,3,10]]],"Z":[9,9,[["I",1,0,0,0],["F",1,1,3,0],["P",3,1,0,1],["L",2,0,2,2],["N",0,0,4,2],["T",2,0,4,4],["V",0,0,3,6],["U",3,0,7,6],["Y",3,0,4,7]]]};
 const $ = id => document.getElementById(id);
+let artworkMode = null;
 
 let fig = {cols:10, rows:6, pieces:[]};     // piece: {k, rot 0-3, flip, x, y} in cells
 let sel = null, drag = null, undo = [], redo = [];
@@ -183,6 +185,7 @@ function draw() {
   renderer.setSize(w, h);
   frame(view, w, h);
   renderer.render(scene, camera);
+  artworkMode?.refresh();
 }
 const PALETTES = {"poster":{"I":"#206E72","P":"#822D2F","L":"#3D4F49","N":"#5E362E","U":"#C42631","X":"#E46D36","Y":"#E6943B","Z":"#E8BF41","V":"#D13832","F":"#1290A0","T":"#AA2430","W":"#E04C32"},"sorbet":{"F":"#FF9AA2","I":"#FFB7B2","L":"#FFDAC1","N":"#FFF1B5","P":"#E2F0CB","T":"#B5EAD7","U":"#A8E6E2","V":"#AFD7F5","W":"#C7CEEA","X":"#E0BBE4","Y":"#F6C1DC","Z":"#F8E1C4"},"ocean":{"F":"#7FDBDA","I":"#49C6E5","L":"#9BE7FF","N":"#5AA9E6","P":"#B8F2E6","T":"#3FB8AF","U":"#8ECAE6","V":"#A9D6E5","W":"#6FA8DC","X":"#CDEFF2","Y":"#56CFE1","Z":"#BFD7FF"},"forest":{"F":"#C9D99A","I":"#A7C957","L":"#E9D8A6","N":"#8AB17D","P":"#D4A373","T":"#B5C99A","U":"#E6B89C","V":"#97A97C","W":"#CCD5AE","X":"#DDA15E","Y":"#A3C4A3","Z":"#F0E0BC"},"neon":{"F":"#FF5D8F","I":"#FF8A3D","L":"#FFD23F","N":"#C6F432","P":"#3DF58B","T":"#2EF2D0","U":"#31D2FF","V":"#6C9BFF","W":"#A77BFF","X":"#E36BFF","Y":"#FF66C4","Z":"#FF7A7A"},"pencil":{"F":"#F4F4F2","I":"#E3E3E0","L":"#D2D2CF","N":"#C2C2BF","P":"#EDEDEA","T":"#DADAD7","U":"#CACAC7","V":"#BABAB7","W":"#E8E8E5","X":"#D6D6D3","Y":"#C6C6C3","Z":"#B4B4B1"}};
 const tints = {};
@@ -490,13 +493,19 @@ for (const id of ['cols','rows']) $(id).onchange = () => {
 $('gravity').onchange = commit;
 for (const id of ['faces','tilt','bg']) $(id).onchange = () => { keep(); render(); };
 $('letters').onchange = $('colours').onchange = () => { keep(); thumbnails(); render(); };
-for (const id of ['shape','px','grid']) $(id).onchange = keep;
+for (const id of ['shape','px']) $(id).onchange = () => { keep(); artworkMode.refresh(); };
+$('grid').onchange = () => { keep(); artworkMode.show(); };
+$('bResetStyle').onclick = () => {
+  restorePresentation({colours:'original',bg:'paper',faces:true,letters:true,grid:true,tilt:false,shape:'fit',px:120});
+  keep(); thumbnails(); render();
+  say('Default style restored. Your pieces and frames are unchanged.', 'スタイルを初期設定に戻しました。ピースとフレームはそのままです。');
+};
 $('name').onchange = keep;
 new ResizeObserver(render).observe($('stage'));
 
 /* ---------- save and open ---------- */
 const fileName = () => $('name').value.trim().replace(/[\\/:*?"<>|]/g, '_') || 'figure';
-function picture() {
+function picture(maxEdge = 4096) {
   const chosen = sel, px = Math.min(300, Math.max(20, +$('px').value || 120));
   sel = null;
   try {
@@ -505,7 +514,7 @@ function picture() {
     let w = b.x1 - b.x0, h = b.y1 - b.y0;
     const shape = $('shape').value === 'fit' ? w / h : +$('shape').value;
     if (w / h < shape) w = h * shape; else h = w / shape;
-    const scale = Math.min(px, 4096 / Math.max(w, h)), W = Math.round(w * scale), H = Math.round(h * scale);
+    const scale = Math.min(px, maxEdge / Math.max(w, h)), W = Math.round(w * scale), H = Math.round(h * scale);
     const cx = (b.x0 + b.x1) / 2, cy = (b.y0 + b.y1) / 2;
     renderer.setPixelRatio(1);
     renderer.setSize(W, H, false);
@@ -523,6 +532,7 @@ function picture() {
     render();
   }
 }
+artworkMode = artworkPreview(picture, () => !drag && !exporting);
 function data() {                            // same format as PentoFigure.html
   const rows = Array.from({length:fig.rows}, () => Array(fig.cols).fill('.')), inside = [], outside = [];
   for (const p of fig.pieces) {
@@ -537,13 +547,7 @@ function data() {                            // same format as PentoFigure.html
   return JSON.stringify({format:'pento-figure', version:1, name:fileName(), image:fileName() + '.png', cols:fig.cols, rows:fig.rows,
     grid:rows.map(r => r.join('')), pieces:inside, outside, options:{letters:$('letters').checked, outside:true, bg, px:60}, presentation:presentation(), animation}, null, 1);
 }
-function download(name, blob) {
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(blob);
-  a.download = name;
-  a.click();
-  setTimeout(() => URL.revokeObjectURL(a.href), 60000);
-}
+const files = studioFiles(say);
 let exporting = false;
 async function savePicture(advance = false) {
   if (drag || exporting) return false;
@@ -558,7 +562,7 @@ async function savePicture(advance = false) {
     // Record the composition before asynchronous PNG encoding.
     const recorded = advance ? snapshotFrame(name,fig,presentation()) : null;
     const png = await picture();
-    download(name + '.png', png);
+    if (!await files.save(name + '.png', png)) return false;
     if (recorded) {
       animation.frames.push(recorded);
       resetAnimationPreview();
@@ -570,7 +574,7 @@ async function savePicture(advance = false) {
       if (autoName) say(`Saved ${name}.png · Frame ${animation.frames.length} recorded · Next: ${next}.png`, `${name}.png を保存・フレーム ${animation.frames.length} を記録しました。次は ${next}.png`);
       else say(`Saved ${name}.png · Frame ${animation.frames.length} recorded`, `${name}.png を保存・フレーム ${animation.frames.length} を記録しました。`);
     } else {
-      say('Downloaded ' + name + '.png', name + '.png をダウンロードしました。');
+      say('Saved ' + name + '.png', name + '.png を保存しました。');
     }
     return true;
   } catch (e) {
@@ -579,6 +583,7 @@ async function savePicture(advance = false) {
   } finally {
     exporting = false;
     syncFileControls();
+    artworkMode.refresh();
   }
 }
 function open(text) {
@@ -607,8 +612,15 @@ function nextStepName(name) {
 }
 $('bPng').onclick = () => savePicture();
 $('bStep').onclick = () => savePicture(true);
-$('bJson').onclick = () => { if (!drag && !exporting) download(fileName() + '.json', new Blob([data()], {type:'application/json'})); };
-$('bOpen').onclick = () => { if (!exporting) $('file').click(); };
+$('bJson').onclick = async () => {
+  if (drag || exporting) return;
+  exporting = true; syncFileControls();
+  const name = fileName() + '.json';
+  try { if (await files.save(name, new Blob([data()], {type:'application/json'}))) say('Saved ' + name, name + ' を保存しました。'); }
+  catch (e) { say('Could not save: ' + e.message, '保存できませんでした：' + Pento.error(e)); }
+  finally { exporting = false; syncFileControls(); artworkMode.refresh(); }
+};
+$('bOpen').onclick = () => { if (!exporting) files.open(text => { open(text); say('Opened.', '開きました。'); }); };
 $('file').onchange = async e => {
   const f = e.target.files[0];
   e.target.value = '';
@@ -672,7 +684,8 @@ function syncAnimationSettings() {
   $('gifLoop').checked=a.loop;
 }
 function syncFileControls() {
-  for (const id of ['bPng','bStep','bJson','bOpen','bAnimation']) $(id).disabled=exporting;
+  files.setBusy(exporting);
+  for (const id of ['bPng','bStep','bJson','bOpen','bAnimation','bDownloads']) $(id).disabled=exporting;
 }
 function updateAnimationUI() {
   const n=animation.frames.length;
@@ -811,9 +824,10 @@ $('bExportGif').onclick=async()=>{
       progress:(done,total)=>animationSay(`Encoding GIF: ${done} / ${total}`,`GIFを作成中：${done} / ${total}`)
     });
     if (blob && !gifCancelled) {
-      download(name+'.gif',blob);
-      animationSay('Downloaded '+name+'.gif',name+'.gif をダウンロードしました。');
-      say('Downloaded '+name+'.gif',name+'.gif をダウンロードしました。');
+      if (await files.save(name+'.gif',blob)) {
+        animationSay('Saved '+name+'.gif',name+'.gif を保存しました。');
+        say('Saved '+name+'.gif',name+'.gif を保存しました。');
+      } else animationSay('GIF export cancelled.','GIFの書き出しを中止しました。');
     } else animationSay('GIF export cancelled.','GIFの書き出しを中止しました。');
   } catch (e) {
     console.error(e);
@@ -826,15 +840,14 @@ $('bExportGif').onclick=async()=>{
 };
 
 /* ---------- secret examples ---------- */
-function toggleExamples() { $('examples').hidden = !$('examples').hidden; }
-// Five quick taps on the title (or Shift+E) reveal the finished figures.
-let titleTaps = 0, lastTitleTap = 0;
-$('pentoTitle').addEventListener('click', () => {
-  const now = Date.now();
-  titleTaps = now - lastTitleTap > 1200 ? 1 : titleTaps + 1;
-  lastTitleTap = now;
-  if (titleTaps === 5) { titleTaps = 0; toggleExamples(); }
-});
+function toggleExamples() {
+  const hidden = $('examples').hidden = !$('examples').hidden;
+  $('bEgg').setAttribute('aria-expanded', String(!hidden));
+  $('bEgg').querySelector('span').textContent = hidden ? '🥚' : '🐣';
+  Pento.set($('bEgg'), hidden ? 'Hatch the egg' : 'Close examples', hidden ? 'たまごを割ってみよう' : '作例を閉じる', 'title');
+  Pento.set($('bEgg'), hidden ? 'Hatch the egg' : 'Close examples', hidden ? 'たまごを割ってみよう' : '作例を閉じる', 'aria-label');
+}
+$('bEgg').onclick = toggleExamples;
 function loadExample(name) {
   if (drag) return;
   const [cols, rows, list] = EXAMPLES[name];

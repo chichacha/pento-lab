@@ -17,13 +17,13 @@
   <div class="title"><div class="title-copy"><h1>PentoStack</h1><p>3D illustration</p></div><nav aria-label="Explore Pento Lab"><a href="index.html">← Pento Lab</a><a href="gomasu_utility_2d.html">PentoFigure</a><a class="guide-link" href="#guide">How to use</a><div data-language-switch></div></nav></div>
   <fieldset><legend>Floor</legend><label>Width <input type="number" id="width" min="3" max="16" value="8"></label><label>Depth <input type="number" id="depth" min="3" max="16" value="6"></label></fieldset>
   <fieldset><legend>Piece</legend><button id="bTurn" title="R">Turn</button><button id="bTip" title="T">Tip</button><button id="bRoll" title="E">Roll</button><button id="bCancel" title="Delete">Remove</button><button id="bUndo" title="Ctrl+Z">Undo</button><button id="bRedo" title="Ctrl+Y">Redo</button><button id="bClear">Clear</button></fieldset>
-  <fieldset><legend>Style</legend><label>Colours <select id="colours"><option value="original">Original</option><option value="poster">Poster</option><option value="sorbet">Sorbet</option><option value="ocean">Ocean</option><option value="forest">Forest</option><option value="neon">Neon</option><option value="pencil">Pencil sketch</option></select></label><label>Background <select id="bg"><option value="white">White</option><option value="paper" selected>Paper</option><option value="night">Night</option><option value="dark">Dark gray</option><option value="none">Transparent</option></select></label><label><input type="checkbox" id="faces" checked> Faces</label><label><input type="checkbox" id="letters" checked> Letters</label><label title="The floor stays visible while editing. This changes PNG output only."><input type="checkbox" id="exportFloor" checked> Floor in artwork</label></fieldset>
+  <fieldset><legend>Style</legend><label>Colours <select id="colours"><option value="original">Original</option><option value="poster">Poster</option><option value="sorbet">Sorbet</option><option value="ocean">Ocean</option><option value="forest">Forest</option><option value="neon">Neon</option><option value="pencil">Pencil sketch</option></select></label><label>Background <select id="bg"><option value="white">White</option><option value="paper" selected>Paper</option><option value="night">Night</option><option value="dark">Dark gray</option><option value="none">Transparent</option></select></label><label><input type="checkbox" id="faces" checked> Faces</label><label><input type="checkbox" id="letters" checked> Letters</label><label title="See the change in Artwork preview. The editing guide stays visible in Edit."><input type="checkbox" id="exportFloor" checked> Floor in artwork</label><button id="bResetStyle" type="button" title="Reset appearance without changing your pieces">Reset style</button></fieldset>
   <fieldset><legend>View</legend><button data-view="0,0.08">Front</button><button data-view="0.7,0.6">Corner</button><button data-view="0,1.5">Top</button></fieldset>
-  <fieldset><legend>Save</legend><label>Name <input type="text" id="name" value="step_001"></label><button id="bPng" class="main" title="Download one PNG without changing the filename.">Save image</button><button id="bStep" title="Download one PNG and advance the filename.">Save step</button><button id="bJson" title="Save the editable composition as JSON.">Save project</button><button id="bOpen" title="Open a saved JSON project.">Open project</button></fieldset>
+  <fieldset><legend>Save</legend><label>Name <input type="text" id="name" value="step_001"></label><button id="bPng" class="main" title="Download one PNG without changing the filename.">Save image</button><button id="bStep" title="Download one PNG and advance the filename.">Save step</button><button id="bJson" title="Save the editable composition as JSON.">Save project</button><button id="bOpen" title="Open a saved JSON project.">Open project</button><div class="save-location"><button id="bFolder" type="button">Select folder</button><button id="bDownloads" type="button" hidden>Use downloads</button><span id="saveDestination" role="status">Browser downloads</span></div></fieldset>
   <input type="file" id="file" accept=".json" hidden>
 </header>
 <div id="pool" aria-label="Pieces"></div>
-<div id="stage" aria-label="3D illustration workspace"></div>
+<div id="stage" aria-label="3D illustration workspace"><div class="studio-view" role="group" aria-label="Workspace view"><button id="bEditView" type="button" aria-pressed="true">Edit</button><button id="bArtworkView" type="button" aria-pressed="false">Artwork preview</button></div><div id="artworkPreview" class="artwork-preview" hidden><div class="artwork-caption">Artwork preview · Return to Edit to place pieces.</div><div class="artwork-image-wrap"><img id="artworkImage" alt="Artwork as it will be saved" hidden><p id="artworkStatus" role="status">Preparing preview…</p></div></div></div>
 <footer><span id="msg" role="status">Pick a piece, then click the floor or another piece to stack it.</span> <span id="count"></span></footer>
 </div>
 <section id="guide">
@@ -32,12 +32,12 @@
 <li><svg viewBox="0 0 200 110" role="img" aria-label="A piece being dragged to the board"><rect x="40" y="24" width="22" height="22" rx="4" fill="#FFADA6" stroke="#22356f" stroke-width="2"/><rect x="62" y="24" width="22" height="22" rx="4" fill="#FFADA6" stroke="#22356f" stroke-width="2"/><rect x="18" y="46" width="22" height="22" rx="4" fill="#FFADA6" stroke="#22356f" stroke-width="2"/><rect x="40" y="46" width="22" height="22" rx="4" fill="#FFADA6" stroke="#22356f" stroke-width="2"/><rect x="40" y="68" width="22" height="22" rx="4" fill="#FFADA6" stroke="#22356f" stroke-width="2"/><path d="M96 40Q130 14 158 46" fill="none" stroke="#ff6f61" stroke-width="4" stroke-linecap="round" stroke-dasharray="7 7"/><path d="M147 45L158 47L160 35" fill="none" stroke="#ff6f61" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><rect x="130" y="56" width="56" height="44" rx="6" fill="none" stroke="#22356f" stroke-width="2" stroke-dasharray="5 5"/></svg><h3>Pick a piece</h3><p>Choose it from the side tray. It waits above the floor until you place it.</p></li>
 <li><svg viewBox="0 0 200 110" role="img" aria-label="A piece being turned"><rect x="30" y="22" width="24" height="24" rx="4" fill="#6BB091" stroke="#22356f" stroke-width="2"/><rect x="54" y="22" width="24" height="24" rx="4" fill="#6BB091" stroke="#22356f" stroke-width="2"/><rect x="30" y="46" width="24" height="24" rx="4" fill="#6BB091" stroke="#22356f" stroke-width="2"/><rect x="54" y="46" width="24" height="24" rx="4" fill="#6BB091" stroke="#22356f" stroke-width="2"/><rect x="30" y="70" width="24" height="24" rx="4" fill="#6BB091" stroke="#22356f" stroke-width="2"/><path d="M100 40Q122 16 146 36" fill="none" stroke="#ff6f61" stroke-width="4" stroke-linecap="round" stroke-dasharray="7 7"/><path d="M134 37L146 37L146 25" fill="none" stroke="#ff6f61" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><rect x="118" y="48" width="22" height="22" rx="4" fill="#6BB091" stroke="#22356f" stroke-width="2"/><rect x="140" y="48" width="22" height="22" rx="4" fill="#6BB091" stroke="#22356f" stroke-width="2"/><rect x="162" y="48" width="22" height="22" rx="4" fill="#6BB091" stroke="#22356f" stroke-width="2"/><rect x="140" y="70" width="22" height="22" rx="4" fill="#6BB091" stroke="#22356f" stroke-width="2"/><rect x="162" y="70" width="22" height="22" rx="4" fill="#6BB091" stroke="#22356f" stroke-width="2"/></svg><h3>Turn, tip, roll</h3><p>Turn spins it, Tip lays it down or stands it up, Roll cartwheels it.</p></li>
 <li><svg viewBox="0 0 200 110" role="img" aria-label="A piece dropping onto a stack"><path d="M10 100H190" stroke="#22356f" stroke-width="3"/><rect x="55" y="78" width="22" height="22" rx="4" fill="#85D7EF" stroke="#22356f" stroke-width="2"/><rect x="77" y="78" width="22" height="22" rx="4" fill="#85D7EF" stroke="#22356f" stroke-width="2"/><rect x="99" y="78" width="22" height="22" rx="4" fill="#85D7EF" stroke="#22356f" stroke-width="2"/><rect x="121" y="78" width="22" height="22" rx="4" fill="#85D7EF" stroke="#22356f" stroke-width="2"/><rect x="77" y="56" width="22" height="22" rx="4" fill="#85D7EF" stroke="#22356f" stroke-width="2"/><rect x="77" y="4" width="18" height="18" rx="4" fill="#FEE1A7" stroke="#22356f" stroke-width="2"/><rect x="95" y="4" width="18" height="18" rx="4" fill="#FEE1A7" stroke="#22356f" stroke-width="2"/><rect x="113" y="4" width="18" height="18" rx="4" fill="#FEE1A7" stroke="#22356f" stroke-width="2"/><rect x="95" y="22" width="18" height="18" rx="4" fill="#FEE1A7" stroke="#22356f" stroke-width="2"/><rect x="95" y="40" width="18" height="18" rx="4" fill="#FEE1A7" stroke="#22356f" stroke-width="2"/><path d="M150 12V54" fill="none" stroke="#ff6f61" stroke-width="4" stroke-linecap="round" stroke-dasharray="7 7"/><path d="M142 45L150 55L158 45" fill="none" stroke="#ff6f61" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><h3>Drop it</h3><p>Click the floor or a piece. On a phone, tap the same spot twice. Click a placed piece to pick it up.</p></li>
-<li><svg viewBox="0 0 200 110" role="img" aria-label="The view spinning around a stack"><rect x="78" y="6" width="22" height="22" rx="4" fill="#FFAFD0" stroke="#22356f" stroke-width="2"/><rect x="78" y="28" width="22" height="22" rx="4" fill="#FFAFD0" stroke="#22356f" stroke-width="2"/><rect x="78" y="50" width="22" height="22" rx="4" fill="#FFAFD0" stroke="#22356f" stroke-width="2"/><rect x="78" y="72" width="22" height="22" rx="4" fill="#FFAFD0" stroke="#22356f" stroke-width="2"/><rect x="100" y="72" width="22" height="22" rx="4" fill="#FFAFD0" stroke="#22356f" stroke-width="2"/><path d="M40 66C30 108 170 108 160 66" fill="none" stroke="#ff6f61" stroke-width="4" stroke-linecap="round" stroke-dasharray="7 7"/><path d="M150 74L160 64L170 76" fill="none" stroke="#ff6f61" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><h3>Look around and save</h3><p>Drag to spin the view and scroll to zoom, then press Save image. The floor stays visible while editing; Floor in artwork controls whether it appears in PNG exports.</p></li>
+<li><svg viewBox="0 0 200 110" role="img" aria-label="The view spinning around a stack"><rect x="78" y="6" width="22" height="22" rx="4" fill="#FFAFD0" stroke="#22356f" stroke-width="2"/><rect x="78" y="28" width="22" height="22" rx="4" fill="#FFAFD0" stroke="#22356f" stroke-width="2"/><rect x="78" y="50" width="22" height="22" rx="4" fill="#FFAFD0" stroke="#22356f" stroke-width="2"/><rect x="78" y="72" width="22" height="22" rx="4" fill="#FFAFD0" stroke="#22356f" stroke-width="2"/><rect x="100" y="72" width="22" height="22" rx="4" fill="#FFAFD0" stroke="#22356f" stroke-width="2"/><path d="M40 66C30 108 170 108 160 66" fill="none" stroke="#ff6f61" stroke-width="4" stroke-linecap="round" stroke-dasharray="7 7"/><path d="M150 74L160 64L170 76" fill="none" stroke="#ff6f61" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><h3>Look around and save</h3><p>Drag to spin the view and scroll to zoom. Changing Floor in artwork opens Artwork preview so you can see the result. Return to Edit to arrange pieces.</p></li>
 </ol>
 <div class="notes">
 <div><h2>Shortcuts</h2><dl><dt><kbd>R</kbd> or right-click</dt><dd>turn</dd><dt><kbd>T</kbd></dt><dd>tip</dd><dt><kbd>E</kbd></dt><dd>roll</dd><dt><kbd>Delete</kbd></dt><dd>remove the held piece</dd><dt><kbd>Esc</kbd></dt><dd>put a picked-up piece back</dd><dt><kbd>Ctrl / ⌘</kbd> <kbd>Z</kbd> / <kbd>Y</kbd></dt><dd>undo / redo</dd></dl></div>
 <div><h2>Making a how-to</h2><p>Start with a name such as step_001. After each move, click Save step. It downloads only a PNG (step_001.png, step_002.png, step_003.png, …) and automatically advances the filename.</p><p>When the sequence is finished, give the completed composition its own name and click Save project once to keep an editable JSON file. There is no need to save a project for every image.</p><p>Pencil sketch colours suit printed guides.</p></div>
-<div><h2>Share your work</h2><p><b>Save image</b> exports a PNG. <b>Save project</b> keeps the editable layout as JSON; use <b>Open project</b> to reopen it later or on another computer. Your last layout is saved only in this browser.</p></div>
+<div><h2>Share your work</h2><p>Choose Select folder to save your PNGs and project JSON together. If folder selection is not supported, files use your browser downloads as usual.</p><p><b>Save image</b> exports a PNG. <b>Save project</b> keeps the editable layout as JSON; use <b>Open project</b> to reopen it later or on another computer. Your last layout is saved only in this browser.</p></div>
 </div>
 </section>
 <script>Pento.init();</script>
@@ -45,6 +45,7 @@
 import * as THREE from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
+import {studioFiles,artworkPreview} from './studio-tools.js';
 
 const SHAPES = {
   F:[[1,0],[2,0],[0,1],[1,1],[1,2]], I:[[0,0],[0,1],[0,2],[0,3],[0,4]], L:[[0,0],[0,1],[0,2],[0,3],[1,3]],
@@ -55,6 +56,7 @@ const COLORS = {F:'#FFADA6',I:'#FDCFAB',L:'#FEE1A7',N:'#D2E3AD',P:'#6BB091',T:'#
 const BG = {white:'#ffffff', paper:'#f3ece0', night:'#232848', dark:'#2a2a2a', none:null};
 const FRONT = .48;
 const $ = id => document.getElementById(id);
+let artworkMode = null;
 
 // y is height. A piece: {k, cells:[[x,y,z] x5]} in whole squares.
 let fig = {width:8, depth:6, pieces:[]};
@@ -146,6 +148,7 @@ function draw() {
   renderer.setSize(w, h);
   aimAtPile(w, h);
   renderer.render(scene, camera);
+  artworkMode?.refresh();
 }
 const PALETTES = {"poster":{"I":"#206E72","P":"#822D2F","L":"#3D4F49","N":"#5E362E","U":"#C42631","X":"#E46D36","Y":"#E6943B","Z":"#E8BF41","V":"#D13832","F":"#1290A0","T":"#AA2430","W":"#E04C32"},"sorbet":{"F":"#FF9AA2","I":"#FFB7B2","L":"#FFDAC1","N":"#FFF1B5","P":"#E2F0CB","T":"#B5EAD7","U":"#A8E6E2","V":"#AFD7F5","W":"#C7CEEA","X":"#E0BBE4","Y":"#F6C1DC","Z":"#F8E1C4"},"ocean":{"F":"#7FDBDA","I":"#49C6E5","L":"#9BE7FF","N":"#5AA9E6","P":"#B8F2E6","T":"#3FB8AF","U":"#8ECAE6","V":"#A9D6E5","W":"#6FA8DC","X":"#CDEFF2","Y":"#56CFE1","Z":"#BFD7FF"},"forest":{"F":"#C9D99A","I":"#A7C957","L":"#E9D8A6","N":"#8AB17D","P":"#D4A373","T":"#B5C99A","U":"#E6B89C","V":"#97A97C","W":"#CCD5AE","X":"#DDA15E","Y":"#A3C4A3","Z":"#F0E0BC"},"neon":{"F":"#FF5D8F","I":"#FF8A3D","L":"#FFD23F","N":"#C6F432","P":"#3DF58B","T":"#2EF2D0","U":"#31D2FF","V":"#6C9BFF","W":"#A77BFF","X":"#E36BFF","Y":"#FF66C4","Z":"#FF7A7A"},"pencil":{"F":"#F4F4F2","I":"#E3E3E0","L":"#D2D2CF","N":"#C2C2BF","P":"#EDEDEA","T":"#DADAD7","U":"#CACAC7","V":"#BABAB7","W":"#E8E8E5","X":"#D6D6D3","Y":"#C6C6C3","Z":"#B4B4B1"}};
 const tints = {};
@@ -454,62 +457,70 @@ for (const id of ['width', 'depth']) $(id).onchange = () => {
 };
 for (const id of ['faces', 'bg']) $(id).onchange = () => { keep(); render(); };
 $('letters').onchange = $('colours').onchange = () => { keep(); thumbnails(); render(); };
-$('name').onchange = $('exportFloor').onchange = keep;
+$('name').onchange = keep;
+$('exportFloor').onchange = () => { keep(); artworkMode.show(); };
+$('bResetStyle').onclick = () => {
+  restorePresentation({colours:'original',bg:'paper',faces:true,letters:true,floor:true,yaw:.6,pitch:.55,zoom:1});
+  keep(); thumbnails(); render();
+  say('Default style and view restored. Your pieces are unchanged.', 'スタイルと視点を初期設定に戻しました。ピースはそのままです。');
+};
 new ResizeObserver(render).observe($('stage'));
 
 /* ---------- save and open ---------- */
-function download(name, blob) {
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(blob);
-  a.download = name;
-  a.click();
-  setTimeout(() => URL.revokeObjectURL(a.href), 60000);
-}
+const files = studioFiles(say);
 function projectBlob(name) {
   const data = {format:'pento-stack', version:1, name, width:fig.width, depth:fig.depth, pieces:fig.pieces.map(p => ({piece:p.k, cells:p.cells})), presentation:presentation()};
   return new Blob([JSON.stringify(data)], {type:'application/json'});
 }
 let exporting = false;
+function picture(maxEdge = 2000) {
+  // Preview a placed sculpture without committing or cancelling a held piece.
+  const savedFig = fig, savedHand = hand;
+  try {
+    if (hand?.from) fig = JSON.parse(before);
+    hand = null;
+    render();
+    renderer.setPixelRatio(1);
+    renderer.setSize(maxEdge, maxEdge, false);
+    aimAtPile(maxEdge, maxEdge);
+    floor.visible = $('exportFloor').checked;
+    const color = BG[$('bg').value];
+    renderer.setClearColor(color ?? '#000000', color ? 1 : 0);
+    renderer.render(scene, camera);
+    return new Promise((resolve,reject) => canvas.toBlob(blob => blob ? resolve(blob) : reject(new Error('Could not encode PNG')), 'image/png'));
+  } finally {
+    fig = savedFig; hand = savedHand; floor.visible = true;
+    renderer.setClearColor('#000000', 0);
+    render();
+  }
+}
+artworkMode = artworkPreview(picture, () => !exporting);
+function syncFileControls() {
+  files.setBusy(exporting);
+  for (const id of ['bPng','bStep','bJson','bOpen','bDownloads']) $(id).disabled = exporting;
+}
 async function savePicture(advance = false) {
   if (exporting) return false;
-  exporting = true;
+  exporting = true; syncFileControls();
   const rawName = $('name').value, name = fileName();
   try {
     release();
     render();
-    let result;
-    try {
-      renderer.setPixelRatio(1);
-      renderer.setSize(2000, 2000, false);
-      aimAtPile(2000, 2000);
-      // Hide the placement floor only while rendering the exported artwork.
-      floor.visible = $('exportFloor').checked;
-      const color = BG[$('bg').value];
-      renderer.setClearColor(color ?? '#000000', color ? 1 : 0);
-      renderer.render(scene, camera);
-      result = new Promise((resolve, reject) => canvas.toBlob(blob => {
-        if (blob) resolve(blob); else reject(new Error('Could not encode PNG'));
-      }, 'image/png'));
-    } finally {
-      floor.visible = true;
-      renderer.setClearColor('#000000', 0);
-      draw();
-    }
-    const png = await result;
-    download(name + '.png', png);
+    const png = await picture();
+    if (!await files.save(name + '.png', png)) return false;
     if (advance && $('name').value === rawName) {
       const next = nextStepName(name);
       $('name').value = next;
       keep();
-      say('Downloaded ' + name + '.png · Next: ' + next + '.png', name + '.png を保存しました。次は ' + next + '.png');
+      say('Saved ' + name + '.png · Next: ' + next + '.png', name + '.png を保存しました。次は ' + next + '.png');
     } else {
-      say('Downloaded ' + name + '.png', name + '.png をダウンロードしました。');
+      say('Saved ' + name + '.png', name + '.png を保存しました。');
     }
     return true;
   } catch (e) {
     say('Could not save: ' + e.message, '保存できませんでした：' + Pento.error(e));
     return false;
-  } finally { exporting = false; }
+  } finally { exporting = false; syncFileControls(); artworkMode.refresh(); }
 }
 const fileName = () => $('name').value.trim().replace(/[\\/:*?"<>|]/g, '_') || 'figure';
 // A step is a PNG only; projects are saved independently.
@@ -519,11 +530,15 @@ function nextStepName(name) {
 }
 $('bPng').onclick = () => savePicture();
 $('bStep').onclick = () => savePicture(true);
-$('bJson').onclick = () => {
-  release();
-  render();
-  const name = fileName();
-  download(name + '.json', projectBlob(name));
+$('bJson').onclick = async () => {
+  if (exporting) return;
+  exporting = true; syncFileControls();
+  try {
+    release(); render();
+    const name = fileName();
+    if (await files.save(name + '.json', projectBlob(name))) say('Saved ' + name + '.json', name + '.json を保存しました。');
+  } catch (e) { say('Could not save: ' + e.message, '保存できませんでした：' + Pento.error(e)); }
+  finally { exporting = false; syncFileControls(); artworkMode.refresh(); }
 };
 function open(text) {
   const d = JSON.parse(text);
@@ -547,7 +562,7 @@ function open(text) {
   thumbnails();
   commit();
 }
-$('bOpen').onclick = () => $('file').click();
+$('bOpen').onclick = () => { if (!exporting) files.open(text => { open(text); say('Opened.', '開きました。'); }); };
 $('file').onchange = async e => {
   const f = e.target.files[0];
   e.target.value = '';

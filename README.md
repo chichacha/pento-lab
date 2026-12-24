@@ -19,7 +19,9 @@ A pentomino is a shape made from exactly five edge-connected squares. There are 
 
 Both creative tools include illustrated instructions and keyboard shortcuts. **Save image** downloads one PNG without changing the filename. **Save step** downloads one PNG and advances the filename (for example, `fig_001.png`, `fig_002.png`, `fig_003.png`) — useful for illustrated instructions. When the sequence is finished, give your composition a name and choose **Save project** to download the editable JSON once. Use **Open project** to reopen it. Your latest composition stays in your browser; export JSON to share it or save a lasting copy.
 
-The board in PentoFigure and floor in PentoStack remain visible in the editor. Under **Style**, use **Board in artwork** (2D) or **Floor in artwork** (3D) to include or exclude the guide in exported images. PentoFigure records that setting with each animation frame.
+The board in PentoFigure and floor in PentoStack remain visible in **Edit** mode. **Board in artwork** (2D) or **Floor in artwork** (3D) immediately switches to **Artwork preview**, which uses the PNG export framing and style. Return to Edit to place pieces. **Reset style** restores the original look and export settings without clearing the layout or animation frames (and resets the camera in PentoStack). PentoFigure records the board preference with each animation frame.
+
+Use **Select folder** in either studio to save PNG, JSON and (in PentoFigure) GIF files together. **Open project** starts in that folder on supported browsers. Existing files require confirmation before replacement. Folder access is kept for the current tab only; **Use downloads** switches back to normal browser downloads. On browsers that do not support directory access, the normal download and JSON file picker workflow remains available.
 
 ### Animation in PentoFigure (2D)
 
@@ -61,6 +63,7 @@ pento-lab/
 ├── gomasu_utility_2d.html  # PentoFigure
 ├── gomasu_utility_3d.html  # PentoStack
 ├── scene.js                # Shared Three.js scene and asset loading
+├── studio-tools.js         # Shared folder destination and artwork preview
 ├── pento-animation.js      # PentoFigure timeline, framing and GIF encoding
 ├── i18n.js                 # Bilingual UI, state and translation helpers
 ├── i18n.css                # Language switch styling
@@ -81,7 +84,7 @@ pento-lab/
 - The original GLB character sculptures, props and materials were exported from Blender.
 - The solution viewer uses the actual exported layouts. Animation between layouts is a visual transition, not a solving algorithm.
 - Piece identity comes from the pentomino letter in the data rather than the position of an entry in the JSON array.
-- The illustration tools automatically load the shared kit and use stand-in pieces if the asset is unavailable. Both use standard browser downloads for PNG and JSON files.
+- The illustration tools automatically load the shared kit and use stand-in pieces if the asset is unavailable. Both support browser downloads, plus writing directly to a user-selected folder on compatible browsers.
 - To edit the language copy, see `i18n.js` for static text, `Pento.set` calls for changing UI messages, and `data/characters.json` for the character profiles.
 
 ## Origins
