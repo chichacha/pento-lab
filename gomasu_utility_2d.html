@@ -2,17 +2,19 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="robots" content="noindex, nofollow">
+
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PentoFigure | 2D illustration｜五マスの制作室</title>
-<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Shantell+Sans:wght@500;700&display=swap" rel="stylesheet">
+<title>PentoFigure | 2D illustration | Pento Lab</title>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Shantell+Sans:wght@500;700&family=Zen+Maru+Gothic:wght@500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="utility.css">
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+  <link rel="stylesheet" href="i18n.css">
+  <script src="i18n.js"></script>
 </head>
 <body>
 <div id="app">
 <header>
-  <div class="title"><div class="title-copy"><h1>PentoFigure</h1><p>2D illustration</p></div><nav aria-label="Studio"><a href="index.html">← Studio</a><a href="gomasu_utility_3d.html">PentoStack</a><a class="guide-link" href="#guide">How to use</a></nav></div>
+  <div class="title"><div class="title-copy"><h1>PentoFigure</h1><p>2D illustration</p></div><nav aria-label="Explore Pento Lab"><a href="index.html">← Pento Lab</a><a href="gomasu_utility_3d.html">PentoStack</a><a class="guide-link" href="#guide">How to use</a><div data-language-switch></div></nav></div>
   <fieldset><legend>Board</legend><label>Columns <input type="number" id="cols" min="1" max="40" value="10"></label><label>Rows <input type="number" id="rows" min="1" max="40" value="6"></label><label><input type="checkbox" id="grid" checked> Show</label><label><input type="checkbox" id="gravity"> Gravity</label></fieldset>
   <fieldset><legend>Piece</legend><button id="bRot" title="R or right-click">Rotate</button><button id="bFlip" title="F">Flip</button><button id="bDup" title="Ctrl+D">Duplicate</button><button id="bDel" title="Delete">Delete</button><button id="bUndo" title="Ctrl+Z">Undo</button><button id="bRedo" title="Ctrl+Y">Redo</button><button id="bNew">Clear</button></fieldset>
   <fieldset><legend>Style</legend><label>Colours <select id="colours"><option value="original">Original</option><option value="poster">Poster</option><option value="sorbet">Sorbet</option><option value="ocean">Ocean</option><option value="forest">Forest</option><option value="neon">Neon</option><option value="pencil">Pencil sketch</option></select></label><label>Background <select id="bg"><option value="white">White</option><option value="paper" selected>Paper</option><option value="night">Night</option><option value="dark">Dark gray</option><option value="none">Transparent</option></select></label><label><input type="checkbox" id="faces" checked> Faces</label><label><input type="checkbox" id="letters" checked> Letters</label><label><input type="checkbox" id="tilt"> 3D view</label></fieldset>
@@ -37,6 +39,7 @@
 <div><h2>Share your work</h2><p><b>Save picture</b> exports a PNG. <b>Save data</b> keeps the editable layout as JSON; use <b>Open data</b> to reopen it later or on another computer. Your last layout is saved only in this browser.</p></div>
 </div>
 </section>
+<script>Pento.init();</script>
 <script type="module">
 import * as THREE from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
@@ -285,7 +288,7 @@ function thumbnails() {
     img.draggable = false;
     img.tabIndex = 0;
     img.setAttribute('role', 'button');
-    img.setAttribute('aria-label', 'Add ' + k + ' piece');
+    Pento.set(img, 'Add ' + k + ' piece', k + ' のピースを追加', 'aria-label');
     img.onkeydown = e => {
       if (!['Enter',' '].includes(e.key) || drag) return;
       e.preventDefault();
@@ -319,7 +322,7 @@ function restorePresentation(settings) {
   if (Number.isFinite(settings.px)) $('px').value = Math.max(20,Math.min(300,settings.px));
 }
 let before = JSON.stringify(fig);
-const say = text => $('msg').textContent = text;
+const say = (en, ja) => Pento.set($('msg'), en, ja);
 function keep() {
   try { localStorage.setItem('pentofigure3d', JSON.stringify({fig, name:$('name').value, presentation:presentation()})); } catch (e) {}
 }
@@ -394,8 +397,8 @@ addEventListener('pointerup', e => {
   else {
     const spot = target(p, p.x, p.y);
     if (spot) { p.x = spot.x; p.y = spot.y; }
-    else if (d.fresh || d.turned) { remove(); say('No room there, so the piece was not placed.'); }
-    else { p.x = d.from.x; p.y = d.from.y; say('No room there.'); }
+    else if (d.fresh || d.turned) { remove(); say('No room there, so the piece was not placed.', 'スペースがないので、ピースを配置できませんでした。'); }
+    else { p.x = d.from.x; p.y = d.from.y; say('No room there.', 'スペースがありません。'); }
   }
   commit();
 });
@@ -409,7 +412,7 @@ function act(what) {
     const [w2, h2] = sizeOf(sel);
     if (drag) { drag.turned = true; drag.dx = Math.min(drag.dx, w2 - .3); drag.dy = Math.min(drag.dy, h2 - .3); return render(); }
     const spot = nearest(sel, sel.x + (w - w2) / 2, sel.y + (h - h2) / 2, 2.5);
-    if (!spot) { Object.assign(sel, old); return say('No room to turn that piece here.'); }
+    if (!spot) { Object.assign(sel, old); return say('No room to turn that piece here.', 'ここではピースを回転できません。'); }
     sel.x = spot.x;
     sel.y = spot.y;
   } else if (drag) return;
@@ -512,15 +515,15 @@ async function savePicture() {
   const name = fileName();
   try {
     const png = await picture();
-    if (!dir) { download(name + '.png', png); say('Downloaded ' + name + '.png'); return true; }
+    if (!dir) { download(name + '.png', png); say('Downloaded ' + name + '.png', name + '.png をダウンロードしました。'); return true; }
     const taken = await dir.getFileHandle(name + '.png').then(() => true, () => false);
-    if (taken && !confirm(`"${name}" already exists. Overwrite it?`)) return;
+    if (taken && !confirm(Pento.t(`"${name}" already exists. Overwrite it?`, `「${name}」はすでに存在します。上書きしますか？`))) return;
     await write(name + '.png', png);
     await write(name + '.json', data());
-    say(`Saved ${name}.png and ${name}.json`);
+    say(`Saved ${name}.png and ${name}.json`, `${name}.png と ${name}.json を保存しました。`);
     await list();
     return true;
-  } catch (e) { say('Could not save: ' + e.message); }
+  } catch (e) { say('Could not save: ' + e.message, '保存できませんでした：' + Pento.error(e)); }
 }
 function open(text) {
   const d = JSON.parse(text);
@@ -546,7 +549,7 @@ async function list() {
     try { img.src = URL.createObjectURL(await (await dir.getFileHandle(n.slice(0, -5) + '.png')).getFile()); } catch (e) {}
     img.alt = button.title = n.slice(0, -5);
     button.append(img);
-    button.onclick = async () => { try { open(await (await handle.getFile()).text()); } catch (e) { say('Could not open: ' + e.message); } };
+    button.onclick = async () => { try { open(await (await handle.getFile()).text()); } catch (e) { say('Could not open: ' + e.message, '開けませんでした：' + Pento.error(e)); } };
     out.push(button);
   }
   $('list').replaceChildren(...out);
@@ -564,20 +567,20 @@ $('bOpen').onclick = () => $('file').click();
 $('file').onchange = async e => {
   const f = e.target.files[0];
   e.target.value = '';
-  if (f) try { open(await f.text()); } catch (err) { say('Could not open: ' + err.message); }
+  if (f) try { open(await f.text()); } catch (err) { say('Could not open: ' + err.message, '開けませんでした：' + Pento.error(err)); }
 };
 $('bDir').hidden = !window.showDirectoryPicker;
 $('bDir').onclick = async () => {
-  try { dir = await showDirectoryPicker({mode:'readwrite'}); await list(); say('Saving to ' + dir.name); }
-  catch (e) { if (e.name !== 'AbortError') say('Could not open the folder: ' + e.message); }
+  try { dir = await showDirectoryPicker({mode:'readwrite'}); await list(); say('Saving to ' + dir.name, dir.name + ' に保存します。'); }
+  catch (e) { if (e.name !== 'AbortError') say('Could not open the folder: ' + e.message, 'フォルダを開けませんでした：' + Pento.error(e)); }
 };
 $('bKit').onclick = () => $('kitFile').click();
 $('kitFile').onchange = async e => {
   const f = e.target.files[0];
   e.target.value = '';
   if (!f) return;
-  try { useKit((await new GLTFLoader().parseAsync(await f.arrayBuffer(), '')).scene); thumbnails(); render(); say('Your characters are loaded.'); }
-  catch (err) { say('Could not load: ' + err.message); }
+  try { useKit((await new GLTFLoader().parseAsync(await f.arrayBuffer(), '')).scene); thumbnails(); render(); say('Your characters are loaded.', 'キャラクターを読み込みました。'); }
+  catch (err) { say('Could not load: ' + err.message, '読み込めませんでした：' + Pento.error(err)); }
 };
 
 /* ---------- examples ---------- */
@@ -594,7 +597,7 @@ function loadExample(name) {
   $('colours').value = 'poster';
   thumbnails();
   commit();
-  say(`A big ${name} made of small pieces. Undo restores your previous arrangement.`);
+  say(`A big ${name} made of small pieces. Undo restores your previous arrangement.`, `小さなピースでできた大きな ${name}。「元に戻す」で前の配置に戻れます。`);
 }
 for (const [name, [cols, rows, list]] of Object.entries(EXAMPLES)) {
   const button = document.createElement('button'), c = document.createElement('canvas');
@@ -605,8 +608,8 @@ for (const [name, [cols, rows, list]] of Object.entries(EXAMPLES)) {
     g.fillStyle = POSTER[k];
     for (const [a, b] of cellsOf({k, rot, flip})) g.fillRect((80 - cols * size) / 2 + (x + a) * size, (80 - rows * size) / 2 + (y + b) * size, size + .5, size + .5);
   }
-  button.title = 'Example ' + name;
-  button.setAttribute('aria-label', button.title);
+  Pento.set(button, 'Example ' + name, '作例 ' + name, 'title');
+  Pento.set(button, 'Example ' + name, '作例 ' + name, 'aria-label');
   button.append(c);
   button.onclick = () => loadExample(name);
   $('examples').append(button);
@@ -618,8 +621,8 @@ try {
   if (saved?.fig?.pieces) { fig = saved.fig; $('name').value = saved.name || 'fig_001'; $('cols').value = fig.cols; $('rows').value = fig.rows; restorePresentation(saved.presentation); before = JSON.stringify(fig); }
 } catch (e) {}
 standIn();
-try { useKit((await new GLTFLoader().loadAsync('./data/models/kit.glb')).scene); say('Gomasu kit loaded. Drag a piece onto the board.'); }
-catch (e) { say('Showing stand-in pieces. Press "Load kit.glb" to use your characters.'); }
+try { useKit((await new GLTFLoader().loadAsync('./data/models/kit.glb')).scene); say('Pento Lab kit loaded. Drag a piece onto the board.', 'Pento Lab のピースを読み込みました。盤面にドラッグしてね。'); }
+catch (e) { say('Showing stand-in pieces. Press "Load kit.glb" to use your characters.', '仮のピースを表示しています。「kit.glb を読み込む」でキャラクターを使えます。'); }
 thumbnails();
 render();
 </script>

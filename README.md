@@ -1,54 +1,80 @@
-# 12人の仲間たち。 — 3D character experiment
+# Pento Lab
 
-A standalone prototype in the Secret Lab, not a change to the existing character page or the Unity app.
+**Five squares. Endless possibilities.**
 
-**[五マスの制作室。 — Gomasu Studio](index.html)** is the family workshop entrance for all four experiences.
+A playful exploration of pentominoes through interactive 3D characters, puzzle visualizations, and creative illustration tools.
 
-- [models.html](models.html): meet each of the twelve original Blender characters; select a piece on the board, drag horizontally and vertically to orbit it (including from above or below), or reset to the front and back. Arrow keys also change the view.
-- [puzzle.html](puzzle.html): animate between the real 6 × 10 layouts in the exported solutions file. Browse by index, shuffle, autoplay, or view the board straight on.
+A pentomino is a shape made from exactly five edge-connected squares. There are twelve distinct free pentominoes, conventionally named F, I, L, N, P, T, U, V, W, X, Y and Z. Together they occupy 60 squares. Pento Lab gives each of these shapes a personality and invites you to explore what happens when they come together.
+
+[Enter Pento Lab](index.html) · English / 日本語
+
+## Explore and create
+
+| Experience | Description |
+| --- | --- |
+| [Meet the twelve](models.html) | Meet the original 3D characters, read their stories, select a friend from the interactive board and orbit around the sculpture. |
+| [Solution gallery](puzzle.html) | Explore 2,339 arrangements of the twelve pieces on a 6 × 10 board. Browse, shuffle or autoplay the layouts and switch between front and angled views. |
+| [PentoFigure — 2D](gomasu_utility_2d.html) | Compose illustrations on a configurable grid. Rotate, flip, duplicate and arrange pieces; experiment with gravity, colour palettes and presentation settings. |
+| [PentoStack — 3D](gomasu_utility_3d.html) | Create spatial compositions by turning, tipping, rolling and stacking pieces. Orbit, zoom and capture the sculpture from different viewpoints. |
+
+Both creative tools include illustrated instructions, keyboard shortcuts, PNG export and editable JSON files. Use **Save step** to make a sequence of illustrations. Your latest composition stays in your browser; export JSON to share it or save a lasting copy.
+
+English is the default language. Choose **日本語** in any page header to switch the entire experience to Japanese. The language preference is remembered across pages when local browser storage is available.
 
 ## Run locally
 
-From the repository root:
+No build step, package installation or Quarto project is required. Clone the repository and serve its root:
 
 ```sh
+git clone https://github.com/chichacha/pento-lab.git
+cd pento-lab
 python3 -m http.server 8000
 ```
 
-Open [Gomasu Studio](http://localhost:8000/experimental/character-3d/) to reach the two galleries and both illustration utilities. Loading from `file://` does not work because the browser fetches JSON/GLB resources and ES modules.
+Open [http://localhost:8000/](http://localhost:8000/) in a modern browser with WebGL support. Opening files directly via `file://` is not supported because the app fetches JSON, GLB files and JavaScript modules.
 
-The Quarto project includes this experiment as a resource and links to it from the Secret Lab index. Run `quarto render` when you are ready to refresh the published `docs/` output; the experiment does not modify generated HTML in this branch.
+Three.js is loaded from jsDelivr (pinned to 0.170.0), and Google Fonts provides optional typography. An internet connection is needed for those external resources. The models and puzzle data are served from this repository.
 
-Requires WebGL and a connection to jsDelivr for Three.js (pinned at 0.170.0). Google Fonts is optional; Japanese system fonts are the fallback.
+## Publish as a standalone site
 
-## Illustration utilities · 家族の制作ツール
+The repository root is the site root. For GitHub Pages, select **Settings → Pages**, choose **Deploy from a branch**, then select the desired branch and **/ (root)**. No generated `docs/` directory is needed. All internal links and runtime asset paths are relative, including when the site is hosted under a project URL.
 
-These are standalone creation tools intended for the Gomasu family workflow. They are listed together on the local studio entrance, not added to the main website navigation. Both include illustrated instructions, shortcut reference, colour palettes, and sequential Save step exports.
+## Repository structure
 
-| Tool | What you can make |
-| --- | --- |
-| [gomasu_utility_2d.html](gomasu_utility_2d.html) · PentoFigure | Flat arrangements on a configurable grid with rendered 3D pieces, rotation, flips, duplication, optional gravity, board/face/letter toggles, adjustable aspect ratio and PNG export. Save and open editable PentoFigure JSON, and explore the optional examples. |
-| [gomasu_utility_3d.html](gomasu_utility_3d.html) · PentoStack | Spatial stacks of pentomino pieces, drop-to-place, turn/tip/roll, orbit and zoom, camera presets, PNG export, and editable PentoStack JSON. |
+```text
+pento-lab/
+├── index.html              # Entry point
+├── models.html             # Character gallery
+├── models.js
+├── puzzle.html             # Solution gallery
+├── puzzle.js
+├── gomasu_utility_2d.html  # PentoFigure
+├── gomasu_utility_3d.html  # PentoStack
+├── scene.js                # Shared Three.js scene and asset loading
+├── i18n.js                 # Bilingual UI, state and translation helpers
+├── i18n.css                # Language switch styling
+├── studio.css
+├── style.css
+├── utility.css
+└── data/
+    ├── characters.json     # Bilingual names and stories, colours, orientations
+    └── models/
+        ├── F.glb … Z.glb   # Twelve individual character models
+        ├── puzzle.glb     # Clickable character board
+        ├── kit.glb        # Reusable cubes, faces and letters
+        └── solutions.json # 6 × 10 layouts
+```
 
-Both load the existing `data/models/kit.glb` automatically, use their original stand-in pieces if the asset cannot load, and support manually loading an alternative kit. Both remember their last composition in local browser storage; save JSON to share editable layouts with another family member. The PNG captures the chosen presentation; JSON retains the underlying piece data and optional presentation settings (including colour palette and background) while older JSON remains readable. Nothing is uploaded by the illustration tools.
+## Data and design
 
-To use the tools with the local HTTP server above:
+- The original GLB character sculptures, props and materials were exported from Blender.
+- The solution viewer uses the actual exported layouts. Animation between layouts is a visual transition, not a solving algorithm.
+- Piece identity comes from the pentomino letter in the data rather than the position of an entry in the JSON array.
+- The illustration tools automatically load the shared kit, support importing an alternative kit and can use stand-in pieces if the asset is unavailable.
+- PentoFigure's optional **Choose folder** workflow depends on browser support for the File System Access API. Standard downloads work without it.
+- To edit the language copy, see `i18n.js` for static text, `Pento.set` calls for changing UI messages, and `data/characters.json` for the character profiles.
 
-- [PentoFigure (2D)](http://localhost:8000/experimental/character-3d/gomasu_utility_2d.html)
-- [PentoStack (3D)](http://localhost:8000/experimental/character-3d/gomasu_utility_3d.html)
+## Origins
 
-PentoFigure's optional Choose folder feature is available only in browsers supporting the File System Access API; otherwise use the standard downloads. The internal studio and utilities ask search engines not to index them. If the Quarto site is published publicly, the studio and tools may still be reachable — not adding site-wide links is not access control.
+Pento Lab grew out of the [Gomasu project](https://github.com/chichacha/psychic-pento-guacamole), a family collaboration exploring pentomino puzzles and characters. It is now an independent playground for exploring shape, geometry, storytelling and illustration on the web.
 
-## Shared data
-
-| Asset | Use |
-| --- | --- |
-| `data/characters.json` | Character names, colours, dialogue, stories and orientation counts |
-| `data/models/F.glb` through `Z.glb` (12 files) | Individual character sculptures with their original materials and props |
-| `data/models/puzzle.glb` | Clickable collection of 12 named `piece_<ID>` meshes/groups |
-| `data/models/kit.glb` | Reusable `cube_<ID>`, `face_<ID>` and `letter_<ID>` groups |
-| `data/models/solutions.json` | Width, height, solution ID, level and cell placements |
-
-The character and solution galleries have no duplicate model files, no hard-coded board solution and no procedural substitute for a missing model. The puzzle gallery maps pieces by ID rather than depending on their JSON array order; faces and letters use the first and last cells, as defined by the export. Animation between layouts is a visual transition, not a solving algorithm.
-
-The gallery preserves the GLB materials. Blender procedural textures are not automatically available in the browser. The neutral stage lighting and tray are web-only presentation.

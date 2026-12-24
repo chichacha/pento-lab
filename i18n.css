@@ -1,0 +1,44 @@
+/* Shared bilingual navigation, matching each page's own palette. */
+.language-switch {
+  display:inline-flex;
+  align-items:center;
+  flex:0 0 auto;
+  gap:2px;
+  border:1px solid currentColor;
+  border-radius:999px;
+  padding:2px;
+  color:inherit;
+  line-height:1;
+}
+.language-switch button {
+  font:700 .78rem/1.1 "Atkinson Hyperlegible","Zen Maru Gothic",system-ui,sans-serif;
+  color:inherit;
+  min-height:30px;
+  min-width:36px;
+  padding:5px 10px;
+  border:0;
+  border-radius:999px;
+  background:transparent;
+  box-shadow:none;
+  cursor:pointer;
+  white-space:nowrap;
+}
+.language-switch button[aria-pressed="true"] {
+  background:var(--ink,#302a31);
+  color:#fff;
+}
+.language-switch button:focus-visible {
+  outline:2px solid currentColor;
+  outline-offset:2px;
+}
+.language-switch button[aria-pressed="true"]:focus-visible {
+  outline-color:var(--ink,#302a31);
+}
+.studio .wordmark {color:inherit;text-decoration:none}
+:lang(ja) .title-copy p {letter-spacing:0}
+:lang(ja) #app, :lang(ja) #guide {
+  font-family:"Zen Maru Gothic","Atkinson Hyperlegible",system-ui,sans-serif;
+}
+:lang(ja) #app button, :lang(ja) #app input, :lang(ja) #app select {
+  font-family:inherit;
+}

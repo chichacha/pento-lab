@@ -1,4 +1,3 @@
-
 [
   {
     "shape": "X",
@@ -7,7 +6,10 @@
     "color": "#F0B6DF",
     "quote": "「ここにいるよ。」",
     "story": "いつも真ん中にいる、まんなかおじさん。右を向いても、左を向いても、見た目は同じ。本人は毎回ちゃんと向きを変えているのに、誰も気づいてくれません。",
-    "orientation_count": 1
+    "orientation_count": 1,
+    "name_en": "Uncle Center",
+    "quote_en": "“I'm right here.”",
+    "story_en": "Uncle Center is always in the middle. Turn him right or left and he looks exactly the same. He insists he's turning every time, but nobody ever notices."
   },
   {
     "shape": "I",
@@ -16,7 +18,10 @@
     "color": "#FDCFAB",
     "quote": "「まっすぐ行こう。」",
     "story": "曲がるのが苦手な、まっすぐおじさん。どこへ行くにも一直線。でも、道の先に壁があると、しばらく考えます。横になればいいことには、まだ気づいていません。",
-    "orientation_count": 2
+    "orientation_count": 2,
+    "name_en": "Uncle Straight",
+    "quote_en": "“Let's go straight ahead.”",
+    "story_en": "Uncle Straight isn't very good at turning corners. Wherever he goes, he heads in a straight line. When a wall gets in his way, he stops to think. It hasn't occurred to him yet that he could lie down sideways."
   },
   {
     "shape": "T",
@@ -25,7 +30,10 @@
     "color": "#76E1D7",
     "quote": "「はい、そこに並んで！」",
     "story": "みんなの位置が気になる、しきりやおばさん。右に一人、左に一人、真ん中にも一人。きれいに並ぶと安心します。でも、誰も頼んでいないのに席替えを始めることがあります。",
-    "orientation_count": 4
+    "orientation_count": 4,
+    "name_en": "Auntie Tidy",
+    "quote_en": "“Right, everyone, line up!”",
+    "story_en": "Auntie Tidy likes to know where everyone belongs. One to the right, one to the left, one in the middle. A neat arrangement makes her happy. Sometimes she rearranges everyone even when nobody has asked."
   },
   {
     "shape": "U",
@@ -34,7 +42,10 @@
     "color": "#85D7EF",
     "quote": "「ここ、入っていいよ！」",
     "story": "真ん中に小さなすき間がある、ぎゅーおばさん。いつでも誰かを迎える準備はできています。ただし、入れるのは一マスだけ。Iおじさんには、少し狭すぎるようです。",
-    "orientation_count": 4
+    "orientation_count": 4,
+    "name_en": "Auntie Hug",
+    "quote_en": "“Come on in!”",
+    "story_en": "Auntie Hug has a little gap in the middle, always ready to welcome someone. There's room for exactly one square, though. It seems a little too snug for Uncle Straight."
   },
   {
     "shape": "V",
@@ -43,7 +54,10 @@
     "color": "#A9C7E9",
     "quote": "「この角、いい感じ。」",
     "story": "かどっこが大好きな、かどっこおばさん。部屋に入ると、まず角を探します。角が見つかると、そこから動きません。なぜそんなに角が好きなのか、本人にもよくわかりません。",
-    "orientation_count": 4
+    "orientation_count": 4,
+    "name_en": "Auntie Corner",
+    "quote_en": "“This corner feels just right.”",
+    "story_en": "Auntie Corner loves corners. Whenever she enters a room, the first thing she does is look for one. Once she's found it, she doesn't budge. Even she isn't quite sure why she likes corners so much."
   },
   {
     "shape": "W",
@@ -52,7 +66,10 @@
     "color": "#CBBBE8",
     "quote": "「一段ずつでいいよ。」",
     "story": "一段ずつ進む、こつこつおばさん。急ぐことはありません。右へ一歩、下へ一歩、また右へ。遠回りに見えても、本人にとってはこれが一番まっすぐな道なのです。",
-    "orientation_count": 4
+    "orientation_count": 4,
+    "name_en": "Auntie Step",
+    "quote_en": "“One step at a time.”",
+    "story_en": "Auntie Step moves one step at a time. She's never in a hurry. A step to the right, a step down, then right again. It may look like a detour, but to her it's the straightest route of all."
   },
   {
     "shape": "Z",
@@ -61,7 +78,10 @@
     "color": "#ECD2C1",
     "quote": "「こっちと、こっちをつなげよう。」",
     "story": "離れたところをつなぐのが得意な、つなぎおばさん。くるっと半回転しても、同じ姿。でも、ひっくり返すと少し違います。本人は『表も裏も、わたしです』と言っています。",
-    "orientation_count": 4
+    "orientation_count": 4,
+    "name_en": "Auntie Link",
+    "quote_en": "“Let's connect this side to that one.”",
+    "story_en": "Auntie Link is good at bringing distant things together. Give her half a turn and she looks the same. Flip her over and she's a little different. 'Both sides are me,' she says."
   },
   {
     "shape": "F",
@@ -70,7 +90,10 @@
     "color": "#FFADA6",
     "quote": "「こっちかな？ あ、やっぱりこっち！」",
     "story": "じっとしているのが苦手な、くねくねちゃん。右を向いて、左を向いて、ひっくり返って、また考えます。八通りの姿を試したあと、最初の姿に戻ることもあります。",
-    "orientation_count": 8
+    "orientation_count": 8,
+    "name_en": "Little Fidget",
+    "quote_en": "“This way? Oh, perhaps that way!”",
+    "story_en": "Little Fidget finds it hard to sit still. A turn to the right, a turn to the left, a flip, then another think. After trying all eight orientations, sometimes the very first one turns out to be just right."
   },
   {
     "shape": "L",
@@ -79,7 +102,10 @@
     "color": "#FEE1A7",
     "quote": "「あそこまで届くかな？」",
     "story": "遠くのものが気になる、のびのびちゃん。ぐーんと手を伸ばして、あと一マス。高いところにも、低いところにも届きたい。でも、ときどき自分の長さを忘れて、曲がり角で困ります。",
-    "orientation_count": 8
+    "orientation_count": 8,
+    "name_en": "Little Reach",
+    "quote_en": "“I wonder if I can reach that?”",
+    "story_en": "Little Reach is curious about things far away. Stretch a little farther, just one more square. High or low, there's always something to reach for. Sometimes Little Reach forgets how long that is and gets stuck around a corner."
   },
   {
     "shape": "N",
@@ -88,7 +114,10 @@
     "color": "#D2E3AD",
     "quote": "「ちょっとずれると、面白いよ。」",
     "story": "みんなと少しだけずれていたい、ずらしくん。まっすぐ並ぶのも悪くないけれど、一マスずらすと景色が変わります。本人はずれているつもりがなく、みんなのほうがずれていると思っています。",
-    "orientation_count": 8
+    "orientation_count": 8,
+    "name_en": "Nudge",
+    "quote_en": "“A little offset makes things more interesting.”",
+    "story_en": "Nudge likes being slightly out of line with everyone else. A straight row is fine, but shift one square and the view changes. Nudge doesn't think he's out of line at all; he thinks everyone else is."
   },
   {
     "shape": "P",
@@ -97,7 +126,10 @@
     "color": "#6BB091",
     "quote": "「もうちょっと近くにおいで。」",
     "story": "四つのマスがぎゅっと集まっている、ぎゅっとくん。残りの一マスだけ、ちょこんとはみ出しています。本人はみんなをまとめているつもりですが、その一マスが誰なのかは秘密です。",
-    "orientation_count": 8
+    "orientation_count": 8,
+    "name_en": "Little Squeeze",
+    "quote_en": "“Come a little closer.”",
+    "story_en": "Four of Little Squeeze's squares huddle close together. Only one square pokes out. He thinks he's keeping everyone together, but the identity of that last little square is a secret."
   },
   {
     "shape": "Y",
@@ -106,6 +138,9 @@
     "color": "#FFAFD0",
     "quote": "「ちょっと違うほうが楽しいよ。」",
     "story": "まっすぐな四マスから、一マスだけ横に出ている、はみだしくん。列に並ぶのは嫌いではありません。ただ、同じ方向を向いていると、つい横が気になります。本人はこれを寄り道と呼んでいます。",
-    "orientation_count": 8
+    "orientation_count": 8,
+    "name_en": "Little Detour",
+    "quote_en": "“It's more fun to be a bit different.”",
+    "story_en": "Little Detour has four squares in a straight line and one sticking out to the side. He doesn't mind lining up, but when everyone faces the same way, he can't help looking sideways. He calls it taking the scenic route."
   }
 ]

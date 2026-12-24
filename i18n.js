@@ -1,0 +1,296 @@
+/* Pento Lab: English by default, Japanese on request.
+ * Static copy is translated without replacing interactive elements.
+ * Runtime labels use Pento.set so switching languages preserves the scene.
+ */
+(() => {
+  'use strict';
+  const dictionary = {
+  "Pento Lab — Five squares. Endless possibilities.": "Pento Lab — 5つのマス、無限の可能性。",
+  "Explore pentominoes through 3D characters, puzzle solutions and creative illustration tools.": "3Dキャラクター、パズルの解、イラスト制作ツールでペントミノの世界を楽しもう。",
+  "Five squares. Endless possibilities.": "5つのマス、無限の可能性。",
+  "Meet the characters. Explore the puzzles.": "仲間に会いに行こう。パズルを眺めよう。",
+  "Make something of your own.": "そして、自分だけの作品を作ろう。",
+  "Explore": "見る",
+  "Create": "つくる",
+  "Meet the twelve": "12人の仲間たち。",
+  "Character gallery": "キャラクターギャラリー",
+  "Give our 3D friends a spin and discover them from every angle.": "3Dの仲間をくるっと回して、いろんな角度から見てみよう。",
+  "Solution gallery": "解のギャラリー",
+  "6 × 10 puzzle": "6 × 10 のパズル",
+  "Explore 2,339 ways to arrange the twelve pieces on one board.": "6×10の盤面。2,339通りの並び方を眺めよう。",
+  "Illustration studio": "イラスト制作室",
+  "Arrange pieces freely to create flat illustrations and diagrams.": "ピースを自由に並べて、平面のイラストや説明図を作る。",
+  "Sculpture studio": "立体制作室",
+  "Build sculptures, then capture them from your favourite angle.": "積み重ねて立体を作り、好きな視点で画像にしよう。",
+  "Export your artwork as PNG images or save editable JSON files to keep creating and sharing.": "作品はPNG画像や編集用JSONとして保存できます。続きを作ったり、共有したりして楽しもう。",
+  "← Pento Lab": "← Pento Lab",
+  "Explore Pento Lab": "Pento Labを見る",
+  "12 characters": "12人の仲間",
+  "Solution gallery →": "解のギャラリー →",
+  "← 12 characters": "← 12人の仲間",
+  "Each friend is made of five squares. Give them a spin and take a peek from every side.": "みんな、5つの四角でできています。くるっと回して、表も裏も、のぞいてみよう。",
+  "Character showcase": "キャラクターの立体展示",
+  "3D character viewer": "キャラクターの3D表示",
+  "Loading character…": "キャラクターを読み込んでいます…",
+  "Previous character": "前のキャラクター",
+  "Front": "正面",
+  "Back": "うらを見る",
+  "Auto-spin": "自動で回す",
+  "Next character": "次のキャラクター",
+  "Drag in any direction to orbit · Arrow keys work too": "上下左右にドラッグして視点を変えよう · 矢印キーでも操作できます",
+  "Uncle Center": "まんなかおじさん",
+  "Squares": "マス",
+  "Orientations": "向きの数",
+  "Shape": "かたち",
+  "Who shall we meet?": "だれに会いに行く？",
+  "3D puzzle of twelve characters. Select a piece to meet its character.": "12人の立体パズル。タップしてキャラクターを選ぶ",
+  "Loading puzzle…": "パズルを読み込んでいます…",
+  "Choose a character": "キャラクターを選ぶ",
+  "How many ways can the twelve fit together? Explore the solutions →": "12人が並ぶと、何通り？　解のギャラリーへ →",
+  "How many ways can they fit?": "何通りの並び方がある？",
+  "Same twelve friends, different arrangements. Watch them swap places in a 6 × 10 world.": "同じ12人、違う並び方。6 × 10 の世界で、仲間たちの席替えを見てみよう。",
+  "SOLUTION": "解",
+  "Level —": "レベル —",
+  "6 × 10 puzzle in 3D": "6×10の立体パズル",
+  "Loading solutions and 3D models…": "解答と3Dモデルを読み込んでいます…",
+  "← Previous": "← 前の解",
+  "▶ Autoplay": "▶ 自動で見る",
+  "Next →": "次の解 →",
+  "Shuffle": "ランダム",
+  "Front view": "正面から見る",
+  "Solution number": "解の番号",
+  "Solution": "解",
+  "← Meet the characters one by one": "← じっくり、一人ずつ会ってみる",
+  "Meet the twelve | Pento Lab": "12人の仲間たち。｜Pento Lab",
+  "Solution gallery | Pento Lab": "解のギャラリー｜Pento Lab",
+  "PentoFigure | 2D illustration | Pento Lab": "PentoFigure｜2Dイラスト｜Pento Lab",
+  "PentoStack | 3D illustration | Pento Lab": "PentoStack｜3Dイラスト｜Pento Lab",
+  "2D illustration": "2Dイラスト",
+  "3D illustration": "3Dイラスト",
+  "How to use": "使い方",
+  "Board": "盤面",
+  "Columns": "列",
+  "Rows": "行",
+  "Show": "表示",
+  "Gravity": "重力",
+  "Piece": "ピース",
+  "Rotate": "回転",
+  "Flip": "反転",
+  "Duplicate": "複製",
+  "Delete": "削除",
+  "Undo": "元に戻す",
+  "Redo": "やり直す",
+  "Clear": "クリア",
+  "Style": "スタイル",
+  "Colours": "配色",
+  "Original": "オリジナル",
+  "Poster": "ポスター",
+  "Sorbet": "ソルベ",
+  "Ocean": "海",
+  "Forest": "森",
+  "Neon": "ネオン",
+  "Pencil sketch": "鉛筆スケッチ",
+  "Background": "背景",
+  "White": "白",
+  "Paper": "紙",
+  "Night": "夜",
+  "Dark gray": "ダークグレー",
+  "Transparent": "透明",
+  "Faces": "顔",
+  "Letters": "文字",
+  "3D view": "立体表示",
+  "Save": "保存",
+  "Name": "名前",
+  "Fit": "ぴったり",
+  "Square": "正方形",
+  "Portrait 9:16": "縦長 9:16",
+  "Wide 16:9": "横長 16:9",
+  "Cell": "1マス",
+  "Save picture": "画像を保存",
+  "Save step": "ステップ保存",
+  "Save data": "データを保存",
+  "Open data": "データを開く",
+  "Choose folder": "フォルダを選択",
+  "Load kit.glb": "kit.glb を読み込む",
+  "Drag a piece onto the board.": "ピースを盤面にドラッグしてね。",
+  "Examples": "作例",
+  "How to build a figure": "作品のつくり方",
+  "↑ Back to workspace": "↑ 制作画面へ",
+  "Pick a piece": "ピースを選ぶ",
+  "Drag it from the side tray to the board, or just tap it. Use as many of each as you like.": "トレイから盤面にドラッグするか、タップして追加。好きなピースを何個でも使えます。",
+  "Turn or flip": "回転・反転",
+  "Press Rotate or Flip. The face always stays the right way up.": "「回転」や「反転」で向きを変えよう。顔はいつでも正しい向きになります。",
+  "Drop it in": "ピースを置く",
+  "Pieces snap to squares. Switch on Gravity to make them fall and stack.": "ピースはマスにぴったり合います。「重力」をオンにすると落ちて積み重なります。",
+  "Save the picture": "画像を保存する",
+  "Choose colours, background and shape, then press Save picture.": "配色、背景、画像の形を選んで「画像を保存」を押そう。",
+  "Shortcuts": "ショートカット",
+  "or right-click": "または右クリック",
+  "rotate": "回転",
+  "flip": "反転",
+  "remove, or drag the piece off the board": "削除（盤面の外にドラッグしてもOK）",
+  "Arrows": "矢印キー",
+  "nudge one square": "1マス移動",
+  "duplicate": "複製",
+  "undo / redo": "元に戻す / やり直す",
+  "save picture": "画像を保存",
+  "Making a how-to": "手順イラストを作る",
+  "Name your first picture": "最初の画像の名前を",
+  ", place one piece, then press": "にして、ピースを1つ置き、",
+  ". The number counts up each time, so you get one illustration per move, in order. The": "を押します。保存するたびに番号が増えるので、1手ずつ順番にイラストができます。",
+  "colours suit printed guides.": "の配色は印刷用の説明図にぴったりです。",
+  "Share your work": "作品を共有する",
+  "exports a PNG.": "でPNG画像を書き出します。",
+  "keeps the editable layout as JSON; use": "で編集可能な配置をJSONとして保存します。",
+  "to reopen it later or on another computer. Your last layout is saved only in this browser.": "で後から、または別のパソコンで開けます。最後の配置はこのブラウザだけに保存されます。",
+  "Floor": "床",
+  "Width": "横幅",
+  "Depth": "奥行き",
+  "Turn": "水平回転",
+  "Tip": "前後回転",
+  "Roll": "左右回転",
+  "Remove": "取り除く",
+  "View": "視点",
+  "Corner": "斜め",
+  "Top": "真上",
+  "Pick a piece, then click the floor or another piece to stack it.": "ピースを選び、床や別のピースをクリックして積み重ねよう。",
+  "Choose it from the side tray. It waits above the floor until you place it.": "トレイから選ぶと、配置するまで床の上に待機します。",
+  "Turn, tip, roll": "3方向に回転",
+  "Turn spins it, Tip lays it down or stands it up, Roll cartwheels it.": "「水平回転」で向きを変え、「前後回転」で寝かせたり立てたり、「左右回転」で横に転がします。",
+  "Drop it": "落として置く",
+  "Click the floor or a piece. On a phone, tap the same spot twice. Click a placed piece to pick it up.": "床やピースをクリックして配置。スマホでは同じ場所を2回タップします。置いたピースをクリックすると持ち上げられます。",
+  "Look around and save": "視点を変えて保存",
+  "Drag to spin the view and scroll to zoom, then press Save picture.": "ドラッグで視点を回転、スクロールで拡大・縮小。「画像を保存」で書き出します。",
+  "turn": "水平回転",
+  "tip": "前後回転",
+  "roll": "左右回転",
+  "remove the held piece": "持っているピースを取り除く",
+  "put a picked-up piece back": "持ち上げたピースを元に戻す",
+  "Pieces. Drag one onto the board, or tap to add it.": "ピース。盤面にドラッグするか、タップして追加します。",
+  "2D illustration workspace": "2Dイラストの制作画面",
+  "Example figures": "作例",
+  "Saved illustrations": "保存したイラスト",
+  "Pieces": "ピース",
+  "3D illustration workspace": "3Dイラストの制作画面",
+  "A piece being dragged to the board": "盤面にドラッグされるピース",
+  "A piece being turned": "回転するピース",
+  "A piece dropping onto a stack": "積み重ねたピースの上に落ちるピース",
+  "A saved picture": "保存した画像",
+  "The view spinning around a stack": "積み重ねたピースの周りを回る視点",
+  "R or right-click": "R または右クリック",
+  "PENTOMINO": "ペントミノ"
+};
+  const storageKey = 'pento-lab-language';
+  let language = 'en';
+  try {
+    if (localStorage.getItem(storageKey) === 'ja') language = 'ja';
+  } catch { /* Storage may be unavailable; English remains the default. */ }
+
+  const staticText = [];
+  const staticAttrs = [];
+  const dynamic = new Map();
+  const switches = [];
+  const t = (en, ja = en) => language === 'ja' ? (ja ?? en) : en;
+  const own = (key) => Object.prototype.hasOwnProperty.call(dictionary, key);
+
+  function write(el, attr, value) {
+    value = String(value ?? '');
+    if (attr) {
+      if (el.getAttribute(attr) !== value) el.setAttribute(attr, value);
+    } else if (el.textContent !== value) {
+      el.textContent = value;
+    }
+  }
+
+  function set(el, en, ja = en, attr = null) {
+    let entries = dynamic.get(el);
+    if (!entries) dynamic.set(el, entries = new Map());
+    entries.set(attr, [en, ja]);
+    write(el, attr, t(en, ja));
+  }
+
+  function apply() {
+    document.documentElement.lang = language;
+    for (const {node, en, ja, before, after} of staticText) {
+      if (node.isConnected) {
+        const value = before + t(en, ja) + after;
+        if (node.nodeValue !== value) node.nodeValue = value;
+      }
+    }
+    for (const {el, attr, en, ja} of staticAttrs) {
+      if (el.isConnected) write(el, attr, t(en, ja));
+    }
+    for (const [el, entries] of dynamic) {
+      if (!el.isConnected) { dynamic.delete(el); continue; }
+      for (const [attr, [en, ja]] of entries) write(el, attr, t(en, ja));
+    }
+    for (const {group, en, ja} of switches) {
+      group.setAttribute('aria-label', t('Language', '言語'));
+      en.setAttribute('aria-pressed', String(language === 'en'));
+      ja.setAttribute('aria-pressed', String(language === 'ja'));
+    }
+  }
+
+  function select(value) {
+    if (!['en','ja'].includes(value)) return;
+    language = value;
+    try { localStorage.setItem(storageKey, language); } catch { /* Keep the current tab usable. */ }
+    apply();
+  }
+
+  function init() {
+    const walker = document.createTreeWalker(document.documentElement, NodeFilter.SHOW_TEXT);
+    while (walker.nextNode()) {
+      const node = walker.currentNode;
+      if (node.parentElement.closest('script, style, noscript, [data-language-switch]')) continue;
+      // Physical keycaps keep their printed labels in either language.
+      if (node.parentElement.closest('kbd') && node.nodeValue.trim() !== 'Arrows') continue;
+      const en = node.nodeValue.trim();
+      if (!own(en)) continue;
+      const start = node.nodeValue.indexOf(en);
+      staticText.push({node, en, ja:dictionary[en], before:node.nodeValue.slice(0,start), after:node.nodeValue.slice(start+en.length)});
+    }
+    for (const el of document.querySelectorAll('[aria-label], [title], meta[name="description"]')) {
+      for (const attr of ['aria-label','title','content']) {
+        if (attr === 'content' && !el.matches('meta[name="description"]')) continue;
+        const en = el.getAttribute(attr);
+        if (en && own(en)) staticAttrs.push({el, attr, en, ja:dictionary[en]});
+      }
+    }
+    for (const group of document.querySelectorAll('[data-language-switch]')) {
+      group.classList.add('language-switch');
+      group.setAttribute('role', 'group');
+      const en = document.createElement('button');
+      const ja = document.createElement('button');
+      for (const [button, code, label, name] of [[en,'en','EN','English'],[ja,'ja','日本語','日本語']]) {
+        button.type = 'button';
+        button.lang = code;
+        button.textContent = label;
+        button.setAttribute('aria-label', name);
+        button.addEventListener('click', () => select(code));
+        group.append(button);
+      }
+      switches.push({group, en, ja});
+    }
+    apply();
+  }
+
+  // Keep browser-provided details intact, but localize our own validation errors.
+  function error(err) {
+    const message = String(err?.message ?? err);
+    const known = {
+      'Try a smaller cell size':'セルのサイズを小さくしてください。',
+      'not a PentoFigure file':'PentoFigure のファイルではありません。',
+      'not a PentoStack file':'PentoStack のファイルではありません。',
+      'the data is damaged':'データが破損しています。',
+      'the floor size is wrong':'床のサイズが正しくありません。'
+    };
+    if (message.startsWith('this is not kit.glb (missing parts for ')) {
+      return 'kit.glb の形式が正しくありません（必要なパーツがありません）：' + message.split(' for ')[1].replace(/\)$/, '');
+    }
+    return known[message] ?? message;
+  }
+
+  document.documentElement.lang = language;
+  window.Pento = {t, set, init, error};
+})();
