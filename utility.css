@@ -84,3 +84,10 @@ kbd{font:inherit;font-weight:700;background:#fff;border:1.5px solid var(--ink);b
 .next-image output{font-weight:700;font-variant-numeric:tabular-nums;overflow-wrap:anywhere;min-width:0;color:var(--ink)}
 
 #bClearSteps[hidden]{display:none}
+
+/* Two small playful workspace actions, with real accessible labels. */
+.studio-treats{display:flex;align-items:center;gap:6px;flex:none}
+.cookie-button{flex:none;font-size:23px;line-height:1;padding:5px 9px;background:#fff1d9;border-color:#c39257}
+.cookie-button:hover:not(:disabled){background:#ffe5ba}
+#gravity[hidden]{display:none}
+@media(max-width:460px){.studio-treats{gap:4px}.cookie-button,.egg-button{padding:5px 7px}}

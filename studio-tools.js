@@ -122,6 +122,26 @@ export function studioFiles(say, projectName) {
   return {save, open, refresh:update, setBusy(value) { busy = value; update(); }};
 }
 
+// The cookie is a metaphor: each studio stores its autosaved workspace in
+// localStorage, not in an HTTP cookie. Remove only that studio's own key.
+export function bindWorkspaceReset(storageKey, say, ready = () => true) {
+  const button = document.getElementById('bCookie');
+  button.onclick = () => {
+    if (!ready()) return;
+    const prompt = Pento.t(
+      'Eat the cookie and start over? This clears the saved workspace, including your pieces, project name, steps and style. Your exported files and language preference will not change. Save the project first if you want to keep it.',
+      'クッキーを食べて、最初からやり直しますか？ピース、作品名、手順、スタイルなど、この制作室に記憶された作業内容が消去されます。保存済みのファイルと言語設定は変わりません。残したい場合は先に作品データを保存してください。'
+    );
+    if (!confirm(prompt)) return;
+    try {
+      localStorage.removeItem(storageKey);
+      window.location.reload();
+    } catch (e) {
+      say('Could not reset the workspace: ' + e.message, '作業画面を初期化できませんでした：' + Pento.error(e));
+    }
+  };
+}
+
 // Preview uses the same capture function and framing as PNG output, at a smaller
 // resolution. It never changes the editor, selection or recorded animation.
 export function artworkPreview(capture, ready = () => true) {

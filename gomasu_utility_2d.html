@@ -15,7 +15,7 @@
 <div id="app">
 <header>
   <div class="title"><div class="title-copy"><h1>PentoFigure</h1><p>2D illustration</p></div><nav aria-label="Explore Pento Lab"><a href="index.html">← Pento Lab</a><a href="gomasu_utility_3d.html">PentoStack</a><a class="guide-link" href="#guide">How to use</a><div data-language-switch></div></nav></div>
-  <fieldset><legend>Board</legend><label>Columns <input type="number" id="cols" min="1" max="40" value="10"></label><label>Rows <input type="number" id="rows" min="1" max="40" value="6"></label><label><input type="checkbox" id="gravity"> Gravity</label></fieldset>
+  <fieldset><legend>Board</legend><label>Columns <input type="number" id="cols" min="1" max="40" value="10"></label><label>Rows <input type="number" id="rows" min="1" max="40" value="6"></label><input type="checkbox" id="gravity" hidden disabled></fieldset>
   <fieldset><legend>Piece</legend><button id="bRot" title="R or right-click">Rotate</button><button id="bFlip" title="F">Flip</button><button id="bDup" title="Ctrl+D">Duplicate</button><button id="bDel" title="Delete">Delete</button><button id="bUndo" title="Ctrl+Z">Undo</button><button id="bRedo" title="Ctrl+Y">Redo</button><button id="bNew">Clear</button></fieldset>
   <fieldset><legend>Style</legend><label>Colours <select id="colours"><option value="original">Original</option><option value="poster">Poster</option><option value="sorbet">Sorbet</option><option value="ocean">Ocean</option><option value="forest">Forest</option><option value="neon">Neon</option><option value="pencil">Pencil sketch</option></select></label><label>Background <select id="bg"><option value="white">White</option><option value="paper" selected>Paper</option><option value="night">Night</option><option value="dark">Dark gray</option><option value="none">Transparent</option></select></label><label><input type="checkbox" id="faces" checked> Faces</label><label><input type="checkbox" id="letters" checked> Letters</label><label title="See the change in Artwork preview. The editing guide stays visible in Edit."><input type="checkbox" id="grid" checked> Board in artwork</label><label><input type="checkbox" id="tilt"> 3D view</label><button id="bResetStyle" type="button" title="Reset appearance without changing your pieces">Reset style</button></fieldset>
   <fieldset><legend>Save</legend><label>Project name <input type="text" id="name" value="figure" maxlength="60"></label><label>Step <input type="number" id="stepNumber" value="1" min="1" max="999999" step="1"></label><div class="next-image"><span>Next PNG</span> <output id="nextImage" for="name stepNumber">figure_001.png</output></div><label>Shape <select id="shape"><option value="fit">Fit</option><option value="1">Square</option><option value="0.5625">Portrait 9:16</option><option value="1.7778">Wide 16:9</option></select></label><label>Cell <input type="number" id="px" min="20" max="300" value="120"> px</label><button id="bPng" class="main" title="Save the current numbered PNG without advancing the step. (Ctrl+S)">Save image</button><button id="bStep" title="Record the current layout, save the numbered PNG, then advance the step.">Save step</button><button id="bJson" title="Save the editable composition as JSON.">Save project</button><button id="bOpen" title="Open a saved JSON project.">Open project</button><button id="bClearSteps" type="button" hidden title="Clear recorded steps without changing your pieces or saved PNGs.">Clear recorded steps</button><div class="save-location"><button id="bFolder" type="button">Choose location</button><button id="bDownloads" type="button" hidden>Use downloads</button><span id="saveDestination" role="status">Browser downloads</span></div></fieldset>
@@ -23,7 +23,7 @@
 </header>
 <div id="pool" aria-label="Pieces. Drag one onto the board, or tap to add it."></div>
 <div id="stage" aria-label="2D illustration workspace"><div class="studio-view" role="group" aria-label="Workspace view"><button id="bEditView" type="button" aria-pressed="true">Edit</button><button id="bArtworkView" type="button" aria-pressed="false">Artwork preview</button></div><div id="artworkPreview" class="artwork-preview" hidden><div class="artwork-caption">Artwork preview · Return to Edit to place pieces.</div><div class="artwork-image-wrap"><img id="artworkImage" alt="Artwork as it will be saved" hidden><p id="artworkStatus" role="status">Preparing preview…</p></div></div></div>
-<footer class="figure-footer"><div class="figure-message"><span id="msg" role="status">Drag a piece onto the board.</span><button id="bEgg" class="egg-button" type="button" aria-label="Hatch the egg" title="Hatch the egg" aria-expanded="false" aria-controls="examples"><span aria-hidden="true">🥚</span></button></div><div id="examples" aria-label="Example figures" hidden><span class="strip-label">Examples</span></div></footer>
+<footer class="figure-footer"><div class="figure-message"><span id="msg" role="status">Drag a piece onto the board.</span><div class="studio-treats"><button id="bEgg" class="egg-button" type="button" aria-label="Hatch the egg" title="Hatch the egg" aria-expanded="false" aria-controls="examples"><span aria-hidden="true">🥚</span></button><button id="bCookie" class="cookie-button" type="button" aria-label="Reset workspace" title="Eat the cookie · Reset workspace"><span aria-hidden="true">🍪</span></button></div></div><div id="examples" aria-label="Example figures" hidden><span class="strip-label">Examples</span></div></footer>
 </div>
 
 <section id="guide">
@@ -31,13 +31,13 @@
 <ol>
 <li><svg viewBox="0 0 200 110" role="img" aria-label="A piece being dragged to the board"><rect x="40" y="24" width="22" height="22" rx="4" fill="#FFADA6" stroke="#22356f" stroke-width="2"/><rect x="62" y="24" width="22" height="22" rx="4" fill="#FFADA6" stroke="#22356f" stroke-width="2"/><rect x="18" y="46" width="22" height="22" rx="4" fill="#FFADA6" stroke="#22356f" stroke-width="2"/><rect x="40" y="46" width="22" height="22" rx="4" fill="#FFADA6" stroke="#22356f" stroke-width="2"/><rect x="40" y="68" width="22" height="22" rx="4" fill="#FFADA6" stroke="#22356f" stroke-width="2"/><path d="M96 40Q130 14 158 46" fill="none" stroke="#ff6f61" stroke-width="4" stroke-linecap="round" stroke-dasharray="7 7"/><path d="M147 45L158 47L160 35" fill="none" stroke="#ff6f61" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><rect x="130" y="56" width="56" height="44" rx="6" fill="none" stroke="#22356f" stroke-width="2" stroke-dasharray="5 5"/></svg><h3>Pick a piece</h3><p>Drag it from the side tray to the board, or just tap it. Use as many of each as you like.</p></li>
 <li><svg viewBox="0 0 200 110" role="img" aria-label="A piece being turned"><rect x="30" y="22" width="24" height="24" rx="4" fill="#6BB091" stroke="#22356f" stroke-width="2"/><rect x="54" y="22" width="24" height="24" rx="4" fill="#6BB091" stroke="#22356f" stroke-width="2"/><rect x="30" y="46" width="24" height="24" rx="4" fill="#6BB091" stroke="#22356f" stroke-width="2"/><rect x="54" y="46" width="24" height="24" rx="4" fill="#6BB091" stroke="#22356f" stroke-width="2"/><rect x="30" y="70" width="24" height="24" rx="4" fill="#6BB091" stroke="#22356f" stroke-width="2"/><path d="M100 40Q122 16 146 36" fill="none" stroke="#ff6f61" stroke-width="4" stroke-linecap="round" stroke-dasharray="7 7"/><path d="M134 37L146 37L146 25" fill="none" stroke="#ff6f61" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><rect x="118" y="48" width="22" height="22" rx="4" fill="#6BB091" stroke="#22356f" stroke-width="2"/><rect x="140" y="48" width="22" height="22" rx="4" fill="#6BB091" stroke="#22356f" stroke-width="2"/><rect x="162" y="48" width="22" height="22" rx="4" fill="#6BB091" stroke="#22356f" stroke-width="2"/><rect x="140" y="70" width="22" height="22" rx="4" fill="#6BB091" stroke="#22356f" stroke-width="2"/><rect x="162" y="70" width="22" height="22" rx="4" fill="#6BB091" stroke="#22356f" stroke-width="2"/></svg><h3>Turn or flip</h3><p>Press Rotate or Flip. The face always stays the right way up.</p></li>
-<li><svg viewBox="0 0 200 110" role="img" aria-label="A piece dropping onto a stack"><path d="M10 100H190" stroke="#22356f" stroke-width="3"/><rect x="55" y="78" width="22" height="22" rx="4" fill="#85D7EF" stroke="#22356f" stroke-width="2"/><rect x="77" y="78" width="22" height="22" rx="4" fill="#85D7EF" stroke="#22356f" stroke-width="2"/><rect x="99" y="78" width="22" height="22" rx="4" fill="#85D7EF" stroke="#22356f" stroke-width="2"/><rect x="121" y="78" width="22" height="22" rx="4" fill="#85D7EF" stroke="#22356f" stroke-width="2"/><rect x="77" y="56" width="22" height="22" rx="4" fill="#85D7EF" stroke="#22356f" stroke-width="2"/><rect x="77" y="4" width="18" height="18" rx="4" fill="#FEE1A7" stroke="#22356f" stroke-width="2"/><rect x="95" y="4" width="18" height="18" rx="4" fill="#FEE1A7" stroke="#22356f" stroke-width="2"/><rect x="113" y="4" width="18" height="18" rx="4" fill="#FEE1A7" stroke="#22356f" stroke-width="2"/><rect x="95" y="22" width="18" height="18" rx="4" fill="#FEE1A7" stroke="#22356f" stroke-width="2"/><rect x="95" y="40" width="18" height="18" rx="4" fill="#FEE1A7" stroke="#22356f" stroke-width="2"/><path d="M150 12V54" fill="none" stroke="#ff6f61" stroke-width="4" stroke-linecap="round" stroke-dasharray="7 7"/><path d="M142 45L150 55L158 45" fill="none" stroke="#ff6f61" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><h3>Drop it in</h3><p>Pieces snap to squares. Switch on Gravity to make them fall and stack.</p></li>
+<li><svg viewBox="0 0 200 110" role="img" aria-label="A piece dropping onto a stack"><path d="M10 100H190" stroke="#22356f" stroke-width="3"/><rect x="55" y="78" width="22" height="22" rx="4" fill="#85D7EF" stroke="#22356f" stroke-width="2"/><rect x="77" y="78" width="22" height="22" rx="4" fill="#85D7EF" stroke="#22356f" stroke-width="2"/><rect x="99" y="78" width="22" height="22" rx="4" fill="#85D7EF" stroke="#22356f" stroke-width="2"/><rect x="121" y="78" width="22" height="22" rx="4" fill="#85D7EF" stroke="#22356f" stroke-width="2"/><rect x="77" y="56" width="22" height="22" rx="4" fill="#85D7EF" stroke="#22356f" stroke-width="2"/><rect x="77" y="4" width="18" height="18" rx="4" fill="#FEE1A7" stroke="#22356f" stroke-width="2"/><rect x="95" y="4" width="18" height="18" rx="4" fill="#FEE1A7" stroke="#22356f" stroke-width="2"/><rect x="113" y="4" width="18" height="18" rx="4" fill="#FEE1A7" stroke="#22356f" stroke-width="2"/><rect x="95" y="22" width="18" height="18" rx="4" fill="#FEE1A7" stroke="#22356f" stroke-width="2"/><rect x="95" y="40" width="18" height="18" rx="4" fill="#FEE1A7" stroke="#22356f" stroke-width="2"/><path d="M150 12V54" fill="none" stroke="#ff6f61" stroke-width="4" stroke-linecap="round" stroke-dasharray="7 7"/><path d="M142 45L150 55L158 45" fill="none" stroke="#ff6f61" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><h3>Drop it in</h3><p>Pieces snap to squares and stay where you place them.</p></li>
 <li><svg viewBox="0 0 200 110" role="img" aria-label="A saved picture"><rect x="44" y="8" width="112" height="94" rx="8" fill="#fff" stroke="#22356f" stroke-width="3"/><rect x="90" y="26" width="20" height="20" rx="4" fill="#CBBBE8" stroke="#22356f" stroke-width="2"/><rect x="110" y="26" width="20" height="20" rx="4" fill="#CBBBE8" stroke="#22356f" stroke-width="2"/><rect x="70" y="46" width="20" height="20" rx="4" fill="#CBBBE8" stroke="#22356f" stroke-width="2"/><rect x="90" y="46" width="20" height="20" rx="4" fill="#CBBBE8" stroke="#22356f" stroke-width="2"/><rect x="90" y="66" width="20" height="20" rx="4" fill="#CBBBE8" stroke="#22356f" stroke-width="2"/><circle cx="152" cy="90" r="17" fill="#ffd23f" stroke="#22356f" stroke-width="3"/><path d="M144 90l6 6 11-12" fill="none" stroke="#22356f" stroke-width="4" stroke-linecap="round"/></svg><h3>Save the image</h3><p>Choose colours, background and shape. Changing Board in artwork opens Artwork preview so you can see the result. Return to Edit to arrange pieces.</p></li>
 </ol>
 <div class="notes">
 <div><h2>Shortcuts</h2><dl><dt><kbd>R</kbd> or right-click</dt><dd>rotate</dd><dt><kbd>F</kbd></dt><dd>flip</dd><dt><kbd>Delete</kbd></dt><dd>remove, or drag the piece off the board</dd><dt><kbd>Arrows</kbd></dt><dd>nudge one square</dd><dt><kbd>Ctrl / ⌘</kbd> <kbd>D</kbd></dt><dd>duplicate</dd><dt><kbd>Ctrl / ⌘</kbd> <kbd>Z</kbd> / <kbd>Y</kbd></dt><dd>undo / redo</dd><dt><kbd>Ctrl / ⌘</kbd> <kbd>S</kbd></dt><dd>save image</dd></dl></div>
 <div><h2>Make a sequence</h2><p>Name your project, for example flower. After each move, click Save step to save flower_001.png, flower_002.png and so on. Save image saves the current number without recording a step or advancing it.</p><p>When you finish, click Save project once. The JSON uses your project name and includes the layout, next step number and editable snapshots of the recorded steps.</p><p>Pencil sketch colours suit printed guides.</p></div>
-<div><h2>Share your work</h2><p>Choose a save location once to create a folder named after your project. Without a selected location, files go to your browser downloads with the same project-based names.</p><p><b>Save image</b> exports a PNG. <b>Save project</b> keeps the editable layout as JSON; use <b>Open project</b> to reopen it later or on another computer. Your last layout is saved only in this browser.</p></div>
+<div><h2>Share your work</h2><p>To start over completely, click the cookie icon. It forgets this studio's saved workspace, not your saved project files or language preference.</p><p>Choose a save location once to create a folder named after your project. Without a selected location, files go to your browser downloads with the same project-based names.</p><p><b>Save image</b> exports a PNG. <b>Save project</b> keeps the editable layout as JSON; use <b>Open project</b> to reopen it later or on another computer. Your last layout is saved only in this browser.</p></div>
 </div>
 </section>
 <script>Pento.init();</script>
@@ -45,7 +45,7 @@
 import * as THREE from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
-import {studioFiles,artworkPreview,projectNaming} from './studio-tools.js';
+import {studioFiles,artworkPreview,projectNaming,bindWorkspaceReset} from './studio-tools.js';
 import {MAX_FRAMES,newAnimation,readAnimation,snapshotFrame} from './pento-animation.js';
 
 // Same starting shapes as PentoFigure.html, so saved data means the same thing in both
@@ -524,6 +524,7 @@ const naming = projectNaming('figure');
 const files = studioFiles(say, naming.projectName);
 naming.bind(keep, files.refresh);
 let exporting = false;
+bindWorkspaceReset('pentofigure3d', say, () => !exporting && !drag);
 async function savePicture(advance = false) {
   if (drag || exporting) return false;
   if (advance && animation.frames.length >= MAX_FRAMES) {
@@ -604,7 +605,7 @@ $('file').onchange = async e => {
 function syncFileControls() {
   files.setBusy(exporting);
   naming.setBusy(exporting);
-  for (const id of ['bPng','bStep','bJson','bOpen','bDownloads']) $(id).disabled = exporting;
+  for (const id of ['bPng','bStep','bJson','bOpen','bDownloads','bCookie']) $(id).disabled = exporting;
   $('bClearSteps').hidden = animation.frames.length === 0;
   $('bClearSteps').disabled = exporting;
 }
@@ -628,18 +629,24 @@ function toggleExamples() {
 $('bEgg').onclick = toggleExamples;
 function loadExample(name) {
   if (drag || exporting) return;
-  const [cols, rows, list] = EXAMPLES[name];
+  const example = EXAMPLES[name];
+  if (!example) return;
+  // The example is a new named project, not a continuation of the previous sequence.
+  if (animation.frames.length && !confirm(Pento.t('Load Big_' + name + ' as a new example? Recorded steps in this workspace will be cleared. Save your current project first if you want to keep them.', 'Big_' + name + ' を新しい作例として開きますか？この作業画面に記録した手順は消去されます。残したい場合は先に作品データを保存してください。'))) return;
+  animation = newAnimation();
+  const [cols, rows, list] = example;
   fig = {cols, rows, pieces:list.map(([k, rot, flip, x, y]) => ({k, rot, flip:!!flip, x, y}))};
   sel = null;
   $('cols').value = cols;
   $('rows').value = rows;
-  naming.restore({projectName:'letter_' + name, nextStep:1});
+  naming.restore({projectName:'Big_' + name, nextStep:1});
   $('gravity').checked = false;              // keep the shape as drawn
   $('grid').checked = false;
   $('colours').value = 'poster';
   thumbnails();
   commit();
-  say(`A big ${name} made of small pieces. This is a finished figure, not a recorded sequence. Undo restores your previous arrangement.`, `小さなピースでできた大きな ${name}。これは完成した作例で、手順は記録されていません。「元に戻す」で前の配置に戻れます。`);
+  syncFileControls();
+  say(`Big_${name} loaded. This is a finished figure, not a recorded sequence. Undo restores your previous piece arrangement only.`, `Big_${name} を読み込みました。これは完成した作例で、手順は記録されていません。「元に戻す」でピースの配置のみ戻せます。`);
 }
 for (const [name, [cols, rows, list]] of Object.entries(EXAMPLES)) {
   const button = document.createElement('button'), c = document.createElement('canvas');
