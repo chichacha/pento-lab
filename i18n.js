@@ -5,6 +5,17 @@
 (() => {
   'use strict';
   const dictionary = {
+  "Image framing": "画像の範囲",
+  "Fit crops around the visible sculpture at the current angle.": "選んだ角度から見える作品全体に合わせます。",
+  "Pixel count of the longer side of the PNG.": "PNG画像の長辺のピクセル数です。",
+  "Extra space around the artwork.": "作品の周囲に余白を加えます。",
+  "Portrait 3:4": "縦長 3:4",
+  "Wide 4:3": "横長 4:3",
+  "Margin": "余白",
+  "PNG size": "PNGサイズ",
+  "PNG dimensions": "PNGの縦横サイズ",
+  "Drag to spin the view and scroll to zoom while editing. Image framing fits the visible sculpture at the chosen angle, independently of the editing zoom. Choose a shape, PNG size and margin, then preview the result.": "編集中はドラッグで視点を回転、スクロールで拡大・縮小できます。画像の範囲は編集画面のズームとは別に、選んだ角度から見える作品に合わせます。画像の形、サイズ、余白を選び、仕上がりをプレビューしましょう。",
+  "The floor width and depth guide placement; the height grows as you stack pieces. Switch off Floor in artwork to crop around just the sculpture.": "床の幅と奥行きは配置の目安です。高さはピースを積み重ねると変わります。「作品に床を表示」をオフにすると、立体作品だけに画像の範囲を合わせます。",
   "Sweep workspace · Reset to defaults": "お掃除 · 制作室を初期化",
   "To start over completely, click the broom. It clears this studio's saved workspace, not your saved project files or language preference.": "最初からやり直すときはほうきのアイコンを押します。この制作室に記憶した作業内容を消去しますが、保存済みの作品ファイルと言語設定は変わりません。",
   "Example sculptures": "立体の作例",

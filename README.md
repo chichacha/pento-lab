@@ -15,11 +15,13 @@ A pentomino is a shape made from exactly five edge-connected squares. There are 
 | [Meet the twelve](models.html) | Meet the original 3D characters, read their stories, select a friend from the interactive board and orbit around the sculpture. |
 | [Solution gallery](puzzle.html) | Explore 2,339 arrangements of the twelve pieces on a 6 × 10 board. Browse, shuffle or autoplay the layouts and switch between front and angled views. |
 | [PentoFigure — 2D](gomasu_utility_2d.html) | Compose illustrations on a configurable grid. Rotate, flip, duplicate and arrange pieces; experiment with colour palettes and presentation settings. |
-| [PentoStack — 3D](gomasu_utility_3d.html) | Create spatial compositions by turning, tipping, rolling and stacking pieces. Orbit, zoom and capture the sculpture from different viewpoints. |
+| [PentoStack — 3D](gomasu_utility_3d.html) | Create spatial compositions by turning, tipping, rolling and stacking pieces. Orbit, zoom and capture the sculpture from different viewpoints with adjustable artwork framing. |
 
 Both creative tools include illustrated instructions and keyboard shortcuts. Enter a **Project name** once, and choose the current **Step** number (starts at 1). The next PNG filename is shown before saving. **Save image** saves the current numbered PNG without changing the step; **Save step** saves the same PNG and advances the number after a successful save. **Save project** uses the unnumbered project name for its editable JSON and remembers the next step. **Open project** restores the name, numbering and layout. The latest composition also stays in browser localStorage; export JSON to keep a lasting copy. The broom icon resets the current studio to its original blank workspace after confirmation. It removes only that studio's stored workspace (not the other studio, exported files or language preference).
 
 The board in PentoFigure and floor in PentoStack remain visible in **Edit** mode. **Board in artwork** (2D) or **Floor in artwork** (3D) immediately switches to **Artwork preview**, which uses the PNG export framing and style. Return to Edit to place pieces. **Reset style** restores the original look and export settings without clearing the layout or recorded step snapshots (and resets the camera in PentoStack). PentoFigure records the board preference with each recorded step.
+
+In PentoStack, **Image framing** controls the PNG independently of the placement floor and editor zoom. **Fit** frames the visible 3D geometry (including the floor only when enabled), avoiding unused board space. Choose another aspect ratio if needed, set the long edge in pixels (256–4096) and margin (0–30%), and check the resulting PNG dimensions in the toolbar. The camera's viewing angle is preserved, and preview uses the same framing as the full-size export. The default is Fit, 2000 px, 6% margin. Framing choices are saved in the project JSON; older projects use these defaults. The sculpture's physical height is derived from its stacked pieces, not a fixed board dimension.
 
 Use **Choose location** in either studio to select a parent folder once. The studio creates (or reuses) the subfolder matching the project name on the first save, unless you selected that exact folder already. For a project named `flower`, the 2D output is:
 
@@ -72,6 +74,7 @@ pento-lab/
 ├── gomasu_utility_2d.html  # PentoFigure
 ├── gomasu_utility_3d.html  # PentoStack
 ├── scene.js                # Shared Three.js scene and asset loading
+├── pento-framing.js        # PentoStack camera-space artwork fitting
 ├── studio-tools.js         # Shared folder destination and artwork preview
 ├── pento-animation.js      # PentoFigure timeline, framing and GIF encoding
 ├── i18n.js                 # Bilingual UI, state and translation helpers
