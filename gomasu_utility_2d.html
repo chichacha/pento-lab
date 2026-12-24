@@ -18,12 +18,12 @@
   <fieldset><legend>Board</legend><label>Columns <input type="number" id="cols" min="1" max="40" value="10"></label><label>Rows <input type="number" id="rows" min="1" max="40" value="6"></label><label><input type="checkbox" id="grid" checked> Show</label><label><input type="checkbox" id="gravity"> Gravity</label></fieldset>
   <fieldset><legend>Piece</legend><button id="bRot" title="R or right-click">Rotate</button><button id="bFlip" title="F">Flip</button><button id="bDup" title="Ctrl+D">Duplicate</button><button id="bDel" title="Delete">Delete</button><button id="bUndo" title="Ctrl+Z">Undo</button><button id="bRedo" title="Ctrl+Y">Redo</button><button id="bNew">Clear</button></fieldset>
   <fieldset><legend>Style</legend><label>Colours <select id="colours"><option value="original">Original</option><option value="poster">Poster</option><option value="sorbet">Sorbet</option><option value="ocean">Ocean</option><option value="forest">Forest</option><option value="neon">Neon</option><option value="pencil">Pencil sketch</option></select></label><label>Background <select id="bg"><option value="white">White</option><option value="paper" selected>Paper</option><option value="night">Night</option><option value="dark">Dark gray</option><option value="none">Transparent</option></select></label><label><input type="checkbox" id="faces" checked> Faces</label><label><input type="checkbox" id="letters" checked> Letters</label><label><input type="checkbox" id="tilt"> 3D view</label></fieldset>
-  <fieldset><legend>Save</legend><label>Name <input type="text" id="name" value="fig_001"></label><label>Shape <select id="shape"><option value="fit">Fit</option><option value="1">Square</option><option value="0.5625">Portrait 9:16</option><option value="1.7778">Wide 16:9</option></select></label><label>Cell <input type="number" id="px" min="20" max="300" value="120"> px</label><button id="bPng" class="main" title="Ctrl+S">Save picture</button><button id="bStep">Save step</button><button id="bJson">Save data</button><button id="bOpen">Open data</button><button id="bDir">Choose folder</button><button id="bKit">Load kit.glb</button></fieldset>
-  <input type="file" id="file" accept=".json" hidden><input type="file" id="kitFile" accept=".glb" hidden>
+  <fieldset><legend>Save</legend><label>Name <input type="text" id="name" value="fig_001"></label><label>Shape <select id="shape"><option value="fit">Fit</option><option value="1">Square</option><option value="0.5625">Portrait 9:16</option><option value="1.7778">Wide 16:9</option></select></label><label>Cell <input type="number" id="px" min="20" max="300" value="120"> px</label><button id="bPng" class="main" title="Ctrl+S">Save picture</button><button id="bStep">Save step</button><button id="bJson">Save project</button><button id="bOpen">Open project</button></fieldset>
+  <input type="file" id="file" accept=".json" hidden>
 </header>
 <div id="pool" aria-label="Pieces. Drag one onto the board, or tap to add it."></div>
 <div id="stage" aria-label="2D illustration workspace"></div>
-<footer class="figure-footer"><span id="msg" role="status">Drag a piece onto the board.</span><div id="examples" aria-label="Example figures"><span class="strip-label">Examples</span></div><div id="list" aria-label="Saved illustrations"></div></footer>
+<footer class="figure-footer"><span id="msg" role="status">Drag a piece onto the board.</span><div id="examples" aria-label="Example figures"><span class="strip-label">Examples</span></div></footer>
 </div>
 <section id="guide">
 <div class="guide-head"><h2>How to build a figure</h2><a href="#app">↑ Back to workspace</a></div>
@@ -36,7 +36,7 @@
 <div class="notes">
 <div><h2>Shortcuts</h2><dl><dt><kbd>R</kbd> or right-click</dt><dd>rotate</dd><dt><kbd>F</kbd></dt><dd>flip</dd><dt><kbd>Delete</kbd></dt><dd>remove, or drag the piece off the board</dd><dt><kbd>Arrows</kbd></dt><dd>nudge one square</dd><dt><kbd>Ctrl / ⌘</kbd> <kbd>D</kbd></dt><dd>duplicate</dd><dt><kbd>Ctrl / ⌘</kbd> <kbd>Z</kbd> / <kbd>Y</kbd></dt><dd>undo / redo</dd><dt><kbd>Ctrl / ⌘</kbd> <kbd>S</kbd></dt><dd>save picture</dd></dl></div>
 <div><h2>Making a how-to</h2><p>Name your first picture <b>fig_001</b>, place one piece, then press <b>Save step</b>. The number counts up each time, so you get one illustration per move, in order. The <b>Pencil sketch</b> colours suit printed guides.</p></div>
-<div><h2>Share your work</h2><p><b>Save picture</b> exports a PNG. <b>Save data</b> keeps the editable layout as JSON; use <b>Open data</b> to reopen it later or on another computer. Your last layout is saved only in this browser.</p></div>
+<div><h2>Share your work</h2><p><b>Save picture</b> exports a PNG. <b>Save project</b> keeps the editable layout as JSON; use <b>Open project</b> to reopen it later or on another computer. Your last layout is saved only in this browser.</p></div>
 </div>
 </section>
 <script>Pento.init();</script>
@@ -61,7 +61,7 @@ const EXAMPLES = {"F":[9,9,[["I",1,0,3,0],["P",2,0,7,0],["L",1,0,3,1],["N",3,1,3
 const $ = id => document.getElementById(id);
 
 let fig = {cols:10, rows:6, pieces:[]};     // piece: {k, rot 0-3, flip, x, y} in cells
-let sel = null, drag = null, undo = [], redo = [], dir = null;
+let sel = null, drag = null, undo = [], redo = [];
 
 /* ---------- grid rules ---------- */
 function cellsOf(p) {                        // flip first, then quarter turns clockwise
@@ -505,25 +505,18 @@ function download(name, blob) {
   a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 60000);
 }
-async function write(name, body) {
-  const out = await (await dir.getFileHandle(name, {create:true})).createWritable();
-  await out.write(body);
-  await out.close();
-}
 async function savePicture() {
-  if (drag) return;
+  if (drag) return false;
   const name = fileName();
   try {
     const png = await picture();
-    if (!dir) { download(name + '.png', png); say('Downloaded ' + name + '.png', name + '.png をダウンロードしました。'); return true; }
-    const taken = await dir.getFileHandle(name + '.png').then(() => true, () => false);
-    if (taken && !confirm(Pento.t(`"${name}" already exists. Overwrite it?`, `「${name}」はすでに存在します。上書きしますか？`))) return;
-    await write(name + '.png', png);
-    await write(name + '.json', data());
-    say(`Saved ${name}.png and ${name}.json`, `${name}.png と ${name}.json を保存しました。`);
-    await list();
+    download(name + '.png', png);
+    say('Downloaded ' + name + '.png', name + '.png をダウンロードしました。');
     return true;
-  } catch (e) { say('Could not save: ' + e.message, '保存できませんでした：' + Pento.error(e)); }
+  } catch (e) {
+    say('Could not save: ' + e.message, '保存できませんでした：' + Pento.error(e));
+    return false;
+  }
 }
 function open(text) {
   const d = JSON.parse(text);
@@ -541,19 +534,6 @@ function open(text) {
   thumbnails();
   commit();
 }
-async function list() {
-  const out = [];
-  for await (const [n, handle] of dir.entries()) {
-    if (!n.endsWith('.json')) continue;
-    const button = document.createElement('button'), img = new Image();
-    try { img.src = URL.createObjectURL(await (await dir.getFileHandle(n.slice(0, -5) + '.png')).getFile()); } catch (e) {}
-    img.alt = button.title = n.slice(0, -5);
-    button.append(img);
-    button.onclick = async () => { try { open(await (await handle.getFile()).text()); } catch (e) { say('Could not open: ' + e.message, '開けませんでした：' + Pento.error(e)); } };
-    out.push(button);
-  }
-  $('list').replaceChildren(...out);
-}
 // save a picture, then count the name up: step_001, step_002 ...
 function nextName() {
   const name = $('name').value.trim(), m = /^(.*?)(\d+)$/.exec(name);
@@ -568,19 +548,6 @@ $('file').onchange = async e => {
   const f = e.target.files[0];
   e.target.value = '';
   if (f) try { open(await f.text()); } catch (err) { say('Could not open: ' + err.message, '開けませんでした：' + Pento.error(err)); }
-};
-$('bDir').hidden = !window.showDirectoryPicker;
-$('bDir').onclick = async () => {
-  try { dir = await showDirectoryPicker({mode:'readwrite'}); await list(); say('Saving to ' + dir.name, dir.name + ' に保存します。'); }
-  catch (e) { if (e.name !== 'AbortError') say('Could not open the folder: ' + e.message, 'フォルダを開けませんでした：' + Pento.error(e)); }
-};
-$('bKit').onclick = () => $('kitFile').click();
-$('kitFile').onchange = async e => {
-  const f = e.target.files[0];
-  e.target.value = '';
-  if (!f) return;
-  try { useKit((await new GLTFLoader().parseAsync(await f.arrayBuffer(), '')).scene); thumbnails(); render(); say('Your characters are loaded.', 'キャラクターを読み込みました。'); }
-  catch (err) { say('Could not load: ' + err.message, '読み込めませんでした：' + Pento.error(err)); }
 };
 
 /* ---------- examples ---------- */
@@ -622,7 +589,7 @@ try {
 } catch (e) {}
 standIn();
 try { useKit((await new GLTFLoader().loadAsync('./data/models/kit.glb')).scene); say('Pento Lab kit loaded. Drag a piece onto the board.', 'Pento Lab のピースを読み込みました。盤面にドラッグしてね。'); }
-catch (e) { say('Showing stand-in pieces. Press "Load kit.glb" to use your characters.', '仮のピースを表示しています。「kit.glb を読み込む」でキャラクターを使えます。'); }
+catch (e) { say('Could not load the character kit. Showing stand-in pieces instead.', 'キャラクターを読み込めなかったため、仮のピースを表示しています。'); }
 thumbnails();
 render();
 </script>

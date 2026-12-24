@@ -105,10 +105,6 @@
   "Cell": "1マス",
   "Save picture": "画像を保存",
   "Save step": "ステップ保存",
-  "Save data": "データを保存",
-  "Open data": "データを開く",
-  "Choose folder": "フォルダを選択",
-  "Load kit.glb": "kit.glb を読み込む",
   "Drag a piece onto the board.": "ピースを盤面にドラッグしてね。",
   "Examples": "作例",
   "How to build a figure": "作品のつくり方",
@@ -166,7 +162,6 @@
   "Pieces. Drag one onto the board, or tap to add it.": "ピース。盤面にドラッグするか、タップして追加します。",
   "2D illustration workspace": "2Dイラストの制作画面",
   "Example figures": "作例",
-  "Saved illustrations": "保存したイラスト",
   "Pieces": "ピース",
   "3D illustration workspace": "3Dイラストの制作画面",
   "A piece being dragged to the board": "盤面にドラッグされるピース",
@@ -185,7 +180,9 @@
   "My dad explores the puzzle and its mathematics. I like imagining the little characters who live inside it. Pento Lab is a creative companion to his Pentomino App Series.": "父はペントミノの解き方や数学のふしぎを探究し、私はそのピースたちのことを想像して遊んでいます。Pento Lab は父のペントミノ パズル シリーズから生まれた、もうひとつの遊び場です。",
   "Explore the Pentomino App Series": "ペントミノ パズル シリーズを見る",
   "Read the Pentomino Quest preface": "Pentomino Quest の前書きを読む",
-  "When I was growing up, my dad's handmade wooden pentomino puzzle was always somewhere in the house. We could never quite put it away neatly. And sometimes there weren't even twelve pieces to put away — my little sister had hidden one.": "子どもの頃、父が木で作ったペントミノのパズルが、いつも家のどこかにありました。なかなかきれいにしまえない。しかも時々、ピースが足りない。犯人は、妹でした。"
+  "When I was growing up, my dad's handmade wooden pentomino puzzle was always somewhere in the house. We could never quite put it away neatly. And sometimes there weren't even twelve pieces to put away — my little sister had hidden one.": "子どもの頃、父が木で作ったペントミノのパズルが、いつも家のどこかにありました。なかなかきれいにしまえない。しかも時々、ピースが足りない。犯人は、妹でした。",
+  "Save project": "作品データを保存",
+  "Open project": "作品データを開く"
 };
   const storageKey = 'pento-lab-language';
   let language = 'ja';
