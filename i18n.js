@@ -188,7 +188,31 @@
   "Pencil sketch colours suit printed guides.": "鉛筆スケッチの配色は印刷用の説明図にぴったりです。",
   "Start with a name such as fig_001. After each move, click Save step. It downloads only a PNG (fig_001.png, fig_002.png, fig_003.png, …) and automatically advances the filename.": "名前を fig_001 などにして、1手ずつ「ステップ保存」を押します。PNG画像だけが保存され（fig_001.png、fig_002.png、fig_003.png…）、ファイル名の番号が自動で進みます。",
   "Start with a name such as step_001. After each move, click Save step. It downloads only a PNG (step_001.png, step_002.png, step_003.png, …) and automatically advances the filename.": "名前を step_001 などにして、1手ずつ「ステップ保存」を押します。PNG画像だけが保存され（step_001.png、step_002.png、step_003.png…）、ファイル名の番号が自動で進みます。",
-  "Download one PNG without changing the filename. (Ctrl+S)": "PNG画像を1枚保存します。ファイル名は変わりません。（Ctrl+S）"
+  "Download one PNG without changing the filename. (Ctrl+S)": "PNG画像を1枚保存します。ファイル名は変わりません。（Ctrl+S）",
+  "Record an animation frame, download one PNG, and advance the filename.": "アニメーションのフレームを記録し、PNG画像を保存してファイル名の番号を1つ進めます。",
+  "Animation": "アニメーション",
+  "0 frames recorded": "0 フレーム記録済み",
+  "Preview & GIF": "プレビュー・GIF",
+  "Close": "閉じる",
+  "Animation frame preview": "アニメーションのフレームプレビュー",
+  "Save a step to record your first frame.": "「ステップ保存」で最初のフレームを記録しましょう。",
+  "Previous frame": "前のフレーム",
+  "Next frame": "次のフレーム",
+  "Play": "再生",
+  "Select animation frame": "アニメーションのフレームを選択",
+  "GIF settings": "GIF設定",
+  "Frame duration (ms)": "フレームの間隔（ms）",
+  "Final pause (ms)": "最後のフレームの追加停止時間（ms）",
+  "Long edge": "長辺",
+  "Loop": "ループ再生",
+  "Export GIF": "GIFを書き出す",
+  "Remove frame": "フレームを削除",
+  "Clear frames": "全フレームをクリア",
+  "Frames use the same canvas and the current image shape. Transparent backgrounds become white in GIFs.": "すべてのフレームは同じ範囲と現在の画像の縦横比で書き出します。GIFでは透明背景が白になります。",
+  "Make a sequence or animation": "手順イラスト・アニメーションを作る",
+  "Start with a name such as fig_001. After each move, click Save step. It downloads a PNG, records an editable animation frame, and advances the filename.": "名前を fig_001 などにして、1手ずつ「ステップ保存」を押しましょう。PNG画像を保存し、編集できるアニメーションのフレームを記録して、ファイル名の番号を自動で進めます。",
+  "Open Preview & GIF to play the recorded frames, change the timing, remove unwanted frames, or export an animated GIF.": "「プレビュー・GIF」で記録したフレームを再生し、再生間隔を調整したり、不要なフレームを削除したり、GIFアニメーションを書き出したりできます。",
+  "When you finish, give the composition a name and click Save project once. The JSON includes the final layout and recorded frames, so you can reopen the whole animation later.": "完成したら作品に名前をつけ、「作品データを保存」を一度押します。JSONには完成した配置と記録済みのフレームが含まれるので、あとからアニメーション全体を開き直せます。"
 };
   const storageKey = 'pento-lab-language';
   let language = 'ja';
@@ -291,6 +315,10 @@
     const known = {
       'Try a smaller cell size':'セルのサイズを小さくしてください。',
       'Could not encode PNG':'PNG画像を作成できませんでした。',
+      'Invalid animation frame':'アニメーションのフレームが正しくありません。',
+      'Invalid animation data':'アニメーションデータが正しくありません。',
+      'No animation frames':'フレームがありません。',
+      'Wait for the current export':'現在の書き出しが終わるまでお待ちください。',
       'not a PentoFigure file':'PentoFigure のファイルではありません。',
       'not a PentoStack file':'PentoStack のファイルではありません。',
       'the data is damaged':'データが破損しています。',

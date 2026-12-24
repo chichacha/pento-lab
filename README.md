@@ -19,6 +19,14 @@ A pentomino is a shape made from exactly five edge-connected squares. There are 
 
 Both creative tools include illustrated instructions and keyboard shortcuts. **Save image** downloads one PNG without changing the filename. **Save step** downloads one PNG and advances the filename (for example, `fig_001.png`, `fig_002.png`, `fig_003.png`) — useful for illustrated instructions. When the sequence is finished, give your composition a name and choose **Save project** to download the editable JSON once. Use **Open project** to reopen it. Your latest composition stays in your browser; export JSON to share it or save a lasting copy.
 
+### Animation in PentoFigure (2D)
+
+- **Save step** also records an editable animation frame, including piece placement and presentation settings. Start with an empty board if you want the animation to begin there.
+- Open **Preview & GIF** to play and scrub the timeline, delete individual frames or clear all frames without changing your illustration, set the frame interval, final pause, looping and export resolution (480 / 720 / 1080 px long edge), then export an animated GIF.
+- **Save project** includes the current layout, recorded frames and GIF settings. Existing projects without an animation timeline still open. Each timeline can contain up to 120 frames; only compact editable snapshots are stored, not embedded PNGs.
+- GIF export uses a fixed view encompassing every recorded board and piece position, with the editor's current image aspect ratio. Transparent backgrounds are rendered as white in GIFs; regular PNG transparency is unchanged.
+- GIF encoding runs in the browser using [gifenc](https://github.com/mattdesl/gifenc) (MIT, pinned to 1.0.3 via jsDelivr, loaded on export). Nothing is uploaded. PentoStack remains an illustration-only tool.
+
 Japanese is the default language. Choose **EN** in any page header to switch the entire experience to English. The language preference is remembered across pages when local browser storage is available.
 
 ## Run locally
@@ -51,6 +59,7 @@ pento-lab/
 ├── gomasu_utility_2d.html  # PentoFigure
 ├── gomasu_utility_3d.html  # PentoStack
 ├── scene.js                # Shared Three.js scene and asset loading
+├── pento-animation.js      # PentoFigure timeline, framing and GIF encoding
 ├── i18n.js                 # Bilingual UI, state and translation helpers
 ├── i18n.css                # Language switch styling
 ├── studio.css
