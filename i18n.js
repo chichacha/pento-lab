@@ -5,6 +5,22 @@
 (() => {
   'use strict';
   const dictionary = {
+  "Placement": "配置方法",
+  "Placement mode": "配置方法",
+  "Drop from above, or position a piece directly at a chosen floor.": "上から落とすか、選んだ層に直接配置します。",
+  "Drop from above": "上から落とす",
+  "Direct placement": "直接配置",
+  "Column": "列",
+  "Row": "行",
+  "Base floor": "基準の層",
+  "Column of the leftmost cube of the held piece.": "選んだピースの最も左側のマスの列です。",
+  "Row of the front-to-back footprint anchor.": "選んだピースの奥行き方向の基準となる行です。",
+  "Lowest floor occupied by the held piece; 1F touches the floor.": "選んだピースの最下段です。1Fは床に接する位置です。",
+  "Place at the selected coordinates if the cells are free.": "重なりがなければ、指定した座標に配置します。",
+  "Place piece": "ピースを配置",
+  "Place it": "配置する",
+  "Drop from above lands on the first obstruction. For an interlocking shape, choose Direct placement and set its column, row and base floor. Click Place piece when it fits.": "上から落とすと、最初にぶつかる位置で止まります。組み合わせる形の場合は「直接配置」を選び、列、行、基準の層を指定します。配置可能になったら「ピースを配置」を押します。",
+  "In Direct placement, use the arrow keys to move horizontally, Page Up or Page Down for the base floor, and Enter to place.": "直接配置では矢印キーで水平移動、Page Up / Page Downで基準の層を変更、Enterで配置できます。",
   "Fit adapts the canvas to the current artwork or layer sheet.": "表示中の作品や層の平面図に合わせて画像の範囲を調整します。",
   "Save the current artwork or layer plan without advancing the step.": "現在表示している作品や層の平面図を保存します。手順番号は進みません。",
   "Save the current artwork or layer plan, then advance the step.": "現在表示している作品や層の平面図を保存して、次の手順番号に進みます。",

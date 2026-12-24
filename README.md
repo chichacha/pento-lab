@@ -23,6 +23,8 @@ The board in PentoFigure and floor in PentoStack remain visible in **Edit** mode
 
 In PentoStack, **Image framing** controls the PNG independently of the placement floor and editor zoom. **Fit** frames the visible 3D geometry (including the floor only when enabled), avoiding unused board space. Choose another aspect ratio if needed, set the long edge in pixels (256–4096) and margin (0–30%), and check the resulting PNG dimensions in the toolbar. The camera's viewing angle is preserved, and preview uses the same framing as the full-size export. The default is Fit, 2000 px, 6% margin. Framing choices are saved in the project JSON; older projects use these defaults. The sculpture's physical height is derived from its stacked pieces, not a fixed board dimension.
 
+PentoStack offers two **Placement** modes. **Drop from above** follows the falling path down to the first obstruction. **Direct placement** uses a selected column, row and base floor (1F touches the floor), allowing interlocking pieces to fit beside or around other pieces. Click an existing piece to pick it up; its original coordinates are prefilled in Direct placement. A red preview indicates blocked/out-of-bounds cells, and Place piece is enabled only when the final coordinates are valid. Other pieces do not settle when using Direct placement. This is a composition tool: direct placement checks final occupancy, not whether a physical insertion path exists. Arrow keys move the held piece horizontally, Page Up/Page Down change elevation, and Enter places it.
+
 Switch to **Layers** for a top-down decomposition of the stack: 1F, 2F, and so on, aligned to the floor's width and depth. Choose all floors as a sheet or an individual floor. The diagrams use the selected colour palette, piece letters and background; the floor checkbox controls empty grid cells. Faces are not drawn in these schematic plans. **Save image** and **Save step** export the displayed layer view with the same image shape, long-edge resolution and margin settings. The view itself is read-only, and all geometry remains editable in the original project.
 
 Use **Choose location** in either studio to select a parent folder once. The studio creates (or reuses) the subfolder matching the project name on the first save, unless you selected that exact folder already. For a project named `flower`, the 2D output is:
@@ -76,6 +78,7 @@ pento-lab/
 ├── gomasu_utility_2d.html  # PentoFigure
 ├── gomasu_utility_3d.html  # PentoStack
 ├── scene.js                # Shared Three.js scene and asset loading
+├── pento-placement.js      # PentoStack grid collision and placement
 ├── pento-layers.js         # PentoStack sliced floor-plan diagrams
 ├── pento-framing.js        # PentoStack camera-space artwork fitting
 ├── studio-tools.js         # Shared folder destination and artwork preview

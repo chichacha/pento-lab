@@ -17,6 +17,7 @@
   <div class="title"><div class="title-copy"><h1>PentoStack</h1><p>3D illustration</p></div><nav aria-label="Explore Pento Lab"><a href="index.html">← Pento Lab</a><a href="gomasu_utility_2d.html">PentoFigure</a><a class="guide-link" href="#guide">How to use</a><div data-language-switch></div></nav></div>
   <fieldset><legend>Floor</legend><label>Width <input type="number" id="width" min="3" max="16" value="8"></label><label>Depth <input type="number" id="depth" min="3" max="16" value="6"></label><label title="Height is calculated from the stacked pieces.">Height <output id="stackHeight" aria-label="Stack height">0</output></label></fieldset>
   <fieldset><legend>Piece</legend><button id="bTurn" title="R">Turn</button><button id="bTip" title="T">Tip</button><button id="bRoll" title="E">Roll</button><button id="bCancel" title="Delete">Remove</button><button id="bUndo" title="Ctrl+Z">Undo</button><button id="bRedo" title="Ctrl+Y">Redo</button><button id="bClear">Clear</button></fieldset>
+  <fieldset class="placement-controls"><legend>Placement</legend><select id="placementMode" aria-label="Placement mode" title="Drop from above, or position a piece directly at a chosen floor."><option value="drop">Drop from above</option><option value="direct">Direct placement</option></select><div id="directControls" class="direct-controls" hidden><label title="Column of the leftmost cube of the held piece.">Column <input id="placeCol" type="number" min="1" max="8" value="1" step="1"></label><label title="Row of the front-to-back footprint anchor.">Row <input id="placeRow" type="number" min="1" max="6" value="1" step="1"></label><label title="Lowest floor occupied by the held piece; 1F touches the floor.">Base floor <input id="placeFloor" type="number" min="1" max="200" value="1" step="1"></label><button id="bPlaceDirect" class="main" type="button" disabled title="Place at the selected coordinates if the cells are free.">Place piece</button><span id="directStatus" role="status"></span></div></fieldset>
   <fieldset><legend>Style</legend><label>Colours <select id="colours"><option value="original">Original</option><option value="poster">Poster</option><option value="sorbet">Sorbet</option><option value="ocean">Ocean</option><option value="forest">Forest</option><option value="neon">Neon</option><option value="pencil">Pencil sketch</option></select></label><label>Background <select id="bg"><option value="white">White</option><option value="paper" selected>Paper</option><option value="night">Night</option><option value="dark">Dark gray</option><option value="none">Transparent</option></select></label><label><input type="checkbox" id="faces" checked> Faces</label><label><input type="checkbox" id="letters" checked> Letters</label><label title="Include the floor in artwork or show the grid in layer plans. The editing guide stays visible in Edit."><input type="checkbox" id="exportFloor" checked> Floor in artwork</label><button id="bResetStyle" type="button" title="Reset appearance without changing your pieces">Reset style</button></fieldset>
   <fieldset><legend>View</legend><button data-view="0,0.08">Front</button><button data-view="0.7,0.6">Corner</button><button data-view="0,1.5">Top</button><label id="layerSelectWrap" hidden>Layer <select id="layerSelection"><option value="all">All floors</option></select></label></fieldset>
   <fieldset class="image-framing"><legend>Image framing</legend><label title="Fit adapts the canvas to the current artwork or layer sheet.">Shape <select id="imageShape"><option value="fit">Fit</option><option value="1">Square</option><option value="0.75">Portrait 3:4</option><option value="1.3333">Wide 4:3</option><option value="0.5625">Portrait 9:16</option><option value="1.7778">Wide 16:9</option></select></label><label title="Pixel count of the longer side of the PNG.">Long edge <input type="number" id="imageEdge" min="256" max="4096" step="1" value="2000"> px</label><label title="Extra space around the artwork.">Margin <input type="number" id="imageMargin" min="0" max="30" step="1" value="6"> %</label><div class="image-dimensions"><span>PNG size</span> <output id="exportDimensions" aria-label="PNG dimensions">—</output></div></fieldset>
@@ -32,11 +33,11 @@
 <ol>
 <li><svg viewBox="0 0 200 110" role="img" aria-label="A piece being dragged to the board"><rect x="40" y="24" width="22" height="22" rx="4" fill="#FFADA6" stroke="#22356f" stroke-width="2"/><rect x="62" y="24" width="22" height="22" rx="4" fill="#FFADA6" stroke="#22356f" stroke-width="2"/><rect x="18" y="46" width="22" height="22" rx="4" fill="#FFADA6" stroke="#22356f" stroke-width="2"/><rect x="40" y="46" width="22" height="22" rx="4" fill="#FFADA6" stroke="#22356f" stroke-width="2"/><rect x="40" y="68" width="22" height="22" rx="4" fill="#FFADA6" stroke="#22356f" stroke-width="2"/><path d="M96 40Q130 14 158 46" fill="none" stroke="#ff6f61" stroke-width="4" stroke-linecap="round" stroke-dasharray="7 7"/><path d="M147 45L158 47L160 35" fill="none" stroke="#ff6f61" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><rect x="130" y="56" width="56" height="44" rx="6" fill="none" stroke="#22356f" stroke-width="2" stroke-dasharray="5 5"/></svg><h3>Pick a piece</h3><p>Choose it from the side tray. It waits above the floor until you place it.</p></li>
 <li><svg viewBox="0 0 200 110" role="img" aria-label="A piece being turned"><rect x="30" y="22" width="24" height="24" rx="4" fill="#6BB091" stroke="#22356f" stroke-width="2"/><rect x="54" y="22" width="24" height="24" rx="4" fill="#6BB091" stroke="#22356f" stroke-width="2"/><rect x="30" y="46" width="24" height="24" rx="4" fill="#6BB091" stroke="#22356f" stroke-width="2"/><rect x="54" y="46" width="24" height="24" rx="4" fill="#6BB091" stroke="#22356f" stroke-width="2"/><rect x="30" y="70" width="24" height="24" rx="4" fill="#6BB091" stroke="#22356f" stroke-width="2"/><path d="M100 40Q122 16 146 36" fill="none" stroke="#ff6f61" stroke-width="4" stroke-linecap="round" stroke-dasharray="7 7"/><path d="M134 37L146 37L146 25" fill="none" stroke="#ff6f61" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><rect x="118" y="48" width="22" height="22" rx="4" fill="#6BB091" stroke="#22356f" stroke-width="2"/><rect x="140" y="48" width="22" height="22" rx="4" fill="#6BB091" stroke="#22356f" stroke-width="2"/><rect x="162" y="48" width="22" height="22" rx="4" fill="#6BB091" stroke="#22356f" stroke-width="2"/><rect x="140" y="70" width="22" height="22" rx="4" fill="#6BB091" stroke="#22356f" stroke-width="2"/><rect x="162" y="70" width="22" height="22" rx="4" fill="#6BB091" stroke="#22356f" stroke-width="2"/></svg><h3>Turn, tip, roll</h3><p>Turn spins it, Tip lays it down or stands it up, Roll cartwheels it.</p></li>
-<li><svg viewBox="0 0 200 110" role="img" aria-label="A piece dropping onto a stack"><path d="M10 100H190" stroke="#22356f" stroke-width="3"/><rect x="55" y="78" width="22" height="22" rx="4" fill="#85D7EF" stroke="#22356f" stroke-width="2"/><rect x="77" y="78" width="22" height="22" rx="4" fill="#85D7EF" stroke="#22356f" stroke-width="2"/><rect x="99" y="78" width="22" height="22" rx="4" fill="#85D7EF" stroke="#22356f" stroke-width="2"/><rect x="121" y="78" width="22" height="22" rx="4" fill="#85D7EF" stroke="#22356f" stroke-width="2"/><rect x="77" y="56" width="22" height="22" rx="4" fill="#85D7EF" stroke="#22356f" stroke-width="2"/><rect x="77" y="4" width="18" height="18" rx="4" fill="#FEE1A7" stroke="#22356f" stroke-width="2"/><rect x="95" y="4" width="18" height="18" rx="4" fill="#FEE1A7" stroke="#22356f" stroke-width="2"/><rect x="113" y="4" width="18" height="18" rx="4" fill="#FEE1A7" stroke="#22356f" stroke-width="2"/><rect x="95" y="22" width="18" height="18" rx="4" fill="#FEE1A7" stroke="#22356f" stroke-width="2"/><rect x="95" y="40" width="18" height="18" rx="4" fill="#FEE1A7" stroke="#22356f" stroke-width="2"/><path d="M150 12V54" fill="none" stroke="#ff6f61" stroke-width="4" stroke-linecap="round" stroke-dasharray="7 7"/><path d="M142 45L150 55L158 45" fill="none" stroke="#ff6f61" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><h3>Drop it</h3><p>Click the floor or a piece. On a phone, tap the same spot twice. Click a placed piece to pick it up.</p></li>
+<li><svg viewBox="0 0 200 110" role="img" aria-label="A piece dropping onto a stack"><path d="M10 100H190" stroke="#22356f" stroke-width="3"/><rect x="55" y="78" width="22" height="22" rx="4" fill="#85D7EF" stroke="#22356f" stroke-width="2"/><rect x="77" y="78" width="22" height="22" rx="4" fill="#85D7EF" stroke="#22356f" stroke-width="2"/><rect x="99" y="78" width="22" height="22" rx="4" fill="#85D7EF" stroke="#22356f" stroke-width="2"/><rect x="121" y="78" width="22" height="22" rx="4" fill="#85D7EF" stroke="#22356f" stroke-width="2"/><rect x="77" y="56" width="22" height="22" rx="4" fill="#85D7EF" stroke="#22356f" stroke-width="2"/><rect x="77" y="4" width="18" height="18" rx="4" fill="#FEE1A7" stroke="#22356f" stroke-width="2"/><rect x="95" y="4" width="18" height="18" rx="4" fill="#FEE1A7" stroke="#22356f" stroke-width="2"/><rect x="113" y="4" width="18" height="18" rx="4" fill="#FEE1A7" stroke="#22356f" stroke-width="2"/><rect x="95" y="22" width="18" height="18" rx="4" fill="#FEE1A7" stroke="#22356f" stroke-width="2"/><rect x="95" y="40" width="18" height="18" rx="4" fill="#FEE1A7" stroke="#22356f" stroke-width="2"/><path d="M150 12V54" fill="none" stroke="#ff6f61" stroke-width="4" stroke-linecap="round" stroke-dasharray="7 7"/><path d="M142 45L150 55L158 45" fill="none" stroke="#ff6f61" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><h3>Place it</h3><p>Drop from above lands on the first obstruction. For an interlocking shape, choose Direct placement and set its column, row and base floor. Click Place piece when it fits.</p></li>
 <li><svg viewBox="0 0 200 110" role="img" aria-label="The view spinning around a stack"><rect x="78" y="6" width="22" height="22" rx="4" fill="#FFAFD0" stroke="#22356f" stroke-width="2"/><rect x="78" y="28" width="22" height="22" rx="4" fill="#FFAFD0" stroke="#22356f" stroke-width="2"/><rect x="78" y="50" width="22" height="22" rx="4" fill="#FFAFD0" stroke="#22356f" stroke-width="2"/><rect x="78" y="72" width="22" height="22" rx="4" fill="#FFAFD0" stroke="#22356f" stroke-width="2"/><rect x="100" y="72" width="22" height="22" rx="4" fill="#FFAFD0" stroke="#22356f" stroke-width="2"/><path d="M40 66C30 108 170 108 160 66" fill="none" stroke="#ff6f61" stroke-width="4" stroke-linecap="round" stroke-dasharray="7 7"/><path d="M150 74L160 64L170 76" fill="none" stroke="#ff6f61" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><h3>Look around and save</h3><p>Drag to spin the view and scroll to zoom while editing. Image framing fits the visible sculpture at the chosen angle, independently of the editing zoom. Choose a shape, PNG size and margin, then preview the result.</p></li>
 </ol>
 <div class="notes">
-<div><h2>Shortcuts</h2><dl><dt><kbd>R</kbd> or right-click</dt><dd>turn</dd><dt><kbd>T</kbd></dt><dd>tip</dd><dt><kbd>E</kbd></dt><dd>roll</dd><dt><kbd>Delete</kbd></dt><dd>remove the held piece</dd><dt><kbd>Esc</kbd></dt><dd>put a picked-up piece back</dd><dt><kbd>Ctrl / ⌘</kbd> <kbd>Z</kbd> / <kbd>Y</kbd></dt><dd>undo / redo</dd></dl></div>
+<div><h2>Shortcuts</h2><dl><dt><kbd>R</kbd> or right-click</dt><dd>turn</dd><dt><kbd>T</kbd></dt><dd>tip</dd><dt><kbd>E</kbd></dt><dd>roll</dd><dt><kbd>Delete</kbd></dt><dd>remove the held piece</dd><dt><kbd>Esc</kbd></dt><dd>put a picked-up piece back</dd><dt><kbd>Ctrl / ⌘</kbd> <kbd>Z</kbd> / <kbd>Y</kbd></dt><dd>undo / redo</dd></dl><p>In Direct placement, use the arrow keys to move horizontally, Page Up or Page Down for the base floor, and Enter to place.</p></div>
 <div><h2>Making a how-to</h2><p>Name your project, for example tower. After each move, click Save step to save tower_001.png, tower_002.png and so on. Save image saves the current number without advancing it.</p><p>When the sequence is finished, click Save project once. The editable JSON uses the same project name and remembers the next step number.</p><p>Pencil sketch colours suit printed guides.</p></div>
 <div><h2>Share your work</h2><p>Choose Layers to see the sculpture as separate top-down floor plans, from 1F upwards. Select all floors or one floor. Save image or Save step exports the current view as a PNG.</p><p>The floor width and depth guide placement; the height grows as you stack pieces. Switch off Floor in artwork to crop around just the sculpture.</p><p>To start over completely, click the broom. It clears this studio's saved workspace, not your saved project files or language preference.</p><p>Choose a save location once to create a folder named after your project. Without a selected location, files go to your browser downloads with the same project-based names.</p><p><b>Save image</b> exports a PNG. <b>Save project</b> keeps the editable layout as JSON; use <b>Open project</b> to reopen it later or on another computer. Your last layout is saved only in this browser.</p></div>
 </div>
@@ -49,6 +50,7 @@ import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js'
 import {studioFiles,artworkPreview,projectNaming,bindWorkspaceReset,bindExampleEgg} from './studio-tools.js';
 import {framingSettings,fitArtwork,previewDimensions} from './pento-framing.js';
 import {stackHeight,layerPlan,paintLayerSheet} from './pento-layers.js';
+import {MAX_STACK_HEIGHT,pieceAnchor,cellsFit,anchorForColumn,directPlacement,dropFromAbove} from './pento-placement.js';
 
 const SHAPES = {
   F:[[1,0],[2,0],[0,1],[1,1],[1,2]], I:[[0,0],[0,1],[0,2],[0,3],[0,4]], L:[[0,0],[0,1],[0,2],[0,3],[1,3]],
@@ -63,7 +65,8 @@ let artworkMode = null, dimensionTimer = null, layerOptionCount = -1;
 
 // y is height. A piece: {k, cells:[[x,y,z] x5]} in whole squares.
 let fig = {width:8, depth:6, pieces:[]};
-let hand = null;                  // {k, shape, spot: placed cells or null, from: where it was picked up}
+let hand = null;                  // held shape, candidate cells and its original position (if picked up)
+let placementMode = 'drop';
 let undo = [], redo = [], yaw = .6, pitch = .55, zoom = 1, hover = null, press = null;
 
 /* ---------- block rules ---------- */
@@ -82,19 +85,48 @@ function normalise(cells) {
 }
 const extent = (cells, i) => Math.max(...cells.map(c => c[i])) + 1;
 const occupied = () => new Set(fig.pieces.flatMap(p => p.cells.map(key)));
-const fits = (cells, used) => cells.every(([x, y, z]) => x >= 0 && y >= 0 && z >= 0 && x < fig.width && z < fig.depth && !used.has(key([x, y, z])));
+const fits = (cells, used) => cellsFit(cells,used,fig.width,fig.depth);
 const highest = () => Math.max(0, ...fig.pieces.flatMap(p => p.cells.map(c => c[1] + 1)));
 
-// lower a shape from above the pile until it rests on something
-function drop(shape, column) {
-  const w = extent(shape, 0), d = extent(shape, 2);
-  if (w > fig.width || d > fig.depth) return null;
-  const clamp = (v, max) => Math.max(0, Math.min(max, v));
-  const x = clamp(column[0] - Math.floor((w - 1) / 2), fig.width - w), z = clamp(column[1] - Math.floor((d - 1) / 2), fig.depth - d);
-  const used = occupied(), at = y => shape.map(c => [c[0] + x, c[1] + y, c[2] + z]);
-  let y = highest();
-  while (y > 0 && fits(at(y - 1), used)) y--;
-  return at(y);
+// The drop mode checks the vertical approach; direct mode checks final occupancy.
+const drop = (shape,column) => dropFromAbove(shape,column,fig);
+function directAnchor() {
+  return [Number($('placeCol').value)-1,Number($('placeFloor').value)-1,Number($('placeRow').value)-1];
+}
+function setDirectAnchor([x,y,z]) {
+  $('placeCol').value=String(x+1);
+  $('placeFloor').value=String(y+1);
+  $('placeRow').value=String(z+1);
+}
+function normalizeDirectAnchor() {
+  const clamp=(v,max)=>Math.max(0,Math.min(max-1,Number.isFinite(v)?Math.round(v):0));
+  const [x,y,z]=directAnchor();
+  setDirectAnchor([clamp(x,fig.width),clamp(y,MAX_STACK_HEIGHT),clamp(z,fig.depth)]);
+}
+function aimDirectAt(column) {
+  if (!hand || !column) return;
+  const anchor=anchorForColumn(hand.shape,column,fig.width,fig.depth);
+  if (anchor) setDirectAnchor([anchor[0],directAnchor()[1],anchor[1]]);
+}
+function syncPlacementControls(candidate) {
+  const direct=placementMode==='direct';
+  $('directControls').hidden=!direct;
+  $('placeCol').max=String(fig.width);
+  $('placeRow').max=String(fig.depth);
+  for (const id of ['placeCol','placeRow','placeFloor']) $(id).disabled=!hand;
+  $('bPlaceDirect').disabled=!direct||!candidate?.valid;
+  if (!direct) return;
+  const status=$('directStatus');
+  if (!hand) {
+    Pento.set(status,'Pick a piece to position.','ピースを選んでください。');
+    status.dataset.state='idle';
+  } else if (candidate?.valid) {
+    Pento.set(status,'Fits!','配置できます！');
+    status.dataset.state='valid';
+  } else {
+    Pento.set(status,'Blocked or outside the grid.','重なっているか、範囲外です。');
+    status.dataset.state='invalid';
+  }
 }
 // after a piece leaves, whatever it was holding up falls
 function settle() {
@@ -263,6 +295,8 @@ function model(k, cells) {
   return group;
 }
 const tile = new THREE.BoxGeometry(.96, .1, .96), paint = new THREE.MeshStandardMaterial({color:'#d9d6e0', roughness:1});
+const invalidBox = new THREE.BoxGeometry(.97,.97,.97);
+const invalidPaint = new THREE.MeshBasicMaterial({color:'#e54a56',transparent:true,opacity:.42,depthTest:false,depthWrite:false});
 function render() {
   floor.clear();
   pieces.clear();
@@ -278,12 +312,27 @@ function render() {
     g.traverse(o => { if (o.isMesh) o.receiveShadow = true; });
     pieces.add(g);
   }
+  let candidate=null;
   if (hand) {
-    hand.spot = hover ? drop(hand.shape, hover) : null;
-    // with no spot yet, the piece waits above the middle of the floor
-    const cells = hand.spot ?? hand.shape.map(([x, y, z]) => [x + Math.floor((fig.width - extent(hand.shape, 0)) / 2), y + highest() + 1, z + Math.floor((fig.depth - extent(hand.shape, 2)) / 2)]);
-    ghost.add(model(hand.k, cells));
+    if (placementMode==='direct') {
+      candidate=directPlacement(hand.shape,directAnchor(),fig);
+      hand.spot=candidate.valid?candidate.cells:null;
+      if(candidate.valid) ghost.add(model(hand.k,candidate.cells));
+      else for(const [x,y,z] of candidate.cells) {
+        if(![x,y,z].every(Number.isFinite))continue;
+        const box=new THREE.Mesh(invalidBox,invalidPaint);
+        box.position.set(x+.5,y+.5,z+.5);
+        box.renderOrder=10;
+        ghost.add(box);
+      }
+    } else {
+      hand.spot = hover ? drop(hand.shape, hover) : null;
+      // With no drop point yet, wait above the middle of the floor.
+      const cells = hand.spot ?? hand.shape.map(([x, y, z]) => [x + Math.floor((fig.width - extent(hand.shape, 0)) / 2), y + highest() + 1, z + Math.floor((fig.depth - extent(hand.shape, 2)) / 2)]);
+      ghost.add(model(hand.k, cells));
+    }
   }
+  syncPlacementControls(candidate);
   $('stage').style.background = BG[$('bg').value] ?? 'repeating-conic-gradient(#ddd 0 25%,#fff 0 50%) 0/24px 24px';
   for (const img of $('pool').children) img.classList.toggle('held', img.title === hand?.k);
   for (const id of ['bTurn', 'bTip', 'bRoll', 'bCancel']) $(id).disabled = !hand;
@@ -419,18 +468,30 @@ function release() {              // give back a piece that was picked up and no
 function take(k) {
   release();
   hand = {k, shape:flatStart(k)};
-  say('Click the floor or a piece to drop it there.', '床やピースをクリックして配置します。');
+  if (placementMode==='direct') {
+    normalizeDirectAnchor();
+    if(hover)aimDirectAt(hover);
+    say('Set column, row and base floor, then place the piece.', '列、行、基準の層を選び、ピースを配置します。');
+  } else say('Click the floor or a piece to drop it there.', '床やピースをクリックして配置します。');
   render();
 }
 function pickUp(piece) {
+  const fromIndex=fig.pieces.indexOf(piece),origin=pieceAnchor(piece.cells);
   fig.pieces = fig.pieces.filter(p => p !== piece);
-  hand = {k:piece.k, shape:normalise(piece.cells), from:true};
-  settle();
-  say('Click to put it down, or press Remove.', 'クリックして置くか、「取り除く」を押します。');
+  hand = {k:piece.k, shape:normalise(piece.cells), from:true, fromIndex, origin};
+  if (placementMode==='drop') settle();
+  else setDirectAnchor(origin);
+  if(placementMode==='direct') say('Adjust the coordinates and place the piece. Other pieces stay where they are.', '座標を調整してピースを配置します。他のピースはそのままです。');
+  else say('Click to put it down, or press Remove.', 'クリックして置くか、「取り除く」を押します。');
 }
 function place() {
-  if (!hand?.spot) return;
-  fig.pieces.push({k:hand.k, cells:hand.spot});
+  if (!hand) return;
+  const cells=placementMode==='direct'?directPlacement(hand.shape,directAnchor(),fig).cells:hand.spot;
+  if(!cells||!fits(cells,occupied())) {
+    say('That position is blocked. Choose a different position.', 'その位置には配置できません。別の位置を選んでください。');
+    render();return;
+  }
+  fig.pieces.push({k:hand.k, cells});
   const k = hand.k;
   hand = null;
   say(`${k} is in place. Click a piece to move it again.`, `${k} を配置しました。ピースをクリックすると移動できます。`);
@@ -486,7 +547,11 @@ canvas.addEventListener('pointermove', e => {
   }
   if (!hand) return;
   const column = look(e)?.column ?? null;
-  if (String(column) !== String(hover)) { hover = column; render(); }
+  if (String(column) !== String(hover)) {
+    hover = column;
+    if(placementMode==='direct'&&hover)aimDirectAt(hover);
+    render();
+  }
 });
 canvas.addEventListener('pointerup', e => {
   if (!press) return;
@@ -499,7 +564,8 @@ canvas.addEventListener('pointerup', e => {
     const same = String(seen?.column) === String(hover);
     hover = seen?.column ?? null;
     if (!hover) return render();
-    hand.spot = drop(hand.shape, hover);
+    if(placementMode==='direct')aimDirectAt(hover);
+    else hand.spot = drop(hand.shape, hover);
     if (was.touch && !same) { say('Tap the same spot again to place it.', '同じ場所をもう一度タップして配置します。'); return render(); }
     place();
   } else if (seen?.piece) {
@@ -517,12 +583,39 @@ addEventListener('keydown', e => {
   if (ctrl && k === 'z') { e.preventDefault(); return e.shiftKey ? step(redo, undo) : step(undo, redo); }
   if (ctrl && k === 'y') { e.preventDefault(); return step(redo, undo); }
   if (ctrl || e.altKey) return;
+  if (hand&&placementMode==='direct') {
+    const movement={arrowleft:[-1,0,0],arrowright:[1,0,0],arrowup:[0,0,-1],arrowdown:[0,0,1],pageup:[0,1,0],pagedown:[0,-1,0]}[k];
+    if(movement){e.preventDefault();setDirectAnchor(directAnchor().map((v,i)=>v+movement[i]));normalizeDirectAnchor();render();return;}
+    if(k==='enter'&&e.target.tagName!=='BUTTON'){e.preventDefault();place();return;}
+  }
   if (k === 'r') turn('turn');
   else if (k === 't') turn('tip');
   else if (k === 'e') turn('roll');
   else if (k === 'escape') { release(); render(); }
   else if (k === 'delete' || k === 'backspace') remove();
 });
+$('placementMode').onchange = () => {
+  const next=$('placementMode').value;
+  if(next===placementMode)return;
+  placementMode=next;
+  // Restore the pre-pickup sculpture when changing approach, so switching
+  // from Drop to Direct doesn't accidentally retain gravity-driven moves.
+  if(hand?.from) {
+    fig=JSON.parse(before);
+    fig.pieces.splice(hand.fromIndex,1);
+    if(next==='drop')settle();
+    else setDirectAnchor(hand.origin);
+  } else if(hand&&next==='direct') {
+    normalizeDirectAnchor();
+    if(hover)aimDirectAt(hover);
+  }
+  if(next==='direct')say('Direct placement checks the final position, not a falling path.','直接配置は落下経路ではなく、配置先の重なりを確認します。');
+  else say('Drop from above places the piece at the first resting position.','上から落として、最初に止まる位置に配置します。');
+  if(artworkMode?.mode()!=='edit')artworkMode?.edit();
+  render();
+};
+for(const id of ['placeCol','placeRow','placeFloor']) $(id).onchange=()=>{normalizeDirectAnchor();render();};
+$('bPlaceDirect').onclick=place;
 $('bTurn').onclick = () => turn('turn');
 $('bTip').onclick = () => turn('tip');
 $('bRoll').onclick = () => turn('roll');

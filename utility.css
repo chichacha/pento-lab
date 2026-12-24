@@ -107,3 +107,12 @@ kbd{font:inherit;font-weight:700;background:#fff;border:1.5px solid var(--ink);b
 #stackHeight{min-width:28px;text-align:center;font-weight:700;font-variant-numeric:tabular-nums;background:var(--paper);border:1.5px solid var(--ink);border-radius:7px;padding:4px 6px}
 .studio-view{max-width:calc(100% - 20px);flex-wrap:wrap}
 @media(max-width:480px){.studio-view{max-width:calc(100% - 14px)}}
+
+/* Precise placement controls remain out of the way in drop mode. */
+.direct-controls{display:flex;align-items:center;gap:6px;flex-wrap:wrap;min-width:0}
+.direct-controls[hidden]{display:none}
+.direct-controls input[type=number]{width:57px}
+#directStatus{font-size:.84rem;font-weight:700;overflow-wrap:anywhere}
+#directStatus[data-state=valid]{color:#217651}
+#directStatus[data-state=invalid]{color:#b53c42}
+#directStatus[data-state=idle]{color:#53618b}
