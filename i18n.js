@@ -5,6 +5,12 @@
 (() => {
   'use strict';
   const dictionary = {
+  "Make a sequence": "手順をつくる",
+  "Clear recorded steps": "記録した手順を消去",
+  "Clear recorded steps without changing your pieces or saved PNGs.": "ピースや保存済みPNGを変えずに、記録した手順を消去します。",
+  "Record the current layout, save the numbered PNG, then advance the step.": "現在の配置を記録し、番号付きPNGを保存して次の番号に進めます。",
+  "Name your project, for example flower. After each move, click Save step to save flower_001.png, flower_002.png and so on. Save image saves the current number without recording a step or advancing it.": "作品名（例：flower）を入力します。ピースを動かすたびに「手順を保存」を押すと flower_001.png、flower_002.png…と保存されます。「画像を保存」は現在の番号で保存するだけで、手順の記録や番号の更新は行いません。",
+  "When you finish, click Save project once. The JSON uses your project name and includes the layout, next step number and editable snapshots of the recorded steps.": "完成したら「作品データを保存」を一度押します。JSONは作品名で保存され、配置、次の手順番号、編集できる手順の記録を保持します。",
   "Project name": "作品名",
   "Step": "手順番号",
   "Next PNG": "保存するPNG",

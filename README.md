@@ -19,7 +19,7 @@ A pentomino is a shape made from exactly five edge-connected squares. There are 
 
 Both creative tools include illustrated instructions and keyboard shortcuts. Enter a **Project name** once, and choose the current **Step** number (starts at 1). The next PNG filename is shown before saving. **Save image** saves the current numbered PNG without changing the step; **Save step** saves the same PNG and advances the number after a successful save. **Save project** uses the unnumbered project name for its editable JSON and remembers the next step. **Open project** restores the name, numbering and layout. The latest composition also stays in browser storage; export JSON to keep a lasting copy.
 
-The board in PentoFigure and floor in PentoStack remain visible in **Edit** mode. **Board in artwork** (2D) or **Floor in artwork** (3D) immediately switches to **Artwork preview**, which uses the PNG export framing and style. Return to Edit to place pieces. **Reset style** restores the original look and export settings without clearing the layout or animation frames (and resets the camera in PentoStack). PentoFigure records the board preference with each animation frame.
+The board in PentoFigure and floor in PentoStack remain visible in **Edit** mode. **Board in artwork** (2D) or **Floor in artwork** (3D) immediately switches to **Artwork preview**, which uses the PNG export framing and style. Return to Edit to place pieces. **Reset style** restores the original look and export settings without clearing the layout or recorded step snapshots (and resets the camera in PentoStack). PentoFigure records the board preference with each recorded step.
 
 Use **Choose location** in either studio to select a parent folder once. The studio creates (or reuses) the subfolder matching the project name on the first save, unless you selected that exact folder already. For a project named `flower`, the 2D output is:
 
@@ -29,18 +29,16 @@ flower/
   flower_002.png
   flower_003.png
   flower.json
-  flower.gif
 ```
 
 Existing files require confirmation before replacement. The folder handle lasts for the current tab only; **Use downloads** switches back to normal browser downloads. With no selected location, files still get the same project-based filenames in the browser's usual download location. Web browsers cannot silently create a directory in Downloads without explicit folder access. On browsers without directory access, use the standard download and JSON file picker workflow. Old projects with names such as `fig_007` open as project `fig` at step 7.
 
-### Animation in PentoFigure (2D)
+### Recorded steps in PentoFigure (2D)
 
-- **Save step** also records an editable animation frame, including piece placement and presentation settings. Start with an empty board if you want the animation to begin there.
-- Open **Preview & GIF** to play and scrub the timeline, delete individual frames or clear all frames without changing your illustration, set the frame interval, final pause, looping and export resolution (480 / 720 / 1080 px long edge), then export an animated GIF.
-- **Save project** includes the current layout, recorded frames and GIF settings. Existing projects without an animation timeline still open. Each timeline can contain up to 120 frames; only compact editable snapshots are stored, not embedded PNGs.
-- GIF export uses a fixed view encompassing every recorded board and piece position, with the editor's current image aspect ratio. Transparent backgrounds are rendered as white in GIFs; regular PNG transparency is unchanged.
-- GIF encoding runs in the browser using [gifenc](https://github.com/mattdesl/gifenc) (MIT, pinned to 1.0.3 via jsDelivr, loaded on export). Nothing is uploaded. PentoStack remains an illustration-only tool.
+- **Save step** also stores an editable snapshot (piece placement and presentation) in the project JSON, in addition to saving a numbered PNG.
+- **Save project** retains the current layout, next step number and up to 120 recorded snapshots. Existing projects with or without an animation timeline still open. Previously saved animation settings are retained for compatibility.
+- **Clear recorded steps** is available when a project contains snapshots. It requires confirmation and does not change the layout, step number or existing PNG files.
+- Animation playback and GIF export are intentionally not part of the illustration workspace for now. A future standalone animation studio can use the saved project snapshots; the reusable timeline, framing and GIF encoding module remains in the repository.
 
 Japanese is the default language. Choose **EN** in any page header to switch the entire experience to English. The language preference is remembered across pages when local browser storage is available.
 

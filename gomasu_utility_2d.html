@@ -18,40 +18,14 @@
   <fieldset><legend>Board</legend><label>Columns <input type="number" id="cols" min="1" max="40" value="10"></label><label>Rows <input type="number" id="rows" min="1" max="40" value="6"></label><label><input type="checkbox" id="gravity"> Gravity</label></fieldset>
   <fieldset><legend>Piece</legend><button id="bRot" title="R or right-click">Rotate</button><button id="bFlip" title="F">Flip</button><button id="bDup" title="Ctrl+D">Duplicate</button><button id="bDel" title="Delete">Delete</button><button id="bUndo" title="Ctrl+Z">Undo</button><button id="bRedo" title="Ctrl+Y">Redo</button><button id="bNew">Clear</button></fieldset>
   <fieldset><legend>Style</legend><label>Colours <select id="colours"><option value="original">Original</option><option value="poster">Poster</option><option value="sorbet">Sorbet</option><option value="ocean">Ocean</option><option value="forest">Forest</option><option value="neon">Neon</option><option value="pencil">Pencil sketch</option></select></label><label>Background <select id="bg"><option value="white">White</option><option value="paper" selected>Paper</option><option value="night">Night</option><option value="dark">Dark gray</option><option value="none">Transparent</option></select></label><label><input type="checkbox" id="faces" checked> Faces</label><label><input type="checkbox" id="letters" checked> Letters</label><label title="See the change in Artwork preview. The editing guide stays visible in Edit."><input type="checkbox" id="grid" checked> Board in artwork</label><label><input type="checkbox" id="tilt"> 3D view</label><button id="bResetStyle" type="button" title="Reset appearance without changing your pieces">Reset style</button></fieldset>
-  <fieldset><legend>Save</legend><label>Project name <input type="text" id="name" value="figure" maxlength="60"></label><label>Step <input type="number" id="stepNumber" value="1" min="1" max="999999" step="1"></label><div class="next-image"><span>Next PNG</span> <output id="nextImage" for="name stepNumber">figure_001.png</output></div><label>Shape <select id="shape"><option value="fit">Fit</option><option value="1">Square</option><option value="0.5625">Portrait 9:16</option><option value="1.7778">Wide 16:9</option></select></label><label>Cell <input type="number" id="px" min="20" max="300" value="120"> px</label><button id="bPng" class="main" title="Save the current numbered PNG without advancing the step. (Ctrl+S)">Save image</button><button id="bStep" title="Record a frame, save the numbered PNG, then advance the step.">Save step</button><button id="bJson" title="Save the editable composition as JSON.">Save project</button><button id="bOpen" title="Open a saved JSON project.">Open project</button><div class="save-location"><button id="bFolder" type="button">Choose location</button><button id="bDownloads" type="button" hidden>Use downloads</button><span id="saveDestination" role="status">Browser downloads</span></div></fieldset>
+  <fieldset><legend>Save</legend><label>Project name <input type="text" id="name" value="figure" maxlength="60"></label><label>Step <input type="number" id="stepNumber" value="1" min="1" max="999999" step="1"></label><div class="next-image"><span>Next PNG</span> <output id="nextImage" for="name stepNumber">figure_001.png</output></div><label>Shape <select id="shape"><option value="fit">Fit</option><option value="1">Square</option><option value="0.5625">Portrait 9:16</option><option value="1.7778">Wide 16:9</option></select></label><label>Cell <input type="number" id="px" min="20" max="300" value="120"> px</label><button id="bPng" class="main" title="Save the current numbered PNG without advancing the step. (Ctrl+S)">Save image</button><button id="bStep" title="Record the current layout, save the numbered PNG, then advance the step.">Save step</button><button id="bJson" title="Save the editable composition as JSON.">Save project</button><button id="bOpen" title="Open a saved JSON project.">Open project</button><button id="bClearSteps" type="button" hidden title="Clear recorded steps without changing your pieces or saved PNGs.">Clear recorded steps</button><div class="save-location"><button id="bFolder" type="button">Choose location</button><button id="bDownloads" type="button" hidden>Use downloads</button><span id="saveDestination" role="status">Browser downloads</span></div></fieldset>
   <input type="file" id="file" accept=".json" hidden>
 </header>
 <div id="pool" aria-label="Pieces. Drag one onto the board, or tap to add it."></div>
 <div id="stage" aria-label="2D illustration workspace"><div class="studio-view" role="group" aria-label="Workspace view"><button id="bEditView" type="button" aria-pressed="true">Edit</button><button id="bArtworkView" type="button" aria-pressed="false">Artwork preview</button></div><div id="artworkPreview" class="artwork-preview" hidden><div class="artwork-caption">Artwork preview · Return to Edit to place pieces.</div><div class="artwork-image-wrap"><img id="artworkImage" alt="Artwork as it will be saved" hidden><p id="artworkStatus" role="status">Preparing preview…</p></div></div></div>
-<footer class="figure-footer"><div class="figure-message"><span id="msg" role="status">Drag a piece onto the board.</span><button id="bEgg" class="egg-button" type="button" aria-label="Hatch the egg" title="Hatch the egg" aria-expanded="false" aria-controls="examples"><span aria-hidden="true">🥚</span></button></div><div id="examples" aria-label="Example figures" hidden><span class="strip-label">Examples</span></div><div class="animation-bar"><div><strong>Animation</strong> <span id="animationCount" role="status">0 frames recorded</span></div><button id="bAnimation" type="button">Preview &amp; GIF</button></div></footer>
+<footer class="figure-footer"><div class="figure-message"><span id="msg" role="status">Drag a piece onto the board.</span><button id="bEgg" class="egg-button" type="button" aria-label="Hatch the egg" title="Hatch the egg" aria-expanded="false" aria-controls="examples"><span aria-hidden="true">🥚</span></button></div><div id="examples" aria-label="Example figures" hidden><span class="strip-label">Examples</span></div></footer>
 </div>
-<dialog id="animationDialog" class="animation-dialog" aria-labelledby="animationTitle">
-  <div class="animation-heading"><h2 id="animationTitle">Animation</h2><button id="bCloseAnimation" type="button">Close</button></div>
-  <div class="animation-screen">
-    <canvas id="animationPreview" width="640" height="360" aria-label="Animation frame preview" hidden></canvas>
-    <p id="animationEmpty">Save a step to record your first frame.</p>
-  </div>
-  <div class="animation-transport">
-    <button id="bPrevFrame" type="button" aria-label="Previous frame" title="Previous frame">←</button>
-    <button id="bPlayFrames" type="button" aria-pressed="false">Play</button>
-    <button id="bNextFrame" type="button" aria-label="Next frame" title="Next frame">→</button>
-    <input type="range" id="frameSlider" min="1" max="1" value="1" aria-label="Select animation frame">
-    <span id="framePosition">—</span>
-  </div>
-  <fieldset class="animation-options"><legend>GIF settings</legend>
-    <label>Frame duration (ms) <input type="number" id="frameMs" min="50" max="3000" step="50" value="400"></label>
-    <label>Final pause (ms) <input type="number" id="pauseMs" min="0" max="5000" step="100" value="1000"></label>
-    <label>Long edge <select id="gifSize"><option value="480">480 px</option><option value="720" selected>720 px</option><option value="1080">1080 px</option></select></label>
-    <label><input type="checkbox" id="gifLoop" checked> Loop</label>
-  </fieldset>
-  <div class="animation-actions">
-    <button id="bExportGif" class="main" type="button">Export GIF</button>
-    <button id="bRemoveFrame" type="button">Remove frame</button>
-    <button id="bClearFrames" type="button">Clear frames</button>
-  </div>
-  <p class="animation-hint">Frames use the same canvas and the current image shape. Transparent backgrounds become white in GIFs.</p>
-  <p id="animationStatus" role="status" aria-live="polite"></p>
-</dialog>
+
 <section id="guide">
 <div class="guide-head"><h2>How to build a figure</h2><a href="#app">↑ Back to workspace</a></div>
 <ol>
@@ -62,7 +36,7 @@
 </ol>
 <div class="notes">
 <div><h2>Shortcuts</h2><dl><dt><kbd>R</kbd> or right-click</dt><dd>rotate</dd><dt><kbd>F</kbd></dt><dd>flip</dd><dt><kbd>Delete</kbd></dt><dd>remove, or drag the piece off the board</dd><dt><kbd>Arrows</kbd></dt><dd>nudge one square</dd><dt><kbd>Ctrl / ⌘</kbd> <kbd>D</kbd></dt><dd>duplicate</dd><dt><kbd>Ctrl / ⌘</kbd> <kbd>Z</kbd> / <kbd>Y</kbd></dt><dd>undo / redo</dd><dt><kbd>Ctrl / ⌘</kbd> <kbd>S</kbd></dt><dd>save image</dd></dl></div>
-<div><h2>Make a sequence or animation</h2><p>Name your project, for example flower. After each move, click Save step to save flower_001.png, flower_002.png and so on, and record a frame for your animation. Save image saves the current number without recording or advancing it.</p><p>Open Preview &amp; GIF to play the recorded frames, change the timing, remove unwanted frames, or export an animated GIF.</p><p>When you finish, click Save project once. The JSON uses your project name and includes the layout, next step number and recorded frames. Export GIF uses the same project name.</p><p>Pencil sketch colours suit printed guides.</p></div>
+<div><h2>Make a sequence</h2><p>Name your project, for example flower. After each move, click Save step to save flower_001.png, flower_002.png and so on. Save image saves the current number without recording a step or advancing it.</p><p>When you finish, click Save project once. The JSON uses your project name and includes the layout, next step number and editable snapshots of the recorded steps.</p><p>Pencil sketch colours suit printed guides.</p></div>
 <div><h2>Share your work</h2><p>Choose a save location once to create a folder named after your project. Without a selected location, files go to your browser downloads with the same project-based names.</p><p><b>Save image</b> exports a PNG. <b>Save project</b> keeps the editable layout as JSON; use <b>Open project</b> to reopen it later or on another computer. Your last layout is saved only in this browser.</p></div>
 </div>
 </section>
@@ -72,7 +46,7 @@ import * as THREE from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
 import {studioFiles,artworkPreview,projectNaming} from './studio-tools.js';
-import {MAX_FRAMES,newAnimation,readAnimation,snapshotFrame,animationSettings,animationLayout,delayFor,encodeAnimation} from './pento-animation.js';
+import {MAX_FRAMES,newAnimation,readAnimation,snapshotFrame} from './pento-animation.js';
 
 // Same starting shapes as PentoFigure.html, so saved data means the same thing in both
 const SHAPES = {
@@ -161,7 +135,7 @@ const templates = {};
 let view = {x0:0, y0:0, x1:10, y1:6};
 
 function frame(bounds, width, height, t = $('tilt').checked, cam = camera, light = sun) {
-  // Bounds are in cells, y downwards. The animation shares the same camera rig.
+  // Bounds are in cells, y downwards.
   const cx = (bounds.x0 + bounds.x1) / 2, cy = -(bounds.y0 + bounds.y1) / 2;
   const scale = Math.max((bounds.x1 - bounds.x0) / width, (bounds.y1 - bounds.y0) / height);
   Object.assign(cam, {left:-width * scale / 2, right:width * scale / 2, top:height * scale / 2, bottom:-height * scale / 2});
@@ -460,7 +434,6 @@ renderer.domElement.addEventListener('contextmenu', e => {
   if (p) { sel = p; act('rot'); }
 });
 addEventListener('keydown', e => {
-  if ($('animationDialog').open) return;
   const ctrl = e.ctrlKey || e.metaKey, k = e.key.toLowerCase();
   if (ctrl && k === 's') { e.preventDefault(); return savePicture(); }
   if (['text','number'].includes(e.target.type)) return;
@@ -498,7 +471,7 @@ $('grid').onchange = () => { keep(); artworkMode.show(); };
 $('bResetStyle').onclick = () => {
   restorePresentation({colours:'original',bg:'paper',faces:true,letters:true,grid:true,tilt:false,shape:'fit',px:120});
   keep(); thumbnails(); render();
-  say('Default style restored. Your pieces and frames are unchanged.', 'スタイルを初期設定に戻しました。ピースとフレームはそのままです。');
+  say('Default style restored. Your pieces and recorded steps are unchanged.', 'スタイルを初期設定に戻しました。ピースと記録済みの手順はそのままです。');
 };
 
 new ResizeObserver(render).observe($('stage'));
@@ -519,7 +492,7 @@ function picture(maxEdge = 4096) {
     renderer.setPixelRatio(1);
     renderer.setSize(W, H, false);
     frame({x0:cx - w / 2, x1:cx + w / 2, y0:cy - h / 2, y1:cy + h / 2}, W, H);
-    // Hide the guide only for this capture. The animation rig uses each snapshot's grid preference.
+    // Hide the guide only for this capture; recorded steps keep their own style.
     board.visible = $('grid').checked;
     const color = BG[$('bg').value];
     renderer.setClearColor(color ?? '#000000', color ? 1 : 0);
@@ -554,7 +527,7 @@ let exporting = false;
 async function savePicture(advance = false) {
   if (drag || exporting) return false;
   if (advance && animation.frames.length >= MAX_FRAMES) {
-    say(`The animation is full (${MAX_FRAMES} frames). Remove a frame or start a new timeline. Save image still works.`, `フレーム数が上限（${MAX_FRAMES}）に達しました。フレームを削除するか、新しいアニメーションを始めてください。「画像を保存」は引き続き使用できます。`);
+    say(`Recorded steps are full (${MAX_FRAMES}). Save your project before clearing recorded steps. Save image still works.`, `記録できる手順数の上限（${MAX_FRAMES}）に達しました。記録を消去する前に作品データを保存してください。「画像を保存」は引き続き使用できます。`);
     return false;
   }
   exporting = true;
@@ -567,14 +540,12 @@ async function savePicture(advance = false) {
     if (!await files.save(name + '.png', png, project)) return false;
     if (recorded) {
       animation.frames.push(recorded);
-      resetAnimationPreview();
       const autoName = naming.pngStem() === name;
       if (autoName) naming.advance();
       const next = naming.pngStem();
       keep();
-      updateAnimationUI();
-      if (autoName) say(`Saved ${name}.png · Frame ${animation.frames.length} recorded · Next: ${next}.png`, `${name}.png を保存・フレーム ${animation.frames.length} を記録しました。次は ${next}.png`);
-      else say(`Saved ${name}.png · Frame ${animation.frames.length} recorded`, `${name}.png を保存・フレーム ${animation.frames.length} を記録しました。`);
+      if (autoName) say(`Saved ${name}.png · ${animation.frames.length} ${animation.frames.length === 1 ? 'step' : 'steps'} recorded · Next: ${next}.png`, `${name}.png を保存・手順を ${animation.frames.length} 件記録しました。次は ${next}.png`);
+      else say(`Saved ${name}.png · ${animation.frames.length} ${animation.frames.length === 1 ? 'step' : 'steps'} recorded`, `${name}.png を保存・手順を ${animation.frames.length} 件記録しました。`);
     } else {
       say('Saved ' + name + '.png', name + '.png を保存しました。');
     }
@@ -602,12 +573,13 @@ function open(text) {
   naming.restore(d);
   $('gravity').checked = false;              // show it exactly as saved
   restorePresentation(d.presentation);
-  restoreAnimation(savedAnimation);
+  animation = savedAnimation;
+  syncFileControls();
   sel = null;
   thumbnails();
   commit();
 }
-// A step records an animation frame and downloads a PNG; JSON is saved independently.
+// A step records an editable snapshot and saves a PNG; JSON is saved independently.
 
 $('bPng').onclick = () => savePicture();
 $('bStep').onclick = () => savePicture(true);
@@ -626,217 +598,23 @@ $('file').onchange = async e => {
   if (f) try { open(await f.text()); } catch (err) { say('Could not open: ' + err.message, '開けませんでした：' + Pento.error(err)); }
 };
 
-/* ---------- PentoFigure animation timeline ---------- */
-let previewIndex = 0, previewLayout = null, playing = false, playTimer = null;
-let gifBusy = false, gifCancelled = false, animationRig = null;
-const animationSay = (en, ja) => Pento.set($('animationStatus'), en, ja);
-
-function createAnimationRig() {
-  const sc = new THREE.Scene(), blocks = new THREE.Group(), floor = new THREE.Group();
-  const cam = new THREE.OrthographicCamera(-1,1,1,-1,.1,500);
-  const light = new THREE.DirectionalLight(0xfff0e2,1.5);
-  light.castShadow=true;
-  light.shadow.mapSize.set(2048,2048);
-  Object.assign(light.shadow.camera,{left:-40,right:40,top:40,bottom:-40,far:200});
-  sc.add(floor,blocks,new THREE.HemisphereLight(0xffffff,0x9b8f88,2),light,light.target);
-  return {sc,blocks,floor,cam,light};
-}
-
-// The live composition, selection, history and input fields never change.
-// Reuse the GLB templates and renderer, but draw a separate scene for GIF frames.
-function renderAnimationFrame(snapshot, layout, target) {
-  const {fig:figure,presentation:style}=snapshot;
-  const {bounds:framing,width,height}=layout;
-  const rig=animationRig ||= createAnimationRig();
-  fillBoard(rig.floor,figure,style.grid);
-  rig.blocks.clear();
-  for (const p of figure.pieces) {
-    const g=model(p,style);
-    g.position.set(p.x,-p.y,0);
-    g.traverse(o=>{ if (o.isMesh) o.castShadow=true; });
-    rig.blocks.add(g);
-  }
-  if (target.width!==width) target.width=width;
-  if (target.height!==height) target.height=height;
-  const ctx=target.getContext('2d',{willReadFrequently:true});
-  try {
-    renderer.setPixelRatio(1);
-    renderer.setSize(width,height,false);
-    frame(framing,width,height,style.tilt,rig.cam,rig.light);
-    // GIF uses opaque frames: transparent presentation backgrounds become white.
-    renderer.setClearColor(BG[style.bg] ?? '#ffffff',1);
-    renderer.render(rig.sc,rig.cam);
-    ctx.clearRect(0,0,width,height);
-    ctx.drawImage(renderer.domElement,0,0,width,height);
-    return ctx;
-  } finally {
-    renderer.setClearColor('#000000',0);
-    draw();
-  }
-}
-
-function syncAnimationSettings() {
-  const a=animation.settings;
-  $('frameMs').value=a.frameMs;
-  $('pauseMs').value=a.pauseMs;
-  $('gifSize').value=String(a.size);
-  $('gifLoop').checked=a.loop;
-}
+/* ---------- recorded project steps ---------- */
+// Keep the existing project schema so previous timelines remain readable and
+// a separate animation studio can consume the same editable snapshots later.
 function syncFileControls() {
   files.setBusy(exporting);
   naming.setBusy(exporting);
-  for (const id of ['bPng','bStep','bJson','bOpen','bAnimation','bDownloads']) $(id).disabled=exporting;
+  for (const id of ['bPng','bStep','bJson','bOpen','bDownloads']) $(id).disabled = exporting;
+  $('bClearSteps').hidden = animation.frames.length === 0;
+  $('bClearSteps').disabled = exporting;
 }
-function updateAnimationUI() {
-  const n=animation.frames.length;
-  previewIndex=Math.max(0,Math.min(previewIndex,n-1));
-  Pento.set($('animationCount'), n + (n===1?' frame recorded':' frames recorded'), n + ' フレーム記録済み');
-  Pento.set($('framePosition'), n ? `Frame ${previewIndex+1} / ${n} · ${animation.frames[previewIndex].name}` : 'No frames',
-    n ? `${previewIndex+1} / ${n} フレーム · ${animation.frames[previewIndex].name}` : 'フレームなし');
-  $('frameSlider').max=String(Math.max(1,n));
-  $('frameSlider').value=String(previewIndex+1);
-  $('frameSlider').disabled=!n || gifBusy;
-  $('bPrevFrame').disabled=gifBusy || previewIndex<=0;
-  $('bNextFrame').disabled=gifBusy || previewIndex>=n-1;
-  $('bPlayFrames').disabled=n<2 || gifBusy;
-  $('bPlayFrames').setAttribute('aria-pressed',String(playing));
-  Pento.set($('bPlayFrames'), playing?'Pause':'Play', playing?'一時停止':'再生');
-  for (const id of ['bRemoveFrame','bClearFrames','bExportGif']) $(id).disabled=!n || gifBusy;
-  for (const id of ['frameMs','pauseMs','gifSize','gifLoop']) $(id).disabled=gifBusy;
-  $('animationPreview').hidden=!n;
-  $('animationEmpty').hidden=!!n;
-}
-function resetAnimationPreview() { previewLayout=null; }
-
-function restoreAnimation(value) {
-  // Validate all timeline data before replacing the active project.
-  animation=readAnimation(value);
-  previewIndex=0;
-  resetAnimationPreview();
-  syncAnimationSettings();
-  updateAnimationUI();
-}
-function showAnimationFrame() {
-  updateAnimationUI();
-  if (!animation.frames.length) return false;
-  try {
-    previewLayout ||= animationLayout(animation.frames,cellsOf,$('shape').value,640);
-    renderAnimationFrame(animation.frames[previewIndex],previewLayout,$('animationPreview'));
-    return true;
-  } catch (e) {
-    console.error(e);
-    animationSay('Could not preview the frame.','フレームをプレビューできませんでした。');
-    return false;
-  }
-}
-function stopAnimation() {
-  clearTimeout(playTimer);
-  playTimer=null;
-  playing=false;
-  updateAnimationUI();
-}
-function scheduleFrame() {
-  playTimer=setTimeout(()=>{
-    if (!playing || !$('animationDialog').open) return stopAnimation();
-    if (previewIndex>=animation.frames.length-1 && !animation.settings.loop) return stopAnimation();
-    previewIndex=(previewIndex+1)%animation.frames.length;
-    if (showAnimationFrame()) scheduleFrame(); else stopAnimation();
-  },delayFor(previewIndex,animation.frames.length,animation.settings));
-}
-$('bAnimation').onclick=()=>{
-  if (exporting || drag) return;
-  stopAnimation();
-  previewIndex=0;
-  resetAnimationPreview();
-  animationSay('','');
-  $('animationDialog').showModal();
-  showAnimationFrame();
-};
-$('bCloseAnimation').onclick=()=>$('animationDialog').close();
-$('animationDialog').addEventListener('close',()=>{
-  gifCancelled=true;
-  stopAnimation();
-});
-$('bPlayFrames').onclick=()=>{
-  if (playing) return stopAnimation();
-  if (gifBusy || animation.frames.length<2) return;
-  if (previewIndex===animation.frames.length-1) previewIndex=0;
-  playing=true;
-  if (showAnimationFrame()) scheduleFrame(); else stopAnimation();
-};
-function goToFrame(index) {
-  if (gifBusy) return;
-  stopAnimation();
-  previewIndex=Math.max(0,Math.min(animation.frames.length-1,index));
-  showAnimationFrame();
-}
-$('bPrevFrame').onclick=()=>goToFrame(previewIndex-1);
-$('bNextFrame').onclick=()=>goToFrame(previewIndex+1);
-$('frameSlider').oninput=()=>goToFrame(Number($('frameSlider').value)-1);
-
-for (const id of ['frameMs','pauseMs','gifSize','gifLoop']) $(id).onchange=()=>{
-  stopAnimation();
-  animation.settings=animationSettings({
-    frameMs:Number($('frameMs').value),
-    pauseMs:Number($('pauseMs').value),
-    size:Number($('gifSize').value),
-    loop:$('gifLoop').checked
-  });
-  syncAnimationSettings();
+$('bClearSteps').onclick = () => {
+  if (drag || exporting || !animation.frames.length) return;
+  if (!confirm(Pento.t('Clear the recorded steps from this project? Your pieces, numbering and saved PNGs will remain unchanged.', '作品に記録した手順を消去しますか？ピース、手順番号、保存済みのPNGはそのままです。'))) return;
+  animation.frames = [];
   keep();
-};
-
-$('bRemoveFrame').onclick=()=>{
-  if (gifBusy || !animation.frames.length) return;
-  stopAnimation();
-  animation.frames.splice(previewIndex,1);
-  resetAnimationPreview();
-  showAnimationFrame();
-  keep();
-  animationSay('Frame removed.','フレームを削除しました。');
-};
-$('bClearFrames').onclick=()=>{
-  if (gifBusy || !animation.frames.length || !confirm(Pento.t('Clear all recorded frames? Your illustration will stay unchanged.','記録したフレームをすべて削除しますか？現在のイラストはそのまま残ります。'))) return;
-  stopAnimation();
-  animation.frames=[];
-  previewIndex=0;
-  resetAnimationPreview();
-  showAnimationFrame();
-  keep();
-  animationSay('Animation cleared.','アニメーションをクリアしました。');
-};
-
-$('bExportGif').onclick=async()=>{
-  if (gifBusy || !animation.frames.length || drag) return;
-  stopAnimation();
-  gifBusy=true;
-  gifCancelled=false;
-  updateAnimationUI();
-  const sequence=animation.frames.slice(), settings={...animation.settings}, name=naming.projectName();
-  const layout=animationLayout(sequence,cellsOf,$('shape').value,settings.size);
-  const canvas=document.createElement('canvas');
-  try {
-    animationSay('Preparing GIF…','GIFを準備しています…');
-    const blob=await encodeAnimation({
-      frames:sequence,layout,settings,
-      renderPixels:(snapshot,dimensions)=>renderAnimationFrame(snapshot,dimensions,canvas).getImageData(0,0,dimensions.width,dimensions.height).data,
-      cancelled:()=>gifCancelled,
-      progress:(done,total)=>animationSay(`Encoding GIF: ${done} / ${total}`,`GIFを作成中：${done} / ${total}`)
-    });
-    if (blob && !gifCancelled) {
-      if (await files.save(name+'.gif',blob,name)) {
-        animationSay('Saved '+name+'.gif',name+'.gif を保存しました。');
-        say('Saved '+name+'.gif',name+'.gif を保存しました。');
-      } else animationSay('GIF export cancelled.','GIFの書き出しを中止しました。');
-    } else animationSay('GIF export cancelled.','GIFの書き出しを中止しました。');
-  } catch (e) {
-    console.error(e);
-    animationSay('Could not export GIF: '+e.message,'GIFを書き出せませんでした：'+Pento.error(e));
-  } finally {
-    gifBusy=false;
-    updateAnimationUI();
-    if ($('animationDialog').open) showAnimationFrame();
-  }
+  syncFileControls();
+  say('Recorded steps cleared. Your composition and saved PNGs are unchanged.', '記録した手順を消去しました。作品と保存済みのPNGはそのままです。');
 };
 
 /* ---------- secret examples ---------- */
@@ -882,10 +660,9 @@ for (const [name, [cols, rows, list]] of Object.entries(EXAMPLES)) {
 /* ---------- start ---------- */
 try {
   const saved = JSON.parse(localStorage.getItem('pentofigure3d'));
-  if (saved?.fig?.pieces) { fig = saved.fig; naming.restore(saved); $('cols').value = fig.cols; $('rows').value = fig.rows; restorePresentation(saved.presentation); before = JSON.stringify(fig); restoreAnimation(saved.animation); }
+  if (saved?.fig?.pieces) { fig = saved.fig; naming.restore(saved); $('cols').value = fig.cols; $('rows').value = fig.rows; restorePresentation(saved.presentation); before = JSON.stringify(fig); animation = readAnimation(saved.animation); }
 } catch (e) {}
-syncAnimationSettings();
-updateAnimationUI();
+syncFileControls();
 standIn();
 try { useKit((await new GLTFLoader().loadAsync('./data/models/kit.glb')).scene); say('Pento Lab kit loaded. Drag a piece onto the board.', 'Pento Lab のピースを読み込みました。盤面にドラッグしてね。'); }
 catch (e) { say('Could not load the character kit. Showing stand-in pieces instead.', 'キャラクターを読み込めなかったため、仮のピースを表示しています。'); }

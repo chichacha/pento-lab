@@ -56,30 +56,6 @@ kbd{font:inherit;font-weight:700;background:#fff;border:1.5px solid var(--ink);b
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}button:active:not(:disabled){transform:none}}
 
-/* PentoFigure-only animation controls. Preview leaves the workspace untouched. */
-.animation-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;border-top:1px solid var(--line);padding:6px 0 0}
-.animation-bar>div{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
-#animationCount{color:#53618b;font-size:.92rem;font-weight:700}
-#bAnimation{font-weight:700;border-color:var(--ink);background:#fff3c4}
-.animation-dialog{color:var(--ink);background:var(--paper);border:2px solid var(--ink);border-radius:18px;box-shadow:6px 6px 0 var(--ink);padding:clamp(12px,3vw,22px);width:min(760px,calc(100% - 28px));max-height:calc(100dvh - 32px);overflow:auto}
-.animation-dialog::backdrop{background:#1722459c}
-.animation-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
-.animation-heading h2{margin:0;font-size:clamp(22px,4vw,30px)}
-.animation-screen{display:grid;place-items:center;min-height:120px;border:1.5px solid var(--ink);border-radius:12px;overflow:hidden;background:#e7edf5;padding:10px}
-.animation-screen canvas{display:block;max-width:100%;max-height:42dvh;width:auto;height:auto;object-fit:contain;background:white;box-shadow:0 2px 4px #22356f33}
-.animation-screen canvas[hidden],.animation-screen p[hidden]{display:none}
-.animation-screen p{margin:0;padding:12px;text-align:center;font-weight:700}
-.animation-transport,.animation-actions{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin:10px 0}
-.animation-transport input[type=range]{flex:1 1 96px;min-width:84px;padding:0;accent-color:var(--ink)}
-#framePosition{font-variant-numeric:tabular-nums;font-weight:700;min-width:0;overflow-wrap:anywhere}
-.animation-options{box-shadow:none;gap:8px 12px;padding:5px 9px 9px}
-.animation-options input[type=number]{width:80px}
-.animation-actions .main{margin-right:auto}
-.animation-hint{font-size:.85rem;line-height:1.5;color:#53618b;margin:8px 0}
-#animationStatus{margin:4px 0 0;font-weight:700;overflow-wrap:anywhere;min-height:1.5em}
-:lang(ja) .animation-dialog{font-family:"Zen Maru Gothic","Atkinson Hyperlegible",system-ui,sans-serif}
-@media(max-width:460px){.animation-dialog{max-height:calc(100dvh - 20px);width:calc(100% - 20px)}.animation-options label{white-space:normal}.animation-screen canvas{max-height:31dvh}.animation-actions .main{margin-right:0}#framePosition{width:100%}}
-
 /* Keep the private figure collection invisible until its Easter egg is unlocked. */
 #examples[hidden]{display:none}
 
@@ -106,3 +82,5 @@ kbd{font:inherit;font-weight:700;background:#fff;border:1.5px solid var(--ink);b
 #stepNumber{width:76px}
 .next-image{display:flex;align-items:center;gap:6px;flex-wrap:wrap;max-width:100%;font-size:.83rem;color:#53618b}
 .next-image output{font-weight:700;font-variant-numeric:tabular-nums;overflow-wrap:anywhere;min-width:0;color:var(--ink)}
+
+#bClearSteps[hidden]{display:none}
