@@ -1,4 +1,4 @@
-/* Pento Lab: English by default, Japanese on request.
+/* Pento Lab: Japanese by default, English on request.
  * Static copy is translated without replacing interactive elements.
  * Runtime labels use Pento.set so switching languages preserves the scene.
  */
@@ -188,10 +188,10 @@
   "When I was growing up, my dad's handmade wooden pentomino puzzle was always somewhere in the house. We could never quite put it away neatly. And sometimes there weren't even twelve pieces to put away — my little sister had hidden one.": "子どもの頃、父が木で作ったペントミノのパズルが、いつも家のどこかにありました。なかなかきれいにしまえない。しかも時々、ピースが足りない。犯人は、妹でした。"
 };
   const storageKey = 'pento-lab-language';
-  let language = 'en';
+  let language = 'ja';
   try {
-    if (localStorage.getItem(storageKey) === 'ja') language = 'ja';
-  } catch { /* Storage may be unavailable; English remains the default. */ }
+    if (localStorage.getItem(storageKey) === 'en') language = 'en';
+  } catch { /* Storage may be unavailable; Japanese remains the default. */ }
 
   const staticText = [];
   const staticAttrs = [];

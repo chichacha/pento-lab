@@ -19,7 +19,7 @@ A pentomino is a shape made from exactly five edge-connected squares. There are 
 
 Both creative tools include illustrated instructions, keyboard shortcuts, PNG export and editable JSON files. Use **Save step** to make a sequence of illustrations. Your latest composition stays in your browser; export JSON to share it or save a lasting copy.
 
-English is the default language. Choose **日本語** in any page header to switch the entire experience to Japanese. The language preference is remembered across pages when local browser storage is available.
+Japanese is the default language. Choose **EN** in any page header to switch the entire experience to English. The language preference is remembered across pages when local browser storage is available.
 
 ## Run locally
 
