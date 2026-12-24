@@ -17,7 +17,7 @@ A pentomino is a shape made from exactly five edge-connected squares. There are 
 | [PentoFigure — 2D](gomasu_utility_2d.html) | Compose illustrations on a configurable grid. Rotate, flip, duplicate and arrange pieces; experiment with gravity, colour palettes and presentation settings. |
 | [PentoStack — 3D](gomasu_utility_3d.html) | Create spatial compositions by turning, tipping, rolling and stacking pieces. Orbit, zoom and capture the sculpture from different viewpoints. |
 
-Both creative tools include illustrated instructions and keyboard shortcuts. **Save picture** downloads a PNG; **Save step** downloads a matching PNG and editable JSON, then advances the filename (allow multiple downloads if prompted by your browser). **Save project** downloads the editable JSON file, which you can reload with **Open project**. Your latest composition stays in your browser; export JSON to share it or save a lasting copy.
+Both creative tools include illustrated instructions and keyboard shortcuts. **Save image** downloads a PNG. **Save project** downloads the editable JSON file, which you can reload with **Open project**. Your latest composition stays in your browser; export JSON to share it or save a lasting copy.
 
 Japanese is the default language. Choose **EN** in any page header to switch the entire experience to English. The language preference is remembered across pages when local browser storage is available.
 

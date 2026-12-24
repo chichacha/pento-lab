@@ -103,8 +103,6 @@
   "Portrait 9:16": "縦長 9:16",
   "Wide 16:9": "横長 16:9",
   "Cell": "1マス",
-  "Save picture": "画像を保存",
-  "Save step": "ステップ保存",
   "Drag a piece onto the board.": "ピースを盤面にドラッグしてね。",
   "Examples": "作例",
   "How to build a figure": "作品のつくり方",
@@ -115,8 +113,6 @@
   "Press Rotate or Flip. The face always stays the right way up.": "「回転」や「反転」で向きを変えよう。顔はいつでも正しい向きになります。",
   "Drop it in": "ピースを置く",
   "Pieces snap to squares. Switch on Gravity to make them fall and stack.": "ピースはマスにぴったり合います。「重力」をオンにすると落ちて積み重なります。",
-  "Save the picture": "画像を保存する",
-  "Choose colours, background and shape, then press Save picture.": "配色、背景、画像の形を選んで「画像を保存」を押そう。",
   "Shortcuts": "ショートカット",
   "or right-click": "または右クリック",
   "rotate": "回転",
@@ -126,10 +122,7 @@
   "nudge one square": "1マス移動",
   "duplicate": "複製",
   "undo / redo": "元に戻す / やり直す",
-  "save picture": "画像を保存",
   "Making a how-to": "手順イラストを作る",
-  "Name your first picture": "最初の画像の名前を",
-  ", place one piece, then press": "にして、ピースを1つ置き、",
   "colours suit printed guides.": "の配色は印刷用の説明図にぴったりです。",
   "Share your work": "作品を共有する",
   "exports a PNG.": "でPNG画像を書き出します。",
@@ -152,7 +145,6 @@
   "Drop it": "落として置く",
   "Click the floor or a piece. On a phone, tap the same spot twice. Click a placed piece to pick it up.": "床やピースをクリックして配置。スマホでは同じ場所を2回タップします。置いたピースをクリックすると持ち上げられます。",
   "Look around and save": "視点を変えて保存",
-  "Drag to spin the view and scroll to zoom, then press Save picture.": "ドラッグで視点を回転、スクロールで拡大・縮小。「画像を保存」で書き出します。",
   "turn": "水平回転",
   "tip": "前後回転",
   "roll": "左右回転",
@@ -182,7 +174,14 @@
   "When I was growing up, my dad's handmade wooden pentomino puzzle was always somewhere in the house. We could never quite put it away neatly. And sometimes there weren't even twelve pieces to put away — my little sister had hidden one.": "子どもの頃、父が木で作ったペントミノのパズルが、いつも家のどこかにありました。なかなかきれいにしまえない。しかも時々、ピースが足りない。犯人は、妹でした。",
   "Save project": "作品データを保存",
   "Open project": "作品データを開く",
-  "to download a PNG and matching JSON, then automatically advance the filename. Allow multiple downloads if your browser asks. The": "を押すと、PNG画像と対応するJSONが保存され、ファイル名の番号が自動で進みます。確認が出たら複数ファイルのダウンロードを許可してください。"
+  "Save image": "画像を保存",
+  "Save the image": "画像を保存する",
+  "Choose colours, background and shape, then press Save image.": "配色、背景、画像の形を選んで「画像を保存」を押そう。",
+  "save image": "画像を保存",
+  "Drag to spin the view and scroll to zoom, then press Save image.": "ドラッグで視点を回転、スクロールで拡大・縮小。「画像を保存」で書き出します。",
+  "Give each illustration a different filename before saving. Use": "イラストごとに違うファイル名を入力しましょう。",
+  "for the PNG and": "でPNG画像を、",
+  "if you want to edit it later. The": "であとから編集できるデータを保存します。"
 };
   const storageKey = 'pento-lab-language';
   let language = 'ja';

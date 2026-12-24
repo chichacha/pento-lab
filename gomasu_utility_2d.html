@@ -18,7 +18,7 @@
   <fieldset><legend>Board</legend><label>Columns <input type="number" id="cols" min="1" max="40" value="10"></label><label>Rows <input type="number" id="rows" min="1" max="40" value="6"></label><label><input type="checkbox" id="grid" checked> Show</label><label><input type="checkbox" id="gravity"> Gravity</label></fieldset>
   <fieldset><legend>Piece</legend><button id="bRot" title="R or right-click">Rotate</button><button id="bFlip" title="F">Flip</button><button id="bDup" title="Ctrl+D">Duplicate</button><button id="bDel" title="Delete">Delete</button><button id="bUndo" title="Ctrl+Z">Undo</button><button id="bRedo" title="Ctrl+Y">Redo</button><button id="bNew">Clear</button></fieldset>
   <fieldset><legend>Style</legend><label>Colours <select id="colours"><option value="original">Original</option><option value="poster">Poster</option><option value="sorbet">Sorbet</option><option value="ocean">Ocean</option><option value="forest">Forest</option><option value="neon">Neon</option><option value="pencil">Pencil sketch</option></select></label><label>Background <select id="bg"><option value="white">White</option><option value="paper" selected>Paper</option><option value="night">Night</option><option value="dark">Dark gray</option><option value="none">Transparent</option></select></label><label><input type="checkbox" id="faces" checked> Faces</label><label><input type="checkbox" id="letters" checked> Letters</label><label><input type="checkbox" id="tilt"> 3D view</label></fieldset>
-  <fieldset><legend>Save</legend><label>Name <input type="text" id="name" value="fig_001"></label><label>Shape <select id="shape"><option value="fit">Fit</option><option value="1">Square</option><option value="0.5625">Portrait 9:16</option><option value="1.7778">Wide 16:9</option></select></label><label>Cell <input type="number" id="px" min="20" max="300" value="120"> px</label><button id="bPng" class="main" title="Ctrl+S">Save picture</button><button id="bStep">Save step</button><button id="bJson">Save project</button><button id="bOpen">Open project</button></fieldset>
+  <fieldset><legend>Save</legend><label>Name <input type="text" id="name" value="fig_001"></label><label>Shape <select id="shape"><option value="fit">Fit</option><option value="1">Square</option><option value="0.5625">Portrait 9:16</option><option value="1.7778">Wide 16:9</option></select></label><label>Cell <input type="number" id="px" min="20" max="300" value="120"> px</label><button id="bPng" class="main" title="Ctrl+S">Save image</button><button id="bJson">Save project</button><button id="bOpen">Open project</button></fieldset>
   <input type="file" id="file" accept=".json" hidden>
 </header>
 <div id="pool" aria-label="Pieces. Drag one onto the board, or tap to add it."></div>
@@ -31,12 +31,12 @@
 <li><svg viewBox="0 0 200 110" role="img" aria-label="A piece being dragged to the board"><rect x="40" y="24" width="22" height="22" rx="4" fill="#FFADA6" stroke="#22356f" stroke-width="2"/><rect x="62" y="24" width="22" height="22" rx="4" fill="#FFADA6" stroke="#22356f" stroke-width="2"/><rect x="18" y="46" width="22" height="22" rx="4" fill="#FFADA6" stroke="#22356f" stroke-width="2"/><rect x="40" y="46" width="22" height="22" rx="4" fill="#FFADA6" stroke="#22356f" stroke-width="2"/><rect x="40" y="68" width="22" height="22" rx="4" fill="#FFADA6" stroke="#22356f" stroke-width="2"/><path d="M96 40Q130 14 158 46" fill="none" stroke="#ff6f61" stroke-width="4" stroke-linecap="round" stroke-dasharray="7 7"/><path d="M147 45L158 47L160 35" fill="none" stroke="#ff6f61" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><rect x="130" y="56" width="56" height="44" rx="6" fill="none" stroke="#22356f" stroke-width="2" stroke-dasharray="5 5"/></svg><h3>Pick a piece</h3><p>Drag it from the side tray to the board, or just tap it. Use as many of each as you like.</p></li>
 <li><svg viewBox="0 0 200 110" role="img" aria-label="A piece being turned"><rect x="30" y="22" width="24" height="24" rx="4" fill="#6BB091" stroke="#22356f" stroke-width="2"/><rect x="54" y="22" width="24" height="24" rx="4" fill="#6BB091" stroke="#22356f" stroke-width="2"/><rect x="30" y="46" width="24" height="24" rx="4" fill="#6BB091" stroke="#22356f" stroke-width="2"/><rect x="54" y="46" width="24" height="24" rx="4" fill="#6BB091" stroke="#22356f" stroke-width="2"/><rect x="30" y="70" width="24" height="24" rx="4" fill="#6BB091" stroke="#22356f" stroke-width="2"/><path d="M100 40Q122 16 146 36" fill="none" stroke="#ff6f61" stroke-width="4" stroke-linecap="round" stroke-dasharray="7 7"/><path d="M134 37L146 37L146 25" fill="none" stroke="#ff6f61" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><rect x="118" y="48" width="22" height="22" rx="4" fill="#6BB091" stroke="#22356f" stroke-width="2"/><rect x="140" y="48" width="22" height="22" rx="4" fill="#6BB091" stroke="#22356f" stroke-width="2"/><rect x="162" y="48" width="22" height="22" rx="4" fill="#6BB091" stroke="#22356f" stroke-width="2"/><rect x="140" y="70" width="22" height="22" rx="4" fill="#6BB091" stroke="#22356f" stroke-width="2"/><rect x="162" y="70" width="22" height="22" rx="4" fill="#6BB091" stroke="#22356f" stroke-width="2"/></svg><h3>Turn or flip</h3><p>Press Rotate or Flip. The face always stays the right way up.</p></li>
 <li><svg viewBox="0 0 200 110" role="img" aria-label="A piece dropping onto a stack"><path d="M10 100H190" stroke="#22356f" stroke-width="3"/><rect x="55" y="78" width="22" height="22" rx="4" fill="#85D7EF" stroke="#22356f" stroke-width="2"/><rect x="77" y="78" width="22" height="22" rx="4" fill="#85D7EF" stroke="#22356f" stroke-width="2"/><rect x="99" y="78" width="22" height="22" rx="4" fill="#85D7EF" stroke="#22356f" stroke-width="2"/><rect x="121" y="78" width="22" height="22" rx="4" fill="#85D7EF" stroke="#22356f" stroke-width="2"/><rect x="77" y="56" width="22" height="22" rx="4" fill="#85D7EF" stroke="#22356f" stroke-width="2"/><rect x="77" y="4" width="18" height="18" rx="4" fill="#FEE1A7" stroke="#22356f" stroke-width="2"/><rect x="95" y="4" width="18" height="18" rx="4" fill="#FEE1A7" stroke="#22356f" stroke-width="2"/><rect x="113" y="4" width="18" height="18" rx="4" fill="#FEE1A7" stroke="#22356f" stroke-width="2"/><rect x="95" y="22" width="18" height="18" rx="4" fill="#FEE1A7" stroke="#22356f" stroke-width="2"/><rect x="95" y="40" width="18" height="18" rx="4" fill="#FEE1A7" stroke="#22356f" stroke-width="2"/><path d="M150 12V54" fill="none" stroke="#ff6f61" stroke-width="4" stroke-linecap="round" stroke-dasharray="7 7"/><path d="M142 45L150 55L158 45" fill="none" stroke="#ff6f61" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><h3>Drop it in</h3><p>Pieces snap to squares. Switch on Gravity to make them fall and stack.</p></li>
-<li><svg viewBox="0 0 200 110" role="img" aria-label="A saved picture"><rect x="44" y="8" width="112" height="94" rx="8" fill="#fff" stroke="#22356f" stroke-width="3"/><rect x="90" y="26" width="20" height="20" rx="4" fill="#CBBBE8" stroke="#22356f" stroke-width="2"/><rect x="110" y="26" width="20" height="20" rx="4" fill="#CBBBE8" stroke="#22356f" stroke-width="2"/><rect x="70" y="46" width="20" height="20" rx="4" fill="#CBBBE8" stroke="#22356f" stroke-width="2"/><rect x="90" y="46" width="20" height="20" rx="4" fill="#CBBBE8" stroke="#22356f" stroke-width="2"/><rect x="90" y="66" width="20" height="20" rx="4" fill="#CBBBE8" stroke="#22356f" stroke-width="2"/><circle cx="152" cy="90" r="17" fill="#ffd23f" stroke="#22356f" stroke-width="3"/><path d="M144 90l6 6 11-12" fill="none" stroke="#22356f" stroke-width="4" stroke-linecap="round"/></svg><h3>Save the picture</h3><p>Choose colours, background and shape, then press Save picture.</p></li>
+<li><svg viewBox="0 0 200 110" role="img" aria-label="A saved picture"><rect x="44" y="8" width="112" height="94" rx="8" fill="#fff" stroke="#22356f" stroke-width="3"/><rect x="90" y="26" width="20" height="20" rx="4" fill="#CBBBE8" stroke="#22356f" stroke-width="2"/><rect x="110" y="26" width="20" height="20" rx="4" fill="#CBBBE8" stroke="#22356f" stroke-width="2"/><rect x="70" y="46" width="20" height="20" rx="4" fill="#CBBBE8" stroke="#22356f" stroke-width="2"/><rect x="90" y="46" width="20" height="20" rx="4" fill="#CBBBE8" stroke="#22356f" stroke-width="2"/><rect x="90" y="66" width="20" height="20" rx="4" fill="#CBBBE8" stroke="#22356f" stroke-width="2"/><circle cx="152" cy="90" r="17" fill="#ffd23f" stroke="#22356f" stroke-width="3"/><path d="M144 90l6 6 11-12" fill="none" stroke="#22356f" stroke-width="4" stroke-linecap="round"/></svg><h3>Save the image</h3><p>Choose colours, background and shape, then press Save image.</p></li>
 </ol>
 <div class="notes">
-<div><h2>Shortcuts</h2><dl><dt><kbd>R</kbd> or right-click</dt><dd>rotate</dd><dt><kbd>F</kbd></dt><dd>flip</dd><dt><kbd>Delete</kbd></dt><dd>remove, or drag the piece off the board</dd><dt><kbd>Arrows</kbd></dt><dd>nudge one square</dd><dt><kbd>Ctrl / ⌘</kbd> <kbd>D</kbd></dt><dd>duplicate</dd><dt><kbd>Ctrl / ⌘</kbd> <kbd>Z</kbd> / <kbd>Y</kbd></dt><dd>undo / redo</dd><dt><kbd>Ctrl / ⌘</kbd> <kbd>S</kbd></dt><dd>save picture</dd></dl></div>
-<div><h2>Making a how-to</h2><p>Name your first picture <b>fig_001</b>, place one piece, then press <b>Save step</b> to download a PNG and matching JSON, then automatically advance the filename. Allow multiple downloads if your browser asks. The <b>Pencil sketch</b> colours suit printed guides.</p></div>
-<div><h2>Share your work</h2><p><b>Save picture</b> exports a PNG. <b>Save project</b> keeps the editable layout as JSON; use <b>Open project</b> to reopen it later or on another computer. Your last layout is saved only in this browser.</p></div>
+<div><h2>Shortcuts</h2><dl><dt><kbd>R</kbd> or right-click</dt><dd>rotate</dd><dt><kbd>F</kbd></dt><dd>flip</dd><dt><kbd>Delete</kbd></dt><dd>remove, or drag the piece off the board</dd><dt><kbd>Arrows</kbd></dt><dd>nudge one square</dd><dt><kbd>Ctrl / ⌘</kbd> <kbd>D</kbd></dt><dd>duplicate</dd><dt><kbd>Ctrl / ⌘</kbd> <kbd>Z</kbd> / <kbd>Y</kbd></dt><dd>undo / redo</dd><dt><kbd>Ctrl / ⌘</kbd> <kbd>S</kbd></dt><dd>save image</dd></dl></div>
+<div><h2>Making a how-to</h2><p>Give each illustration a different filename before saving. Use <b>Save image</b> for the PNG and <b>Save project</b> if you want to edit it later. The <b>Pencil sketch</b> colours suit printed guides.</p></div>
+<div><h2>Share your work</h2><p><b>Save image</b> exports a PNG. <b>Save project</b> keeps the editable layout as JSON; use <b>Open project</b> to reopen it later or on another computer. Your last layout is saved only in this browser.</p></div>
 </div>
 </section>
 <script>Pento.init();</script>
@@ -506,23 +506,14 @@ function download(name, blob) {
   setTimeout(() => URL.revokeObjectURL(a.href), 60000);
 }
 let exporting = false;
-async function savePicture(step = false) {
+async function savePicture() {
   if (drag || exporting) return false;
   exporting = true;
-  const rawName = $('name').value, name = fileName();
+  const name = fileName();
   try {
-    // Snapshot the editable composition before asynchronous PNG encoding.
-    const project = step ? new Blob([data()], {type:'application/json'}) : null;
     const png = await picture();
     download(name + '.png', png);
-    if (project) {
-      download(name + '.json', project);
-      say('Requested ' + name + '.png and .json. Allow multiple downloads if prompted.', name + '.png と .json のダウンロードを開始しました。確認が出たら複数ファイルのダウンロードを許可してください。');
-      // Don't overwrite a new name entered while the image was encoding.
-      if ($('name').value === rawName) nextName(name);
-    } else {
-      say('Downloaded ' + name + '.png', name + '.png をダウンロードしました。');
-    }
+    say('Downloaded ' + name + '.png', name + '.png をダウンロードしました。');
     return true;
   } catch (e) {
     say('Could not save: ' + e.message, '保存できませんでした：' + Pento.error(e));
@@ -545,14 +536,7 @@ function open(text) {
   thumbnails();
   commit();
 }
-// After a step export, advance the shared filename: step_001, step_002 ...
-function nextName(name) {
-  const m = /^(.*?)(\d+)$/.exec(name);
-  $('name').value = m ? m[1] + String(+m[2] + 1).padStart(m[2].length, '0') : name + '_002';
-  keep();
-}
 $('bPng').onclick = () => savePicture();
-$('bStep').onclick = () => savePicture(true);
 $('bJson').onclick = () => download(fileName() + '.json', new Blob([data()], {type:'application/json'}));
 $('bOpen').onclick = () => $('file').click();
 $('file').onchange = async e => {

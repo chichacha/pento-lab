@@ -19,7 +19,7 @@
   <fieldset><legend>Piece</legend><button id="bTurn" title="R">Turn</button><button id="bTip" title="T">Tip</button><button id="bRoll" title="E">Roll</button><button id="bCancel" title="Delete">Remove</button><button id="bUndo" title="Ctrl+Z">Undo</button><button id="bRedo" title="Ctrl+Y">Redo</button><button id="bClear">Clear</button></fieldset>
   <fieldset><legend>Style</legend><label>Colours <select id="colours"><option value="original">Original</option><option value="poster">Poster</option><option value="sorbet">Sorbet</option><option value="ocean">Ocean</option><option value="forest">Forest</option><option value="neon">Neon</option><option value="pencil">Pencil sketch</option></select></label><label>Background <select id="bg"><option value="white">White</option><option value="paper" selected>Paper</option><option value="night">Night</option><option value="dark">Dark gray</option><option value="none">Transparent</option></select></label><label><input type="checkbox" id="faces" checked> Faces</label><label><input type="checkbox" id="letters" checked> Letters</label></fieldset>
   <fieldset><legend>View</legend><button data-view="0,0.08">Front</button><button data-view="0.7,0.6">Corner</button><button data-view="0,1.5">Top</button></fieldset>
-  <fieldset><legend>Save</legend><label>Name <input type="text" id="name" value="step_001"></label><button id="bPng" class="main">Save picture</button><button id="bStep">Save step</button><button id="bJson">Save project</button><button id="bOpen">Open project</button></fieldset>
+  <fieldset><legend>Save</legend><label>Name <input type="text" id="name" value="step_001"></label><button id="bPng" class="main">Save image</button><button id="bJson">Save project</button><button id="bOpen">Open project</button></fieldset>
   <input type="file" id="file" accept=".json" hidden>
 </header>
 <div id="pool" aria-label="Pieces"></div>
@@ -32,12 +32,12 @@
 <li><svg viewBox="0 0 200 110" role="img" aria-label="A piece being dragged to the board"><rect x="40" y="24" width="22" height="22" rx="4" fill="#FFADA6" stroke="#22356f" stroke-width="2"/><rect x="62" y="24" width="22" height="22" rx="4" fill="#FFADA6" stroke="#22356f" stroke-width="2"/><rect x="18" y="46" width="22" height="22" rx="4" fill="#FFADA6" stroke="#22356f" stroke-width="2"/><rect x="40" y="46" width="22" height="22" rx="4" fill="#FFADA6" stroke="#22356f" stroke-width="2"/><rect x="40" y="68" width="22" height="22" rx="4" fill="#FFADA6" stroke="#22356f" stroke-width="2"/><path d="M96 40Q130 14 158 46" fill="none" stroke="#ff6f61" stroke-width="4" stroke-linecap="round" stroke-dasharray="7 7"/><path d="M147 45L158 47L160 35" fill="none" stroke="#ff6f61" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><rect x="130" y="56" width="56" height="44" rx="6" fill="none" stroke="#22356f" stroke-width="2" stroke-dasharray="5 5"/></svg><h3>Pick a piece</h3><p>Choose it from the side tray. It waits above the floor until you place it.</p></li>
 <li><svg viewBox="0 0 200 110" role="img" aria-label="A piece being turned"><rect x="30" y="22" width="24" height="24" rx="4" fill="#6BB091" stroke="#22356f" stroke-width="2"/><rect x="54" y="22" width="24" height="24" rx="4" fill="#6BB091" stroke="#22356f" stroke-width="2"/><rect x="30" y="46" width="24" height="24" rx="4" fill="#6BB091" stroke="#22356f" stroke-width="2"/><rect x="54" y="46" width="24" height="24" rx="4" fill="#6BB091" stroke="#22356f" stroke-width="2"/><rect x="30" y="70" width="24" height="24" rx="4" fill="#6BB091" stroke="#22356f" stroke-width="2"/><path d="M100 40Q122 16 146 36" fill="none" stroke="#ff6f61" stroke-width="4" stroke-linecap="round" stroke-dasharray="7 7"/><path d="M134 37L146 37L146 25" fill="none" stroke="#ff6f61" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><rect x="118" y="48" width="22" height="22" rx="4" fill="#6BB091" stroke="#22356f" stroke-width="2"/><rect x="140" y="48" width="22" height="22" rx="4" fill="#6BB091" stroke="#22356f" stroke-width="2"/><rect x="162" y="48" width="22" height="22" rx="4" fill="#6BB091" stroke="#22356f" stroke-width="2"/><rect x="140" y="70" width="22" height="22" rx="4" fill="#6BB091" stroke="#22356f" stroke-width="2"/><rect x="162" y="70" width="22" height="22" rx="4" fill="#6BB091" stroke="#22356f" stroke-width="2"/></svg><h3>Turn, tip, roll</h3><p>Turn spins it, Tip lays it down or stands it up, Roll cartwheels it.</p></li>
 <li><svg viewBox="0 0 200 110" role="img" aria-label="A piece dropping onto a stack"><path d="M10 100H190" stroke="#22356f" stroke-width="3"/><rect x="55" y="78" width="22" height="22" rx="4" fill="#85D7EF" stroke="#22356f" stroke-width="2"/><rect x="77" y="78" width="22" height="22" rx="4" fill="#85D7EF" stroke="#22356f" stroke-width="2"/><rect x="99" y="78" width="22" height="22" rx="4" fill="#85D7EF" stroke="#22356f" stroke-width="2"/><rect x="121" y="78" width="22" height="22" rx="4" fill="#85D7EF" stroke="#22356f" stroke-width="2"/><rect x="77" y="56" width="22" height="22" rx="4" fill="#85D7EF" stroke="#22356f" stroke-width="2"/><rect x="77" y="4" width="18" height="18" rx="4" fill="#FEE1A7" stroke="#22356f" stroke-width="2"/><rect x="95" y="4" width="18" height="18" rx="4" fill="#FEE1A7" stroke="#22356f" stroke-width="2"/><rect x="113" y="4" width="18" height="18" rx="4" fill="#FEE1A7" stroke="#22356f" stroke-width="2"/><rect x="95" y="22" width="18" height="18" rx="4" fill="#FEE1A7" stroke="#22356f" stroke-width="2"/><rect x="95" y="40" width="18" height="18" rx="4" fill="#FEE1A7" stroke="#22356f" stroke-width="2"/><path d="M150 12V54" fill="none" stroke="#ff6f61" stroke-width="4" stroke-linecap="round" stroke-dasharray="7 7"/><path d="M142 45L150 55L158 45" fill="none" stroke="#ff6f61" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><h3>Drop it</h3><p>Click the floor or a piece. On a phone, tap the same spot twice. Click a placed piece to pick it up.</p></li>
-<li><svg viewBox="0 0 200 110" role="img" aria-label="The view spinning around a stack"><rect x="78" y="6" width="22" height="22" rx="4" fill="#FFAFD0" stroke="#22356f" stroke-width="2"/><rect x="78" y="28" width="22" height="22" rx="4" fill="#FFAFD0" stroke="#22356f" stroke-width="2"/><rect x="78" y="50" width="22" height="22" rx="4" fill="#FFAFD0" stroke="#22356f" stroke-width="2"/><rect x="78" y="72" width="22" height="22" rx="4" fill="#FFAFD0" stroke="#22356f" stroke-width="2"/><rect x="100" y="72" width="22" height="22" rx="4" fill="#FFAFD0" stroke="#22356f" stroke-width="2"/><path d="M40 66C30 108 170 108 160 66" fill="none" stroke="#ff6f61" stroke-width="4" stroke-linecap="round" stroke-dasharray="7 7"/><path d="M150 74L160 64L170 76" fill="none" stroke="#ff6f61" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><h3>Look around and save</h3><p>Drag to spin the view and scroll to zoom, then press Save picture.</p></li>
+<li><svg viewBox="0 0 200 110" role="img" aria-label="The view spinning around a stack"><rect x="78" y="6" width="22" height="22" rx="4" fill="#FFAFD0" stroke="#22356f" stroke-width="2"/><rect x="78" y="28" width="22" height="22" rx="4" fill="#FFAFD0" stroke="#22356f" stroke-width="2"/><rect x="78" y="50" width="22" height="22" rx="4" fill="#FFAFD0" stroke="#22356f" stroke-width="2"/><rect x="78" y="72" width="22" height="22" rx="4" fill="#FFAFD0" stroke="#22356f" stroke-width="2"/><rect x="100" y="72" width="22" height="22" rx="4" fill="#FFAFD0" stroke="#22356f" stroke-width="2"/><path d="M40 66C30 108 170 108 160 66" fill="none" stroke="#ff6f61" stroke-width="4" stroke-linecap="round" stroke-dasharray="7 7"/><path d="M150 74L160 64L170 76" fill="none" stroke="#ff6f61" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><h3>Look around and save</h3><p>Drag to spin the view and scroll to zoom, then press Save image.</p></li>
 </ol>
 <div class="notes">
 <div><h2>Shortcuts</h2><dl><dt><kbd>R</kbd> or right-click</dt><dd>turn</dd><dt><kbd>T</kbd></dt><dd>tip</dd><dt><kbd>E</kbd></dt><dd>roll</dd><dt><kbd>Delete</kbd></dt><dd>remove the held piece</dd><dt><kbd>Esc</kbd></dt><dd>put a picked-up piece back</dd><dt><kbd>Ctrl / ⌘</kbd> <kbd>Z</kbd> / <kbd>Y</kbd></dt><dd>undo / redo</dd></dl></div>
-<div><h2>Making a how-to</h2><p>Name your first picture <b>step_001</b>, place one piece, then press <b>Save step</b> to download a PNG and matching JSON, then automatically advance the filename. Allow multiple downloads if your browser asks. The <b>Pencil sketch</b> colours suit printed guides.</p></div>
-<div><h2>Share your work</h2><p><b>Save picture</b> exports a PNG. <b>Save project</b> keeps the editable layout as JSON; use <b>Open project</b> to reopen it later or on another computer. Your last layout is saved only in this browser.</p></div>
+<div><h2>Making a how-to</h2><p>Give each illustration a different filename before saving. Use <b>Save image</b> for the PNG and <b>Save project</b> if you want to edit it later. The <b>Pencil sketch</b> colours suit printed guides.</p></div>
+<div><h2>Share your work</h2><p><b>Save image</b> exports a PNG. <b>Save project</b> keeps the editable layout as JSON; use <b>Open project</b> to reopen it later or on another computer. Your last layout is saved only in this browser.</p></div>
 </div>
 </section>
 <script>Pento.init();</script>
@@ -464,26 +464,18 @@ function download(name, blob) {
   a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 60000);
 }
-// After a step export, advance the shared filename: step_001, step_002 ...
-function nextName(name) {
-  const m = /^(.*?)(\d+)$/.exec(name);
-  $('name').value = m ? m[1] + String(+m[2] + 1).padStart(m[2].length, '0') : name + '_002';
-  keep();
-}
 function projectBlob(name) {
   const data = {format:'pento-stack', version:1, name, width:fig.width, depth:fig.depth, pieces:fig.pieces.map(p => ({piece:p.k, cells:p.cells})), presentation:presentation()};
   return new Blob([JSON.stringify(data)], {type:'application/json'});
 }
 let exporting = false;
-async function savePicture(step = false) {
+async function savePicture() {
   if (exporting) return false;
   exporting = true;
-  const rawName = $('name').value, name = fileName();
+  const name = fileName();
   try {
     release();
     render();
-    // Capture project data from the same placed pieces and view as the PNG.
-    const project = step ? projectBlob(name) : null;
     let result;
     try {
       renderer.setPixelRatio(1);
@@ -501,13 +493,7 @@ async function savePicture(step = false) {
     }
     const png = await result;
     download(name + '.png', png);
-    if (project) {
-      download(name + '.json', project);
-      say('Requested ' + name + '.png and .json. Allow multiple downloads if prompted.', name + '.png と .json のダウンロードを開始しました。確認が出たら複数ファイルのダウンロードを許可してください。');
-      if ($('name').value === rawName) nextName(name);
-    } else {
-      say('Downloaded ' + name + '.png', name + '.png をダウンロードしました。');
-    }
+    say('Downloaded ' + name + '.png', name + '.png をダウンロードしました。');
     return true;
   } catch (e) {
     say('Could not save: ' + e.message, '保存できませんでした：' + Pento.error(e));
@@ -516,7 +502,6 @@ async function savePicture(step = false) {
 }
 const fileName = () => $('name').value.trim().replace(/[\\/:*?"<>|]/g, '_') || 'figure';
 $('bPng').onclick = () => savePicture();
-$('bStep').onclick = () => savePicture(true);
 $('bJson').onclick = () => {
   release();
   render();
