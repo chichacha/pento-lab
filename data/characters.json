@@ -9,7 +9,63 @@
     "orientation_count": 1,
     "name_en": "Uncle Center",
     "quote_en": "“I'm right here.”",
-    "story_en": "Uncle Center is always in the middle. Turn him right or left and he looks exactly the same. He insists he's turning every time, but nobody ever notices."
+    "story_en": "Uncle Center is always in the middle. Turn him right or left and he looks exactly the same. He insists he's turning every time, but nobody ever notices.",
+    "color_poster": "#E46D36",
+    "model": "models/X.glb",
+    "design": {
+      "cells": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "face": {
+        "cell": [
+          1,
+          1
+        ],
+        "eyes": "round",
+        "mouth": "smile"
+      },
+      "accessories": [
+        {
+          "id": "mustache",
+          "name_ja": "ひげ",
+          "name_en": "moustache"
+        },
+        {
+          "id": "glasses",
+          "name_ja": "めがね",
+          "name_en": "glasses"
+        }
+      ],
+      "back": {
+        "id": "secretface",
+        "name_ja": "秘密のもうひとつの顔",
+        "name_en": "a secret second face"
+      },
+      "prop": {
+        "id": "mug",
+        "name_ja": "マグカップ",
+        "name_en": "mug"
+      }
+    }
   },
   {
     "shape": "I",
@@ -21,7 +77,63 @@
     "orientation_count": 2,
     "name_en": "Uncle Straight",
     "quote_en": "“Let's go straight ahead.”",
-    "story_en": "Uncle Straight isn't very good at turning corners. Wherever he goes, he heads in a straight line. When a wall gets in his way, he stops to think. It hasn't occurred to him yet that he could lie down sideways."
+    "story_en": "Uncle Straight isn't very good at turning corners. Wherever he goes, he heads in a straight line. When a wall gets in his way, he stops to think. It hasn't occurred to him yet that he could lie down sideways.",
+    "color_poster": "#206E72",
+    "model": "models/I.glb",
+    "design": {
+      "cells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          4
+        ]
+      ],
+      "face": {
+        "cell": [
+          0,
+          0
+        ],
+        "eyes": "round",
+        "mouth": "flat"
+      },
+      "accessories": [
+        {
+          "id": "necktie",
+          "name_ja": "まっすぐなネクタイ",
+          "name_en": "straight necktie"
+        },
+        {
+          "id": "pencil",
+          "name_ja": "えんぴつ",
+          "name_en": "pencil"
+        }
+      ],
+      "back": {
+        "id": "pillow",
+        "name_ja": "「ひとやすみ」の枕",
+        "name_en": "a pillow that says “take a rest”"
+      },
+      "prop": {
+        "id": "sign",
+        "name_ja": "「直進」の標識",
+        "name_en": "straight-ahead sign"
+      }
+    }
   },
   {
     "shape": "T",
@@ -33,7 +145,63 @@
     "orientation_count": 4,
     "name_en": "Auntie Tidy",
     "quote_en": "“Right, everyone, line up!”",
-    "story_en": "Auntie Tidy likes to know where everyone belongs. One to the right, one to the left, one in the middle. A neat arrangement makes her happy. Sometimes she rearranges everyone even when nobody has asked."
+    "story_en": "Auntie Tidy likes to know where everyone belongs. One to the right, one to the left, one in the middle. A neat arrangement makes her happy. Sometimes she rearranges everyone even when nobody has asked.",
+    "color_poster": "#AA2430",
+    "model": "models/T.glb",
+    "design": {
+      "cells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "face": {
+        "cell": [
+          1,
+          0
+        ],
+        "eyes": "determined",
+        "mouth": "open"
+      },
+      "accessories": [
+        {
+          "id": "whistle",
+          "name_ja": "ホイッスル",
+          "name_en": "whistle"
+        },
+        {
+          "id": "clipboard",
+          "name_ja": "チェックリスト",
+          "name_en": "clipboard"
+        }
+      ],
+      "back": {
+        "id": "freeseat",
+        "name_ja": "「今日は自由席」の札",
+        "name_en": "a sign: “Free seating today”"
+      },
+      "prop": {
+        "id": "flag",
+        "name_ja": "集合の旗",
+        "name_en": "rallying flag"
+      }
+    }
   },
   {
     "shape": "U",
@@ -45,7 +213,63 @@
     "orientation_count": 4,
     "name_en": "Auntie Hug",
     "quote_en": "“Come on in!”",
-    "story_en": "Auntie Hug has a little gap in the middle, always ready to welcome someone. There's room for exactly one square, though. It seems a little too snug for Uncle Straight."
+    "story_en": "Auntie Hug has a little gap in the middle, always ready to welcome someone. There's room for exactly one square, though. It seems a little too snug for Uncle Straight.",
+    "color_poster": "#C42631",
+    "model": "models/U.glb",
+    "design": {
+      "cells": [
+        [
+          0,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "face": {
+        "cell": [
+          1,
+          1
+        ],
+        "eyes": "happy",
+        "mouth": "laugh"
+      },
+      "accessories": [
+        {
+          "id": "heart",
+          "name_ja": "ハート",
+          "name_en": "heart"
+        },
+        {
+          "id": "bow",
+          "name_ja": "リボン",
+          "name_en": "bow"
+        }
+      ],
+      "back": {
+        "id": "hugsign",
+        "name_ja": "「ハグ無料」の看板",
+        "name_en": "a “Free hugs” sign"
+      },
+      "prop": {
+        "id": "miniblock",
+        "name_ja": "一マスの小さな友だち",
+        "name_en": "a one-square friend"
+      }
+    }
   },
   {
     "shape": "V",
@@ -57,7 +281,63 @@
     "orientation_count": 4,
     "name_en": "Auntie Corner",
     "quote_en": "“This corner feels just right.”",
-    "story_en": "Auntie Corner loves corners. Whenever she enters a room, the first thing she does is look for one. Once she's found it, she doesn't budge. Even she isn't quite sure why she likes corners so much."
+    "story_en": "Auntie Corner loves corners. Whenever she enters a room, the first thing she does is look for one. Once she's found it, she doesn't budge. Even she isn't quite sure why she likes corners so much.",
+    "color_poster": "#D13832",
+    "model": "models/V.glb",
+    "design": {
+      "cells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "face": {
+        "cell": [
+          0,
+          2
+        ],
+        "eyes": "sleepy",
+        "mouth": "smile"
+      },
+      "accessories": [
+        {
+          "id": "flower",
+          "name_ja": "お花",
+          "name_en": "flower"
+        },
+        {
+          "id": "glasses",
+          "name_ja": "めがね",
+          "name_en": "glasses"
+        }
+      ],
+      "back": {
+        "id": "cape",
+        "name_ja": "赤いマント",
+        "name_en": "a red cape"
+      },
+      "prop": {
+        "id": "cushion",
+        "name_ja": "かどっこ用クッション",
+        "name_en": "corner cushion"
+      }
+    }
   },
   {
     "shape": "W",
@@ -69,7 +349,63 @@
     "orientation_count": 4,
     "name_en": "Auntie Step",
     "quote_en": "“One step at a time.”",
-    "story_en": "Auntie Step moves one step at a time. She's never in a hurry. A step to the right, a step down, then right again. It may look like a detour, but to her it's the straightest route of all."
+    "story_en": "Auntie Step moves one step at a time. She's never in a hurry. A step to the right, a step down, then right again. It may look like a detour, but to her it's the straightest route of all.",
+    "color_poster": "#E04C32",
+    "model": "models/W.glb",
+    "design": {
+      "cells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "face": {
+        "cell": [
+          0,
+          0
+        ],
+        "eyes": "determined",
+        "mouth": "smile"
+      },
+      "accessories": [
+        {
+          "id": "headband",
+          "name_ja": "はちまき",
+          "name_en": "headband"
+        },
+        {
+          "id": "glasses",
+          "name_ja": "めがね",
+          "name_en": "glasses"
+        }
+      ],
+      "back": {
+        "id": "bouquet",
+        "name_ja": "道で見つけた花束",
+        "name_en": "a bouquet from along the way"
+      },
+      "prop": {
+        "id": "steps",
+        "name_ja": "三段の階段",
+        "name_en": "three little steps"
+      }
+    }
   },
   {
     "shape": "Z",
@@ -81,7 +417,63 @@
     "orientation_count": 4,
     "name_en": "Auntie Link",
     "quote_en": "“Let's connect this side to that one.”",
-    "story_en": "Auntie Link is good at bringing distant things together. Give her half a turn and she looks the same. Flip her over and she's a little different. 'Both sides are me,' she says."
+    "story_en": "Auntie Link is good at bringing distant things together. Give her half a turn and she looks the same. Flip her over and she's a little different. 'Both sides are me,' she says.",
+    "color_poster": "#E8BF41",
+    "model": "models/Z.glb",
+    "design": {
+      "cells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "face": {
+        "cell": [
+          1,
+          0
+        ],
+        "eyes": "round",
+        "mouth": "cat"
+      },
+      "accessories": [
+        {
+          "id": "scarf",
+          "name_ja": "マフラー",
+          "name_en": "scarf"
+        },
+        {
+          "id": "flower",
+          "name_ja": "お花",
+          "name_en": "flower"
+        }
+      ],
+      "back": {
+        "id": "zzz",
+        "name_ja": "すやすや「zzz」",
+        "name_en": "a sleepy “zzz”"
+      },
+      "prop": {
+        "id": "yarn",
+        "name_ja": "毛糸玉",
+        "name_en": "ball of yarn"
+      }
+    }
   },
   {
     "shape": "F",
@@ -93,7 +485,63 @@
     "orientation_count": 8,
     "name_en": "Little Fidget",
     "quote_en": "“This way? Oh, perhaps that way!”",
-    "story_en": "Little Fidget finds it hard to sit still. A turn to the right, a turn to the left, a flip, then another think. After trying all eight orientations, sometimes the very first one turns out to be just right."
+    "story_en": "Little Fidget finds it hard to sit still. A turn to the right, a turn to the left, a flip, then another think. After trying all eight orientations, sometimes the very first one turns out to be just right.",
+    "color_poster": "#1290A0",
+    "model": "models/F.glb",
+    "design": {
+      "cells": [
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "face": {
+        "cell": [
+          1,
+          0
+        ],
+        "eyes": "wink",
+        "mouth": "tongue"
+      },
+      "accessories": [
+        {
+          "id": "propeller",
+          "name_ja": "プロペラ帽子",
+          "name_en": "propeller cap"
+        },
+        {
+          "id": "bow",
+          "name_ja": "リボン",
+          "name_en": "bow"
+        }
+      ],
+      "back": {
+        "id": "wings",
+        "name_ja": "ちょうちょの羽",
+        "name_en": "butterfly wings"
+      },
+      "prop": {
+        "id": "signpost",
+        "name_ja": "二方向の道しるべ",
+        "name_en": "two-way signpost"
+      }
+    }
   },
   {
     "shape": "L",
@@ -105,7 +553,63 @@
     "orientation_count": 8,
     "name_en": "Little Reach",
     "quote_en": "“I wonder if I can reach that?”",
-    "story_en": "Little Reach is curious about things far away. Stretch a little farther, just one more square. High or low, there's always something to reach for. Sometimes Little Reach forgets how long that is and gets stuck around a corner."
+    "story_en": "Little Reach is curious about things far away. Stretch a little farther, just one more square. High or low, there's always something to reach for. Sometimes Little Reach forgets how long that is and gets stuck around a corner.",
+    "color_poster": "#3D4F49",
+    "model": "models/L.glb",
+    "design": {
+      "cells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ]
+      ],
+      "face": {
+        "cell": [
+          0,
+          0
+        ],
+        "eyes": "sparkle",
+        "mouth": "o"
+      },
+      "accessories": [
+        {
+          "id": "sprout",
+          "name_ja": "のびる若葉",
+          "name_en": "sprout"
+        },
+        {
+          "id": "bowtie",
+          "name_ja": "蝶ネクタイ",
+          "name_en": "bow tie"
+        }
+      ],
+      "back": {
+        "id": "ladder",
+        "name_ja": "はしご",
+        "name_en": "a ladder"
+      },
+      "prop": {
+        "id": "star",
+        "name_ja": "もう少しで届く星",
+        "name_en": "a star just out of reach"
+      }
+    }
   },
   {
     "shape": "N",
@@ -117,7 +621,63 @@
     "orientation_count": 8,
     "name_en": "Nudge",
     "quote_en": "“A little offset makes things more interesting.”",
-    "story_en": "Nudge likes being slightly out of line with everyone else. A straight row is fine, but shift one square and the view changes. Nudge doesn't think he's out of line at all; he thinks everyone else is."
+    "story_en": "Nudge likes being slightly out of line with everyone else. A straight row is fine, but shift one square and the view changes. Nudge doesn't think he's out of line at all; he thinks everyone else is.",
+    "color_poster": "#5E362E",
+    "model": "models/N.glb",
+    "design": {
+      "cells": [
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          0,
+          3
+        ]
+      ],
+      "face": {
+        "cell": [
+          1,
+          0
+        ],
+        "eyes": "wink",
+        "mouth": "smirk"
+      },
+      "accessories": [
+        {
+          "id": "cap",
+          "name_ja": "野球帽",
+          "name_en": "cap"
+        },
+        {
+          "id": "pencil",
+          "name_ja": "えんぴつ",
+          "name_en": "pencil"
+        }
+      ],
+      "back": {
+        "id": "map",
+        "name_ja": "新しい道の地図",
+        "name_en": "a map with a new path"
+      },
+      "prop": {
+        "id": "stack",
+        "name_ja": "ずれた積み木",
+        "name_en": "off-centre block stack"
+      }
+    }
   },
   {
     "shape": "P",
@@ -129,7 +689,63 @@
     "orientation_count": 8,
     "name_en": "Little Squeeze",
     "quote_en": "“Come a little closer.”",
-    "story_en": "Four of Little Squeeze's squares huddle close together. Only one square pokes out. He thinks he's keeping everyone together, but the identity of that last little square is a secret."
+    "story_en": "Four of Little Squeeze's squares huddle close together. Only one square pokes out. He thinks he's keeping everyone together, but the identity of that last little square is a secret.",
+    "color_poster": "#822D2F",
+    "model": "models/P.glb",
+    "design": {
+      "cells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ]
+      ],
+      "face": {
+        "cell": [
+          0,
+          0
+        ],
+        "eyes": "happy",
+        "mouth": "grin"
+      },
+      "accessories": [
+        {
+          "id": "bowtie",
+          "name_ja": "蝶ネクタイ",
+          "name_en": "bow tie"
+        },
+        {
+          "id": "pencil",
+          "name_ja": "えんぴつ",
+          "name_en": "pencil"
+        }
+      ],
+      "back": {
+        "id": "manyp",
+        "name_ja": "たくさんのP",
+        "name_en": "far too many Ps"
+      },
+      "prop": {
+        "id": "gift",
+        "name_ja": "中身が秘密の箱",
+        "name_en": "mystery gift"
+      }
+    }
   },
   {
     "shape": "Y",
@@ -141,6 +757,62 @@
     "orientation_count": 8,
     "name_en": "Little Detour",
     "quote_en": "“It's more fun to be a bit different.”",
-    "story_en": "Little Detour has four squares in a straight line and one sticking out to the side. He doesn't mind lining up, but when everyone faces the same way, he can't help looking sideways. He calls it taking the scenic route."
+    "story_en": "Little Detour has four squares in a straight line and one sticking out to the side. He doesn't mind lining up, but when everyone faces the same way, he can't help looking sideways. He calls it taking the scenic route.",
+    "color_poster": "#E6943B",
+    "model": "models/Y.glb",
+    "design": {
+      "cells": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ]
+      ],
+      "face": {
+        "cell": [
+          1,
+          0
+        ],
+        "eyes": "sparkle",
+        "mouth": "cat"
+      },
+      "accessories": [
+        {
+          "id": "headphones",
+          "name_ja": "ヘッドホン",
+          "name_en": "headphones"
+        },
+        {
+          "id": "scarf",
+          "name_ja": "マフラー",
+          "name_en": "scarf"
+        }
+      ],
+      "back": {
+        "id": "why",
+        "name_ja": "大きな「？」",
+        "name_en": "a big question mark"
+      },
+      "prop": {
+        "id": "balloon",
+        "name_ja": "風船",
+        "name_en": "balloon"
+      }
+    }
   }
 ]
