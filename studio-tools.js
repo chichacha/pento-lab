@@ -122,15 +122,15 @@ export function studioFiles(say, projectName) {
   return {save, open, refresh:update, setBusy(value) { busy = value; update(); }};
 }
 
-// The cookie is a metaphor: each studio stores its autosaved workspace in
-// localStorage, not in an HTTP cookie. Remove only that studio's own key.
+// Each studio stores its autosaved workspace in localStorage.
+// Sweep only that studio's own key, leaving exported files and preferences alone.
 export function bindWorkspaceReset(storageKey, say, ready = () => true) {
-  const button = document.getElementById('bCookie');
+  const button = document.getElementById('bSweep');
   button.onclick = () => {
     if (!ready()) return;
     const prompt = Pento.t(
-      'Eat the cookie and start over? This clears the saved workspace, including your pieces, project name, steps and style. Your exported files and language preference will not change. Save the project first if you want to keep it.',
-      'クッキーを食べて、最初からやり直しますか？ピース、作品名、手順、スタイルなど、この制作室に記憶された作業内容が消去されます。保存済みのファイルと言語設定は変わりません。残したい場合は先に作品データを保存してください。'
+      'Sweep this workspace and start over? This clears the saved workspace, including your pieces, project name, steps and style. Your exported files and language preference will not change. Save the project first if you want to keep it.',
+      '制作室をお掃除して、最初からやり直しますか？ピース、作品名、手順、スタイルなど、この制作室に記憶された作業内容が消去されます。保存済みのファイルと言語設定は変わりません。残したい場合は先に作品データを保存してください。'
     );
     if (!confirm(prompt)) return;
     try {
@@ -140,6 +140,23 @@ export function bindWorkspaceReset(storageKey, say, ready = () => true) {
       say('Could not reset the workspace: ' + e.message, '作業画面を初期化できませんでした：' + Pento.error(e));
     }
   };
+}
+
+// A consistent hatch/unhatch interaction for the private example collections.
+export function bindExampleEgg(onHatch = () => {}) {
+  const button = document.getElementById('bEgg'), examples = document.getElementById('examples');
+  function toggle() {
+    const hidden = examples.hidden = !examples.hidden;
+    button.setAttribute('aria-expanded', String(!hidden));
+    button.querySelector('span').textContent = hidden ? '🥚' : '🐣';
+    const en = hidden ? 'Hatch the egg' : 'Close examples';
+    const ja = hidden ? 'たまごを割ってみよう' : '作例を閉じる';
+    Pento.set(button, en, ja, 'title');
+    Pento.set(button, en, ja, 'aria-label');
+    if (!hidden) onHatch();
+  }
+  button.onclick = toggle;
+  return toggle;
 }
 
 // Preview uses the same capture function and framing as PNG output, at a smaller

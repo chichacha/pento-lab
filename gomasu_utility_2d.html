@@ -23,7 +23,7 @@
 </header>
 <div id="pool" aria-label="Pieces. Drag one onto the board, or tap to add it."></div>
 <div id="stage" aria-label="2D illustration workspace"><div class="studio-view" role="group" aria-label="Workspace view"><button id="bEditView" type="button" aria-pressed="true">Edit</button><button id="bArtworkView" type="button" aria-pressed="false">Artwork preview</button></div><div id="artworkPreview" class="artwork-preview" hidden><div class="artwork-caption">Artwork preview · Return to Edit to place pieces.</div><div class="artwork-image-wrap"><img id="artworkImage" alt="Artwork as it will be saved" hidden><p id="artworkStatus" role="status">Preparing preview…</p></div></div></div>
-<footer class="figure-footer"><div class="figure-message"><span id="msg" role="status">Drag a piece onto the board.</span><div class="studio-treats"><button id="bEgg" class="egg-button" type="button" aria-label="Hatch the egg" title="Hatch the egg" aria-expanded="false" aria-controls="examples"><span aria-hidden="true">🥚</span></button><button id="bCookie" class="cookie-button" type="button" aria-label="Reset workspace" title="Eat the cookie · Reset workspace"><span aria-hidden="true">🍪</span></button></div></div><div id="examples" aria-label="Example figures" hidden><span class="strip-label">Examples</span></div></footer>
+<footer class="figure-footer"><div class="figure-message"><span id="msg" role="status">Drag a piece onto the board.</span><div class="studio-treats"><button id="bEgg" class="egg-button" type="button" aria-label="Hatch the egg" title="Hatch the egg" aria-expanded="false" aria-controls="examples"><span aria-hidden="true">🥚</span></button><button id="bSweep" class="broom-button" type="button" aria-label="Reset workspace" title="Sweep workspace · Reset to defaults"><span aria-hidden="true">🧹</span></button></div></div><div id="examples" aria-label="Example figures" hidden><span class="strip-label">Examples</span></div></footer>
 </div>
 
 <section id="guide">
@@ -37,7 +37,7 @@
 <div class="notes">
 <div><h2>Shortcuts</h2><dl><dt><kbd>R</kbd> or right-click</dt><dd>rotate</dd><dt><kbd>F</kbd></dt><dd>flip</dd><dt><kbd>Delete</kbd></dt><dd>remove, or drag the piece off the board</dd><dt><kbd>Arrows</kbd></dt><dd>nudge one square</dd><dt><kbd>Ctrl / ⌘</kbd> <kbd>D</kbd></dt><dd>duplicate</dd><dt><kbd>Ctrl / ⌘</kbd> <kbd>Z</kbd> / <kbd>Y</kbd></dt><dd>undo / redo</dd><dt><kbd>Ctrl / ⌘</kbd> <kbd>S</kbd></dt><dd>save image</dd></dl></div>
 <div><h2>Make a sequence</h2><p>Name your project, for example flower. After each move, click Save step to save flower_001.png, flower_002.png and so on. Save image saves the current number without recording a step or advancing it.</p><p>When you finish, click Save project once. The JSON uses your project name and includes the layout, next step number and editable snapshots of the recorded steps.</p><p>Pencil sketch colours suit printed guides.</p></div>
-<div><h2>Share your work</h2><p>To start over completely, click the cookie icon. It forgets this studio's saved workspace, not your saved project files or language preference.</p><p>Choose a save location once to create a folder named after your project. Without a selected location, files go to your browser downloads with the same project-based names.</p><p><b>Save image</b> exports a PNG. <b>Save project</b> keeps the editable layout as JSON; use <b>Open project</b> to reopen it later or on another computer. Your last layout is saved only in this browser.</p></div>
+<div><h2>Share your work</h2><p>To start over completely, click the broom. It clears this studio's saved workspace, not your saved project files or language preference.</p><p>Choose a save location once to create a folder named after your project. Without a selected location, files go to your browser downloads with the same project-based names.</p><p><b>Save image</b> exports a PNG. <b>Save project</b> keeps the editable layout as JSON; use <b>Open project</b> to reopen it later or on another computer. Your last layout is saved only in this browser.</p></div>
 </div>
 </section>
 <script>Pento.init();</script>
@@ -45,7 +45,7 @@
 import * as THREE from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
-import {studioFiles,artworkPreview,projectNaming,bindWorkspaceReset} from './studio-tools.js';
+import {studioFiles,artworkPreview,projectNaming,bindWorkspaceReset,bindExampleEgg} from './studio-tools.js';
 import {MAX_FRAMES,newAnimation,readAnimation,snapshotFrame} from './pento-animation.js';
 
 // Same starting shapes as PentoFigure.html, so saved data means the same thing in both
@@ -605,7 +605,7 @@ $('file').onchange = async e => {
 function syncFileControls() {
   files.setBusy(exporting);
   naming.setBusy(exporting);
-  for (const id of ['bPng','bStep','bJson','bOpen','bDownloads','bCookie']) $(id).disabled = exporting;
+  for (const id of ['bPng','bStep','bJson','bOpen','bDownloads','bSweep']) $(id).disabled = exporting;
   $('bClearSteps').hidden = animation.frames.length === 0;
   $('bClearSteps').disabled = exporting;
 }
@@ -619,14 +619,7 @@ $('bClearSteps').onclick = () => {
 };
 
 /* ---------- secret examples ---------- */
-function toggleExamples() {
-  const hidden = $('examples').hidden = !$('examples').hidden;
-  $('bEgg').setAttribute('aria-expanded', String(!hidden));
-  $('bEgg').querySelector('span').textContent = hidden ? '🥚' : '🐣';
-  Pento.set($('bEgg'), hidden ? 'Hatch the egg' : 'Close examples', hidden ? 'たまごを割ってみよう' : '作例を閉じる', 'title');
-  Pento.set($('bEgg'), hidden ? 'Hatch the egg' : 'Close examples', hidden ? 'たまごを割ってみよう' : '作例を閉じる', 'aria-label');
-}
-$('bEgg').onclick = toggleExamples;
+const toggleExamples = bindExampleEgg();
 function loadExample(name) {
   if (drag || exporting) return;
   const example = EXAMPLES[name];

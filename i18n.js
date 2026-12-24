@@ -5,9 +5,12 @@
 (() => {
   'use strict';
   const dictionary = {
+  "Sweep workspace · Reset to defaults": "お掃除 · 制作室を初期化",
+  "To start over completely, click the broom. It clears this studio's saved workspace, not your saved project files or language preference.": "最初からやり直すときはほうきのアイコンを押します。この制作室に記憶した作業内容を消去しますが、保存済みの作品ファイルと言語設定は変わりません。",
+  "Example sculptures": "立体の作例",
+  "5 × 6 × 2 solution": "5 × 6 × 2 の解",
+  "Load the 5 × 6 × 2 solution": "5 × 6 × 2 の解を読み込む",
   "Reset workspace": "制作室を初期化",
-  "Eat the cookie · Reset workspace": "クッキーを食べる · 制作室を初期化",
-  "To start over completely, click the cookie icon. It forgets this studio's saved workspace, not your saved project files or language preference.": "最初からやり直すときはクッキーのアイコンを押します。この制作室に記憶した作業内容を消去しますが、保存済みの作品ファイルと言語設定は変わりません。",
   "Pieces snap to squares and stay where you place them.": "ピースはマスにぴたっとはまり、置いた場所にとどまります。",
   "Make a sequence": "手順をつくる",
   "Clear recorded steps": "記録した手順を消去",
