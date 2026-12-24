@@ -26,7 +26,7 @@
 </header>
 <div id="pool" aria-label="Pieces"></div>
 <div id="stage" aria-label="3D illustration workspace"><div class="studio-view" role="group" aria-label="Workspace view"><button id="bEditView" type="button" aria-pressed="true">Edit</button><button id="bArtworkView" type="button" aria-pressed="false">Artwork preview</button><button id="bLayersView" type="button" aria-pressed="false" title="Separate the sculpture into top-down floor plans.">Layers</button></div><div id="coordinateGuide" class="coordinate-guide" aria-hidden="true"><div id="guideColumnLine" class="coordinate-line column-line" hidden></div><div id="guideRowLine" class="coordinate-line row-line" hidden></div><div id="guideIntersection" class="coordinate-intersection" hidden></div><div id="coordinateLabels"></div></div><div id="artworkPreview" class="artwork-preview" hidden><div class="artwork-preview-bar"><div id="artworkCaption" class="artwork-caption">Artwork preview · Return to Edit to place pieces.</div><div class="artwork-preview-scale" role="group" aria-label="Preview zoom"><button id="bPreviewFit" type="button" aria-pressed="true" title="Show the whole image in the viewport.">Fit preview</button><button id="bPreviewWidth" type="button" aria-pressed="false" title="Fit the image to the viewport width and scroll vertically.">Fit width</button><button id="bPreviewActual" type="button" aria-pressed="false" title="Show the full-resolution image and scroll to inspect details.">100%</button></div></div><div class="artwork-image-wrap" aria-label="Scrollable artwork preview"><img id="artworkImage" alt="Artwork as it will be saved" hidden><p id="artworkStatus" role="status">Preparing preview…</p></div></div></div>
-<footer class="figure-footer"><div class="figure-message"><span id="msg" role="status">Pick a piece, then click the floor or another piece to stack it.</span> <div class="studio-treats"><span id="count"></span><button id="bEgg" class="egg-button" type="button" aria-label="Hatch the egg" title="Hatch the egg" aria-expanded="false" aria-controls="examples"><span aria-hidden="true">🥚</span></button><button id="bSweep" class="broom-button" type="button" aria-label="Reset workspace" title="Sweep workspace · Reset to defaults"><span aria-hidden="true">🧹</span></button></div></div><div id="examples" aria-label="Example sculptures" hidden><span class="strip-label">Examples</span><button id="bStackExample" class="stack-example" type="button" title="Load the 5 × 6 × 2 solution"><canvas id="stackExampleThumb" width="128" height="58" aria-hidden="true"></canvas><span>5 × 6 × 2 solution</span></button></div></footer>
+<footer class="figure-footer"><div class="figure-message"><span id="msg" role="status">Pick a piece, then click the floor or another piece to stack it.</span> <div class="studio-treats"><span id="count"></span><button id="bEgg" class="egg-button" type="button" aria-label="Hatch the egg" title="Hatch the egg" aria-expanded="false" aria-controls="examples"><span aria-hidden="true">🥚</span></button><button id="bSweep" class="broom-button" type="button" aria-label="Reset workspace" title="Sweep workspace · Reset to defaults"><span aria-hidden="true">🧹</span></button></div></div><div id="examples" aria-label="Example sculptures" hidden><span class="strip-label">Examples</span><button id="bStackExample" class="stack-example" type="button" data-stack-example="5x6x2_Solution" title="Load the 5 × 6 × 2 solution"><canvas width="128" height="58" aria-hidden="true"></canvas><span>5 × 6 × 2 solution</span></button><button id="bStackExample453" class="stack-example" type="button" data-stack-example="4x5x3_Solution" title="Load the 4 × 5 × 3 solution"><canvas width="128" height="58" aria-hidden="true"></canvas><span>4 × 5 × 3 solution</span></button></div></footer>
 </div>
 <section id="guide">
 <div class="guide-head"><h2>How to build a figure</h2><a href="#app">↑ Back to workspace</a></div>
@@ -751,7 +751,11 @@ function projectBlob() {
   const data = {format:'pento-stack', version:1, ...naming.state(), width:fig.width, depth:fig.depth, pieces:fig.pieces.map(p => ({piece:p.k, cells:p.cells})), presentation:presentation()};
   return new Blob([JSON.stringify(data)], {type:'application/json'});
 }
-let exporting = false;
+let exporting = false, openingStackExample = false;
+const stackExampleButtons = [...document.querySelectorAll('[data-stack-example]')];
+function syncExampleControls() {
+  for (const button of stackExampleButtons) button.disabled = exporting || openingStackExample;
+}
 bindWorkspaceReset('pentostack', say, () => !exporting);
 function picture(maxEdge) {
   // Preview a placed sculpture without committing or cancelling a held piece.
@@ -799,7 +803,8 @@ artworkMode = artworkPreview(picture, () => !exporting, {
 function syncFileControls() {
   files.setBusy(exporting);
   naming.setBusy(exporting);
-  for (const id of ['bPng','bStep','bJson','bOpen','bDownloads','bSweep','bStackExample']) $(id).disabled = exporting;
+  for (const id of ['bPng','bStep','bJson','bOpen','bDownloads','bSweep']) $(id).disabled = exporting;
+  syncExampleControls();
 }
 async function savePicture(advance = false) {
   if (exporting) return false;
@@ -869,50 +874,63 @@ $('file').onchange = async e => {
   if (f) try { open(await f.text()); say('Opened.', '開きました。'); } catch (err) { say('Could not open: ' + err.message, '開けませんでした：' + Pento.error(err)); }
 };
 
-/* ---------- secret example ---------- */
-let stackExamplePromise = null;
-function loadStackExample() {
-  if (!stackExamplePromise) {
-    stackExamplePromise = fetch('./data/examples/5x6x2_Solution.json').then(response => {
+/* ---------- secret examples ---------- */
+const stackExamplePromises = new Map();
+function loadStackExample(name) {
+  if (!stackExamplePromises.has(name)) {
+    const promise = fetch('./data/examples/' + encodeURIComponent(name) + '.json').then(response => {
       if (!response.ok) throw new Error('Could not load the example');
       return response.json();
-    }).catch(error => { stackExamplePromise = null; throw error; });
+    }).catch(error => { stackExamplePromises.delete(name); throw error; });
+    stackExamplePromises.set(name,promise);
   }
-  return stackExamplePromise;
+  return stackExamplePromises.get(name);
 }
-// A little two-layer schematic, drawn directly from the saved cell coordinates.
-function drawStackExampleThumb(example) {
-  const canvas = $('stackExampleThumb'), g = canvas.getContext('2d');
+// Each little layer schematic is derived from its own occupied footprint.
+function drawStackExampleThumb(canvas,example) {
+  const g = canvas.getContext('2d');
+  if(!g)return;
   g.clearRect(0, 0, canvas.width, canvas.height);
-  const size = 9, layerWidth = 6 * size, gap = 9;
-  const {pieces} = example;
-  const minX = Math.min(...pieces.flatMap(p => p.cells.map(c => c[0]))),
-    minZ = Math.min(...pieces.flatMap(p => p.cells.map(c => c[2])));
-  const offsetX = Math.floor((canvas.width - 2 * layerWidth - gap) / 2);
-  const offsetY = Math.floor((canvas.height - 5 * size) / 2);
+  const {pieces} = example, cells = pieces.flatMap(p=>p.cells);
+  if(!cells.length)return;
+  const lo = [0,1,2].map(i=>Math.min(...cells.map(c=>c[i])));
+  const hi = [0,1,2].map(i=>Math.max(...cells.map(c=>c[i])));
+  const [width,layers,depth] = hi.map((v,i)=>v-lo[i]+1);
+  const gap=6,pad=4;
+  const size=Math.min((canvas.width-2*pad-(layers-1)*gap)/(width*layers),(canvas.height-2*pad)/depth);
+  if(size<=0)return;
+  const layerWidth=width*size;
+  const offsetX=(canvas.width-layers*layerWidth-(layers-1)*gap)/2;
+  const offsetY=(canvas.height-depth*size)/2;
   for (const p of pieces) {
     g.fillStyle = COLORS[p.piece] || '#dedce5';
     for (const [x,y,z] of p.cells) {
-      g.fillRect(offsetX + y * (layerWidth + gap) + (x - minX) * size, offsetY + (z - minZ) * size, size - .6, size - .6);
+      g.fillRect(offsetX+(y-lo[1])*(layerWidth+gap)+(x-lo[0])*size,offsetY+(z-lo[2])*size,size*.93,size*.93);
     }
   }
 }
-bindExampleEgg(() => { loadStackExample().then(drawStackExampleThumb).catch(() => {}); });
-$('bStackExample').onclick = async () => {
-  if (exporting) return;
-  $('bStackExample').disabled = true;
+bindExampleEgg(() => {
+  for (const button of stackExampleButtons) {
+    loadStackExample(button.dataset.stackExample).then(example=>drawStackExampleThumb(button.querySelector('canvas'),example)).catch(()=>{});
+  }
+});
+for (const button of stackExampleButtons) button.onclick = async () => {
+  if (exporting || openingStackExample) return;
+  openingStackExample=true;
+  syncExampleControls();
   try {
-    const example = await loadStackExample();
+    const example = await loadStackExample(button.dataset.stackExample);
     if (exporting) return;
     if ((fig.pieces.length || hand) && !confirm(Pento.t(
       'Load the example as a new project? Save your current project first if you want to keep its name and layout.',
       '作例を新しい作品として開きますか？現在の作品名と配置を残したい場合は、先に作品データを保存してください。'
     ))) return;
     open(JSON.stringify(example));
-    say('5x6x2_Solution loaded. A finished block, ready to explore.', '5x6x2_Solution を読み込みました。完成した立体をいろいろな角度から眺めてみましょう。');
+    const name=example.projectName||example.name;
+    say(name+' loaded. A finished block, ready to explore.', name+' を読み込みました。完成した立体をいろいろな角度から眺めてみましょう。');
   } catch (e) {
     say('Could not load the example: ' + e.message, '作例を読み込めませんでした：' + Pento.error(e));
-  } finally { $('bStackExample').disabled = exporting; }
+  } finally { openingStackExample=false;syncExampleControls(); }
 };
 
 /* ---------- start ---------- */

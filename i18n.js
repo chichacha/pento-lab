@@ -63,6 +63,8 @@
   "Example sculptures": "立体の作例",
   "5 × 6 × 2 solution": "5 × 6 × 2 の解",
   "Load the 5 × 6 × 2 solution": "5 × 6 × 2 の解を読み込む",
+  "4 × 5 × 3 solution": "4 × 5 × 3 の解",
+  "Load the 4 × 5 × 3 solution": "4 × 5 × 3 の解を読み込む",
   "Reset workspace": "制作室を初期化",
   "Pieces snap to squares and stay where you place them.": "ピースはマスにぴたっとはまり、置いた場所にとどまります。",
   "Make a sequence": "手順をつくる",
