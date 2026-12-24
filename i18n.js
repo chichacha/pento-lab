@@ -5,6 +5,9 @@
 (() => {
   'use strict';
   const dictionary = {
+  "Coordinate guides": "座標ガイド",
+  "C = column, R = row. Direct placement highlights the selected coordinates.": "Cは列、Rは行です。直接配置では選択した座標を強調表示します。",
+  "Drop from above lands on the first obstruction. For an interlocking shape, choose Direct placement and set its column, row and base floor. The C and R guides on the floor show the selected coordinates. Click Place piece when it fits.": "上から落とすと、最初にぶつかる位置で止まります。組み合わせる形の場合は「直接配置」を選び、列、行、基準の層を指定します。床のCとRのガイドで選択中の座標を確認し、配置可能になったら「ピースを配置」を押します。",
   "Placement": "配置方法",
   "Placement mode": "配置方法",
   "Drop from above, or position a piece directly at a chosen floor.": "上から落とすか、選んだ層に直接配置します。",

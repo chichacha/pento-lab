@@ -116,3 +116,14 @@ kbd{font:inherit;font-weight:700;background:#fff;border:1.5px solid var(--ink);b
 #directStatus[data-state=valid]{color:#217651}
 #directStatus[data-state=invalid]{color:#b53c42}
 #directStatus[data-state=idle]{color:#53618b}
+
+/* Camera-projected guides live above the editing canvas, never in its PNG. */
+.coordinate-guide{position:absolute;inset:0;pointer-events:none;z-index:1;overflow:hidden}
+.coordinate-guide[hidden],.coordinate-label[hidden],.coordinate-line[hidden],.coordinate-intersection[hidden]{display:none}
+.coordinate-label{position:absolute;width:26px;height:17px;box-sizing:border-box;display:grid;place-items:center;transform:translate(-50%,-50%);font-size:10px;line-height:1;font-weight:700;font-variant-numeric:tabular-nums;border:1px solid #779393;border-radius:5px;background:#ecf5f3;color:#27655d;box-shadow:0 1px 2px #22356f1a;white-space:nowrap}
+.coordinate-label.row-label{border-color:#baa16d;background:#fff2d6;color:#77551d}
+.coordinate-label.is-active{border-color:#164f49;background:#286e65;color:#fff;z-index:2;box-shadow:0 0 0 2px #fff}
+.coordinate-label.row-label.is-active{border-color:#795218;background:#96681d}
+.coordinate-line{position:absolute;height:0;transform-origin:0 0;border-top:2px dashed #297b70;opacity:.65}
+.coordinate-line.row-line{border-color:#a46d21}
+.coordinate-intersection{position:absolute;width:12px;height:12px;transform:translate(-50%,-50%);border:2px solid #22356f;border-radius:50%;box-shadow:0 0 0 2px #fff;background:#fff9d6}
