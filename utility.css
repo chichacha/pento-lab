@@ -103,7 +103,7 @@ kbd{font:inherit;font-weight:700;background:#fff;border:1.5px solid var(--ink);b
 .image-dimensions output{font-weight:700;font-variant-numeric:tabular-nums;color:var(--ink);white-space:nowrap}
 
 /* The layer selector belongs to the decomposed view, not the 3D editor. */
-#layerSelectWrap[hidden]{display:none}
+#layerSelectWrap[hidden],#layerColumnsWrap[hidden]{display:none}
 #stackHeight{min-width:28px;text-align:center;font-weight:700;font-variant-numeric:tabular-nums;background:var(--paper);border:1.5px solid var(--ink);border-radius:7px;padding:4px 6px}
 .studio-view{max-width:calc(100% - 20px);flex-wrap:wrap}
 @media(max-width:480px){.studio-view{max-width:calc(100% - 14px)}}
@@ -132,3 +132,14 @@ kbd{font:inherit;font-weight:700;background:#fff;border:1.5px solid var(--ink);b
 .coordinate-line{position:absolute;height:0;transform-origin:0 0;border-top:2px dashed #297b70;opacity:.65}
 .coordinate-line.row-line{border-color:#a46d21}
 .coordinate-intersection{position:absolute;width:12px;height:12px;transform:translate(-50%,-50%);border:2px solid #22356f;border-radius:50%;box-shadow:0 0 0 2px #fff;background:#fff9d6}
+
+/* Layer and artwork preview inspection without affecting PNG framing. */
+.artwork-preview-bar{display:flex;align-items:center;justify-content:center;gap:6px 12px;flex-wrap:wrap;min-width:0}
+.artwork-preview-scale{display:flex;align-items:center;gap:3px;padding:2px;border:1px solid var(--ink);border-radius:9px;background:#fff;flex:none}
+.artwork-preview-scale button{border:0;min-height:27px;padding:3px 8px;font-size:.85rem;font-weight:700}
+.artwork-preview-scale button[aria-pressed="true"]{background:var(--mark);box-shadow:inset 0 0 0 1px var(--ink)}
+.artwork-image-wrap.is-actual,.artwork-image-wrap.is-width{display:flex;overflow:auto;align-items:flex-start;justify-content:flex-start;overscroll-behavior:contain;scrollbar-gutter:stable}
+.artwork-image-wrap.is-actual #artworkImage{max-width:none;max-height:none;flex:none;margin:auto}
+.artwork-image-wrap.is-width #artworkImage{width:100%;height:auto;max-width:none;max-height:none;flex:none;margin:auto}
+.artwork-image-wrap.is-actual #artworkStatus,.artwork-image-wrap.is-width #artworkStatus{margin:auto}
+.artwork-image-wrap:focus-visible{outline:3px solid var(--coral);outline-offset:-3px}

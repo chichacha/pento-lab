@@ -19,13 +19,13 @@
   <fieldset><legend>Piece</legend><button id="bTurn" title="R">Turn</button><button id="bTip" title="T">Tip</button><button id="bRoll" title="E">Roll</button><button id="bCancel" title="Delete">Remove</button><button id="bUndo" title="Ctrl+Z">Undo</button><button id="bRedo" title="Ctrl+Y">Redo</button><button id="bClear">Clear</button></fieldset>
   <fieldset class="placement-controls"><legend>Placement</legend><select id="placementMode" aria-label="Placement mode" title="Drop from above, or position a piece directly at a chosen floor."><option value="drop">Drop from above</option><option value="direct">Direct placement</option></select><div id="directControls" class="direct-controls" hidden><label title="Column of the leftmost cube of the held piece.">Column <input id="placeCol" type="number" min="1" max="8" value="1" step="1"></label><label title="Row of the front-to-back footprint anchor.">Row <input id="placeRow" type="number" min="1" max="6" value="1" step="1"></label><label title="Lowest floor occupied by the held piece; 1F touches the floor.">Base floor <input id="placeFloor" type="number" min="1" max="200" value="1" step="1"></label><button id="bPlaceDirect" class="main" type="button" disabled title="Place at the selected coordinates if the cells are free.">Place piece</button><div id="directStatusSlot" class="direct-status-slot"><span id="directStatus" role="status"></span></div></div></fieldset>
   <fieldset><legend>Style</legend><label>Colours <select id="colours"><option value="original">Original</option><option value="poster">Poster</option><option value="sorbet">Sorbet</option><option value="ocean">Ocean</option><option value="forest">Forest</option><option value="neon">Neon</option><option value="pencil">Pencil sketch</option></select></label><label>Background <select id="bg"><option value="white">White</option><option value="paper" selected>Paper</option><option value="night">Night</option><option value="dark">Dark gray</option><option value="none">Transparent</option></select></label><label><input type="checkbox" id="faces" checked> Faces</label><label><input type="checkbox" id="letters" checked> Letters</label><label title="Include the floor in artwork or show the grid in layer plans. The editing guide stays visible in Edit."><input type="checkbox" id="exportFloor" checked> Floor in artwork</label><button id="bResetStyle" type="button" title="Reset appearance without changing your pieces">Reset style</button></fieldset>
-  <fieldset><legend>View</legend><button data-view="0,0.08">Front</button><button data-view="0.7,0.6">Corner</button><button data-view="0,1.5">Top</button><label id="layerSelectWrap" hidden>Layer <select id="layerSelection"><option value="all">All floors</option></select></label></fieldset>
+  <fieldset><legend>View</legend><button data-view="0,0.08">Front</button><button data-view="0.7,0.6">Corner</button><button data-view="0,1.5">Top</button><label id="layerSelectWrap" hidden>Layer <select id="layerSelection"><option value="all">All floors</option></select></label><label id="layerColumnsWrap" hidden title="Choose how many floor plans appear in each row.">Layer columns <select id="layerColumns"><option value="auto">Auto</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option></select></label></fieldset>
   <fieldset class="image-framing"><legend>Image framing</legend><label title="Fit adapts the canvas to the current artwork or layer sheet.">Shape <select id="imageShape"><option value="fit">Fit</option><option value="1">Square</option><option value="0.75">Portrait 3:4</option><option value="1.3333">Wide 4:3</option><option value="0.5625">Portrait 9:16</option><option value="1.7778">Wide 16:9</option></select></label><label title="Pixel count of the longer side of the PNG.">Long edge <input type="number" id="imageEdge" min="256" max="4096" step="1" value="2000"> px</label><label title="Extra space around the artwork.">Margin <input type="number" id="imageMargin" min="0" max="30" step="1" value="6"> %</label><div class="image-dimensions"><span>PNG size</span> <output id="exportDimensions" aria-label="PNG dimensions">—</output></div></fieldset>
   <fieldset><legend>Save</legend><label>Project name <input type="text" id="name" value="sculpture" maxlength="60"></label><label>Step <input type="number" id="stepNumber" value="1" min="1" max="999999" step="1"></label><div class="next-image"><span>Next PNG</span> <output id="nextImage" for="name stepNumber">sculpture_001.png</output></div><button id="bPng" class="main" title="Save the current artwork or layer plan without advancing the step.">Save image</button><button id="bStep" title="Save the current artwork or layer plan, then advance the step.">Save step</button><button id="bJson" title="Save the editable composition as JSON.">Save project</button><button id="bOpen" title="Open a saved JSON project.">Open project</button><div class="save-location"><button id="bFolder" type="button">Choose location</button><button id="bDownloads" type="button" hidden>Use downloads</button><span id="saveDestination" role="status">Browser downloads</span></div></fieldset>
   <input type="file" id="file" accept=".json" hidden>
 </header>
 <div id="pool" aria-label="Pieces"></div>
-<div id="stage" aria-label="3D illustration workspace"><div class="studio-view" role="group" aria-label="Workspace view"><button id="bEditView" type="button" aria-pressed="true">Edit</button><button id="bArtworkView" type="button" aria-pressed="false">Artwork preview</button><button id="bLayersView" type="button" aria-pressed="false" title="Separate the sculpture into top-down floor plans.">Layers</button></div><div id="coordinateGuide" class="coordinate-guide" aria-hidden="true"><div id="guideColumnLine" class="coordinate-line column-line" hidden></div><div id="guideRowLine" class="coordinate-line row-line" hidden></div><div id="guideIntersection" class="coordinate-intersection" hidden></div><div id="coordinateLabels"></div></div><div id="artworkPreview" class="artwork-preview" hidden><div id="artworkCaption" class="artwork-caption">Artwork preview · Return to Edit to place pieces.</div><div class="artwork-image-wrap"><img id="artworkImage" alt="Artwork as it will be saved" hidden><p id="artworkStatus" role="status">Preparing preview…</p></div></div></div>
+<div id="stage" aria-label="3D illustration workspace"><div class="studio-view" role="group" aria-label="Workspace view"><button id="bEditView" type="button" aria-pressed="true">Edit</button><button id="bArtworkView" type="button" aria-pressed="false">Artwork preview</button><button id="bLayersView" type="button" aria-pressed="false" title="Separate the sculpture into top-down floor plans.">Layers</button></div><div id="coordinateGuide" class="coordinate-guide" aria-hidden="true"><div id="guideColumnLine" class="coordinate-line column-line" hidden></div><div id="guideRowLine" class="coordinate-line row-line" hidden></div><div id="guideIntersection" class="coordinate-intersection" hidden></div><div id="coordinateLabels"></div></div><div id="artworkPreview" class="artwork-preview" hidden><div class="artwork-preview-bar"><div id="artworkCaption" class="artwork-caption">Artwork preview · Return to Edit to place pieces.</div><div class="artwork-preview-scale" role="group" aria-label="Preview zoom"><button id="bPreviewFit" type="button" aria-pressed="true" title="Show the whole image in the viewport.">Fit preview</button><button id="bPreviewWidth" type="button" aria-pressed="false" title="Fit the image to the viewport width and scroll vertically.">Fit width</button><button id="bPreviewActual" type="button" aria-pressed="false" title="Show the full-resolution image and scroll to inspect details.">100%</button></div></div><div class="artwork-image-wrap" aria-label="Scrollable artwork preview"><img id="artworkImage" alt="Artwork as it will be saved" hidden><p id="artworkStatus" role="status">Preparing preview…</p></div></div></div>
 <footer class="figure-footer"><div class="figure-message"><span id="msg" role="status">Pick a piece, then click the floor or another piece to stack it.</span> <div class="studio-treats"><span id="count"></span><button id="bEgg" class="egg-button" type="button" aria-label="Hatch the egg" title="Hatch the egg" aria-expanded="false" aria-controls="examples"><span aria-hidden="true">🥚</span></button><button id="bSweep" class="broom-button" type="button" aria-label="Reset workspace" title="Sweep workspace · Reset to defaults"><span aria-hidden="true">🧹</span></button></div></div><div id="examples" aria-label="Example sculptures" hidden><span class="strip-label">Examples</span><button id="bStackExample" class="stack-example" type="button" title="Load the 5 × 6 × 2 solution"><canvas id="stackExampleThumb" width="128" height="58" aria-hidden="true"></canvas><span>5 × 6 × 2 solution</span></button></div></footer>
 </div>
 <section id="guide">
@@ -39,7 +39,7 @@
 <div class="notes">
 <div><h2>Shortcuts</h2><dl><dt><kbd>R</kbd> or right-click</dt><dd>turn</dd><dt><kbd>T</kbd></dt><dd>tip</dd><dt><kbd>E</kbd></dt><dd>roll</dd><dt><kbd>Delete</kbd></dt><dd>remove the held piece</dd><dt><kbd>Esc</kbd></dt><dd>put a picked-up piece back</dd><dt><kbd>Ctrl / ⌘</kbd> <kbd>Z</kbd> / <kbd>Y</kbd></dt><dd>undo / redo</dd></dl><p>In Direct placement, use the arrow keys to move horizontally, Page Up or Page Down for the base floor, and Enter to place.</p></div>
 <div><h2>Making a how-to</h2><p>Name your project, for example tower. After each move, click Save step to save tower_001.png, tower_002.png and so on. Save image saves the current number without advancing it.</p><p>When the sequence is finished, click Save project once. The editable JSON uses the same project name and remembers the next step number.</p><p>Pencil sketch colours suit printed guides.</p></div>
-<div><h2>Share your work</h2><p>Choose Layers to see the sculpture as separate top-down floor plans, from 1F upwards. Select all floors or one floor. Save image or Save step exports the current view as a PNG.</p><p>The floor width and depth guide placement; the height grows as you stack pieces. Switch off Floor in artwork to crop around just the sculpture.</p><p>To start over completely, click the broom. It clears this studio's saved workspace, not your saved project files or language preference.</p><p>Choose a save location once to create a folder named after your project. Without a selected location, files go to your browser downloads with the same project-based names.</p><p><b>Save image</b> exports a PNG. <b>Save project</b> keeps the editable layout as JSON; use <b>Open project</b> to reopen it later or on another computer. Your last layout is saved only in this browser.</p></div>
+<div><h2>Share your work</h2><p>Choose Layers to see separate top-down floor plans. Select all floors or an individual floor, then choose the number of columns for the entire sheet. Turn off Floor in artwork to crop the layers to their shared footprint. Fit preview shows the whole image, Fit width fills the viewport width, and 100% displays the full-resolution image. Scroll to inspect details. Save image or Save step exports the current view as a PNG.</p><p>The floor width and depth guide placement; the height grows as you stack pieces. Switch off Floor in artwork to crop around just the sculpture.</p><p>To start over completely, click the broom. It clears this studio's saved workspace, not your saved project files or language preference.</p><p>Choose a save location once to create a folder named after your project. Without a selected location, files go to your browser downloads with the same project-based names.</p><p><b>Save image</b> exports a PNG. <b>Save project</b> keeps the editable layout as JSON; use <b>Open project</b> to reopen it later or on another computer. Your last layout is saved only in this browser.</p></div>
 </div>
 </section>
 <script>Pento.init();</script>
@@ -49,7 +49,7 @@ import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
 import {studioFiles,artworkPreview,projectNaming,bindWorkspaceReset,bindExampleEgg} from './studio-tools.js';
 import {framingSettings,fitArtwork,previewDimensions} from './pento-framing.js';
-import {stackHeight,layerPlan,paintLayerSheet} from './pento-layers.js';
+import {stackHeight,layerColumns,layerPlan,paintLayerSheet} from './pento-layers.js';
 import {MAX_STACK_HEIGHT,pieceAnchor,cellsFit,anchorForColumn,directPlacement,dropFromAbove} from './pento-placement.js';
 
 const SHAPES = {
@@ -306,12 +306,14 @@ function figureForArtwork() {
   return hand?.from ? JSON.parse(before) : fig;
 }
 function currentLayerPlan() {
-  return layerPlan(figureForArtwork(),$('layerSelection').value,currentFraming());
+  return layerPlan(figureForArtwork(),$('layerSelection').value,currentFraming(),{
+    floor:$('exportFloor').checked,columns:$('layerColumns').value
+  });
 }
 function syncLayerControls() {
   const height=stackHeight(figureForArtwork()), count=Math.max(1,height);
   $('stackHeight').textContent=String(height);
-  if(count===layerOptionCount)return;
+  if(count===layerOptionCount){syncLayerColumnVisibility();return;}
   const select=$('layerSelection'), selected=select.value;
   // Keep the translated static “All floors” option; numbered floors are universal.
   while(select.options.length>1)select.remove(1);
@@ -321,6 +323,10 @@ function syncLayerControls() {
   }
   select.value=Number(selected)>=1&&Number(selected)<=count?selected:'all';
   layerOptionCount=count;
+  syncLayerColumnVisibility();
+}
+function syncLayerColumnVisibility() {
+  $('layerColumnsWrap').hidden=artworkMode?.mode()!=='layers'||$('layerSelection').value!=='all';
 }
 function scheduleExportDimensions() {
   clearTimeout(dimensionTimer);
@@ -501,12 +507,13 @@ function thumbnails() {
 // Save illustration choices separately from the cell placement format.
 function presentation() {
   const settings = {colours:$('colours').value, bg:$('bg').value, faces:$('faces').checked, letters:$('letters').checked};
-  Object.assign(settings, {yaw, pitch, zoom, floor:$('exportFloor').checked}, currentFraming());
+  Object.assign(settings, {yaw, pitch, zoom, floor:$('exportFloor').checked, layerColumns:layerColumns($('layerColumns').value)}, currentFraming());
   return settings;
 }
 function restorePresentation(settings) {
   $('exportFloor').checked = typeof settings?.floor === 'boolean' ? settings.floor : true;
   restoreFraming(settings);
+  $('layerColumns').value=layerColumns(settings?.layerColumns);
   if (!settings || typeof settings !== 'object') return;
   if (settings.colours === 'original' || Object.hasOwn(PALETTES, settings.colours)) $('colours').value = settings.colours;
   if (Object.hasOwn(BG, settings.bg)) $('bg').value = settings.bg;
@@ -721,7 +728,8 @@ function showFramingPreview() {
 }
 $('coordinateGuides').onchange = () => updateCoordinateGuide();
 $('exportFloor').onchange = () => { keep(); scheduleExportDimensions(); showFramingPreview(); };
-$('layerSelection').onchange = () => { scheduleExportDimensions(); artworkMode.refresh(); };
+$('layerSelection').onchange = () => { syncLayerColumnVisibility(); scheduleExportDimensions(); artworkMode.refresh(); };
+$('layerColumns').onchange = () => { keep(); scheduleExportDimensions(); artworkMode.refresh(); };
 for (const id of ['imageShape','imageEdge','imageMargin']) $(id).onchange = () => {
   restoreFraming(currentFraming());
   keep();

@@ -165,13 +165,36 @@ export function artworkPreview(capture, ready = () => true, options = {}) {
   const $ = id => document.getElementById(id);
   const panel = $('artworkPreview'), image = $('artworkImage'), status = $('artworkStatus');
   const editor = $('bEditView'), artwork = $('bArtworkView'), layerButton = $('bLayersView'), caption = $('artworkCaption');
-  let mode = 'edit', queued = false, capturing = false, revision = 0, url = null;
+  const fitButton = $('bPreviewFit'), widthButton = $('bPreviewWidth'), actualButton = $('bPreviewActual'), imageWrap = image.closest('.artwork-image-wrap');
+  let mode = 'edit', scale = 'fit', queued = false, capturing = false, revision = 0, url = null;
   const active = () => mode !== 'edit';
   function clearImage() {
     image.removeAttribute('src');
     image.hidden = true;
     if (url) URL.revokeObjectURL(url);
     url = null;
+  }
+  function syncScale() {
+    fitButton?.setAttribute('aria-pressed', String(scale === 'fit'));
+    widthButton?.setAttribute('aria-pressed', String(scale === 'width'));
+    actualButton?.setAttribute('aria-pressed', String(scale === 'actual'));
+    imageWrap.classList.toggle('is-actual',scale === 'actual');
+    imageWrap.classList.toggle('is-width',scale === 'width');
+    imageWrap.tabIndex = scale === 'fit' ? -1 : 0;
+    imageWrap.scrollTop = imageWrap.scrollLeft = 0;
+  }
+  function preparePreview() {
+    status.hidden = false;
+    Pento.set(status, 'Preparing preview…', 'プレビューを準備中…');
+  }
+  function setScale(next) {
+    if (scale === next || !active()) return;
+    scale = next;
+    revision++;
+    syncScale();
+    clearImage();
+    preparePreview();
+    refresh();
   }
   function setMode(next) {
     if (next === 'layers' && !options.layers) return;
@@ -184,14 +207,17 @@ export function artworkPreview(capture, ready = () => true, options = {}) {
     layerButton?.setAttribute('aria-pressed', String(mode === 'layers'));
     const canvas = $('stage').querySelector('canvas');
     if (canvas) { canvas.style.visibility = active() ? 'hidden' : ''; canvas.inert = active(); }
-    if (changed || !active()) clearImage();
+    if (changed || !active()) {
+      clearImage();
+      scale = 'fit';
+      syncScale();
+    }
     if (caption) {
       if (mode === 'layers') Pento.set(caption, 'Layers · Top-down floor plans from bottom to top.', '各層の平面図 · 下の段から順に表示します。');
       else Pento.set(caption, 'Artwork preview · Return to Edit to place pieces.', '作品プレビュー · ピースの配置は「編集」に戻って行います。');
     }
     if (active()) {
-      status.hidden = false;
-      Pento.set(status, 'Preparing preview…', 'プレビューを準備中…');
+      preparePreview();
       refresh();
     }
     options.onModeChange?.(mode);
@@ -206,7 +232,9 @@ export function artworkPreview(capture, ready = () => true, options = {}) {
       try {
         // Suppress refresh calls made by the capture's own editor restoration.
         capturing = true;
-        const pending = (mode === 'layers' ? options.layers : capture)(1000);
+        // Fit needs only a thumbnail; detail previews render the same
+        // dimensions as Save image, without changing any export settings.
+        const pending = (mode === 'layers' ? options.layers : capture)(scale === 'fit' ? 1000 : undefined);
         capturing = false;
         const blob = await pending;
         if (!active() || rev !== revision) return;
@@ -225,6 +253,9 @@ export function artworkPreview(capture, ready = () => true, options = {}) {
       } finally { capturing = false; }
     });
   }
+  if (fitButton) fitButton.onclick = () => setScale('fit');
+  if (widthButton) widthButton.onclick = () => setScale('width');
+  if (actualButton) actualButton.onclick = () => setScale('actual');
   editor.onclick = () => setMode('edit');
   artwork.onclick = () => setMode('artwork');
   if (layerButton && options.layers) layerButton.onclick = () => setMode('layers');

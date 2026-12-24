@@ -8,7 +8,12 @@ export function stackHeight(fig) {
   for (const p of fig.pieces) for (const c of p.cells) height=Math.max(height,c[1]+1);
   return height;
 }
-export function layerPlan(fig, selection='all', framing={}) {
+// Manual column counts are portable presentation settings, not puzzle geometry.
+export function layerColumns(value) {
+  const count=Number(value);
+  return Number.isInteger(count)&&count>=1&&count<=6?String(count):'auto';
+}
+export function layerPlan(fig, selection='all', framing={}, options={}) {
   const {shape,edge,margin}=framingSettings(framing), height=stackHeight(fig);
   const n=Math.max(1,height), chosen=Number(selection);
   const all=selection==='all'||!Number.isInteger(chosen)||chosen<1||chosen>n;
@@ -17,22 +22,39 @@ export function layerPlan(fig, selection='all', framing={}) {
   for(const [index,p] of fig.pieces.entries()) for(const [x,y,z] of p.cells) {
     layers.get(y+1)?.cells.push({x,z,k:p.k,index});
   }
-  const labelHeight=.9, gap=1.15, panelW=fig.width,panelH=fig.depth+labelHeight;
-  // Fit uses a compact landscape grid; fixed aspect ratios choose a grid
-  // arrangement with minimal unused space and preserve reading order.
-  const preferred=shape==='fit'?1.5:Number(shape);
-  let columns=1,rows=floors.length,best=Infinity;
-  for(let cols=1;cols<=floors.length;cols++){
-    const r=Math.ceil(floors.length/cols);
-    const w=cols*panelW+(cols-1)*gap,h=r*panelH+(r-1)*gap;
-    const score=Math.abs(Math.log((w/h)/preferred)) + .18*(cols*r-floors.length)/floors.length;
-    if(score<best){best=score;columns=cols;rows=r;}
+  // When the floor is hidden, crop all diagrams to the SAME footprint.
+  // Using the whole sculpture (rather than the individual floor) preserves
+  // horizontal alignment and scale, including when exporting just one floor.
+  let minX=0,minZ=0,boardWidth=fig.width,boardDepth=fig.depth;
+  const cells=fig.pieces.flatMap(p=>p.cells);
+  if(options.floor===false&&cells.length){
+    minX=Math.min(...cells.map(c=>c[0]));minZ=Math.min(...cells.map(c=>c[2]));
+    boardWidth=Math.max(...cells.map(c=>c[0]))-minX+1;
+    boardDepth=Math.max(...cells.map(c=>c[2]))-minZ+1;
   }
+  const labelHeight=.9,gap=.8,panelW=boardWidth,panelH=boardDepth+labelHeight;
+  const explicit=layerColumns(options.columns);
+  let columns=1;
+  if(explicit!=='auto')columns=Math.min(floors.length,Number(explicit));
+  else if(shape==='fit'&&floors.length<=4)columns=floors.length;
+  else {
+    // Auto Fit starts with a compact landscape sheet; explicit image
+    // shapes instead favor arrangements that fill that shape efficiently.
+    const preferred=shape==='fit'?1.5:Number(shape);
+    let best=Infinity;
+    for(let cols=1;cols<=floors.length;cols++){
+      const r=Math.ceil(floors.length/cols);
+      const w=cols*panelW+(cols-1)*gap,h=r*panelH+(r-1)*gap;
+      const score=Math.abs(Math.log((w/h)/preferred)) + .5*(cols*r-floors.length)/floors.length;
+      if(score<best){best=score;columns=cols;}
+    }
+  }
+  const rows=Math.ceil(floors.length/columns);
   const contentW=columns*panelW+(columns-1)*gap,contentH=rows*panelH+(rows-1)*gap;
   const pad=1+2*Math.max(.005,margin/100);
   const ratio=shape==='fit'?contentW/contentH:Number(shape);
   const {width,height:pixelHeight}=rasterDimensions(ratio,edge);
-  return {width,height:pixelHeight,stackHeight:height,boardWidth:fig.width,boardDepth:fig.depth,
+  return {width,height:pixelHeight,stackHeight:height,boardWidth,boardDepth,minX,minZ,
     columns,rows,contentW,contentH,pad,labelHeight,gap,layers:[...layers.values()]};
 }
 function contrast(hex) {
@@ -64,7 +86,7 @@ export function paintLayerSheet(canvas,plan,style,maxEdge) {
     }
     const occupied=new Map(layer.cells.map(c=>[c.x+','+c.z,c]));
     for(const cell of layer.cells){
-      const x=x0+cell.x,z=yGrid+cell.z,fill=style.colors[cell.k]||'#b8b3c5';
+      const x=x0+cell.x-plan.minX,z=yGrid+cell.z-plan.minZ,fill=style.colors[cell.k]||'#b8b3c5';
       ctx.fillStyle=fill;
       ctx.fillRect(x+.035,z+.035,.93,.93);
       // Outline piece boundaries, including between duplicate colours.

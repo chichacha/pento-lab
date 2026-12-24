@@ -5,6 +5,17 @@
 (() => {
   'use strict';
   const dictionary = {
+  "Layer columns": "層の列数",
+  "Choose how many floor plans appear in each row.": "1行に並べる層の数を選びます。",
+  "Auto": "自動",
+  "Preview zoom": "プレビューの倍率",
+  "Fit preview": "全体表示",
+  "Fit width": "幅に合わせる",
+  "Fit the image to the viewport width and scroll vertically.": "表示領域の横幅に合わせ、縦にスクロールして確認します。",
+  "Show the whole image in the viewport.": "画像全体が見えるように表示します。",
+  "Show the full-resolution image and scroll to inspect details.": "原寸で表示し、スクロールして細部を確認できます。",
+  "Scrollable artwork preview": "スクロール可能な作品プレビュー",
+  "Choose Layers to see separate top-down floor plans. Select all floors or an individual floor, then choose the number of columns for the entire sheet. Turn off Floor in artwork to crop the layers to their shared footprint. Fit preview shows the whole image, Fit width fills the viewport width, and 100% displays the full-resolution image. Scroll to inspect details. Save image or Save step exports the current view as a PNG.": "「層ごとの表示」で各層の平面図を確認できます。すべての層または1つの層を選び、全層表示では列数も設定できます。「作品に床を表示」をオフにすると、全層共通のピースの範囲に合わせて余白を切り取ります。「全体表示」で画像全体を確認し、「幅に合わせる」で横幅に合わせて表示、100%で原寸表示します。スクロールして細部を確認できます。「画像を保存」や「手順を保存」で現在の表示をPNGに書き出します。",
   "Coordinate guides": "座標ガイド",
   "C = column, R = row. Direct placement highlights the selected coordinates.": "Cは列、Rは行です。直接配置では選択した座標を強調表示します。",
   "Drop from above lands on the first obstruction. For an interlocking shape, choose Direct placement and set its column, row and base floor. The C and R guides on the floor show the selected coordinates. Click Place piece when it fits.": "上から落とすと、最初にぶつかる位置で止まります。組み合わせる形の場合は「直接配置」を選び、列、行、基準の層を指定します。床のCとRのガイドで選択中の座標を確認し、配置可能になったら「ピースを配置」を押します。",
