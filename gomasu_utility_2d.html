@@ -45,7 +45,7 @@
 import * as THREE from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
-import {studioFiles,artworkPreview,projectNaming,bindWorkspaceReset,bindExampleEgg} from './studio-tools.js';
+import {studioFiles,artworkPreview,projectNaming,bindWorkspaceReset,bindExampleEgg,appendPieceTile,syncPieceTray} from './studio-tools.js';
 import {MAX_FRAMES,newAnimation,readAnimation,snapshotFrame} from './pento-animation.js';
 
 // Same starting shapes as PentoFigure.html, so saved data means the same thing in both
@@ -226,6 +226,8 @@ function render() {                          // rebuild the scene from the data
   for (const id of ['bRot','bFlip','bDup','bDel']) $(id).disabled = !sel;
   $('bUndo').disabled = !undo.length;
   $('bRedo').disabled = !redo.length;
+  // A fresh drag has not been placed yet; existing pieces count even while moved.
+  syncPieceTray($('pool'),drag?.fresh?fig.pieces.filter(p=>p!==drag.p):fig.pieces,{action:'add',held:drag?.p?.k});
   draw();
 }
 
@@ -290,22 +292,18 @@ function thumbnails() {
     renderer.render(scene, camera);
     const img = new Image();
     img.src = renderer.domElement.toDataURL();
-    img.alt = img.title = k;
-    img.draggable = false;
-    img.tabIndex = 0;
-    img.setAttribute('role', 'button');
-    Pento.set(img, 'Add ' + k + ' piece', k + ' のピースを追加', 'aria-label');
-    img.onkeydown = e => {
-      if (!['Enter',' '].includes(e.key) || drag) return;
-      e.preventDefault();
+    const tile=appendPieceTile($('pool'),img,k);
+    // Keyboard/screen-reader activation uses a native button click.
+    // Pointer activation already adds via the drag or tap handlers.
+    tile.onclick = e => {
+      if (e.detail !== 0 || drag) return;
       const p = {k, rot:0, flip:false, x:0, y:0};
       addAnywhere(p);
       fig.pieces.push(p);
       sel = p;
       commit();
     };
-    img.onpointerdown = e => { if (e.button === 0 && !drag) begin({k, rot:0, flip:false, x:0, y:0}, e, true); };
-    $('pool').append(img);
+    tile.onpointerdown = e => { if (e.button === 0 && !drag) begin({k, rot:0, flip:false, x:0, y:0}, e, true); };
     scene.remove(g);
   }
   [pieces.visible, board.visible] = shown;

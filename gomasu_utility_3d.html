@@ -15,7 +15,7 @@
 <div id="app">
 <header>
   <div class="title"><div class="title-copy"><h1>PentoStack</h1><p>3D illustration</p></div><nav aria-label="Explore Pento Lab"><a href="index.html">← Pento Lab</a><a href="gomasu_utility_2d.html">PentoFigure</a><a class="guide-link" href="#guide">How to use</a><div data-language-switch></div></nav></div>
-  <fieldset><legend>Floor</legend><label>Width <input type="number" id="width" min="3" max="16" value="8"></label><label>Depth <input type="number" id="depth" min="3" max="16" value="6"></label><label title="Height is calculated from the stacked pieces.">Height <output id="stackHeight" aria-label="Stack height">0</output></label><label title="C = column, R = row. Direct placement highlights the selected coordinates."><input id="coordinateGuides" type="checkbox" checked> Coordinate guides</label></fieldset>
+  <fieldset><legend>Floor</legend><label>Width <input type="number" id="width" min="1" max="16" value="8"></label><label>Depth <input type="number" id="depth" min="1" max="16" value="6"></label><label title="Height is calculated from the stacked pieces.">Height <output id="stackHeight" aria-label="Stack height">0</output></label><label title="C = column, R = row. Direct placement highlights the selected coordinates."><input id="coordinateGuides" type="checkbox" checked> Coordinate guides</label></fieldset>
   <fieldset><legend>Piece</legend><button id="bTurn" title="R">Turn</button><button id="bTip" title="T">Tip</button><button id="bRoll" title="E">Roll</button><button id="bCancel" title="Delete">Remove</button><button id="bUndo" title="Ctrl+Z">Undo</button><button id="bRedo" title="Ctrl+Y">Redo</button><button id="bClear">Clear</button></fieldset>
   <fieldset class="placement-controls"><legend>Placement</legend><select id="placementMode" aria-label="Placement mode" title="Drop from above, or position a piece directly at a chosen floor."><option value="drop">Drop from above</option><option value="direct">Direct placement</option></select><div id="directControls" class="direct-controls" hidden><label title="Column of the leftmost cube of the held piece.">Column <input id="placeCol" type="number" min="1" max="8" value="1" step="1"></label><label title="Row of the front-to-back footprint anchor.">Row <input id="placeRow" type="number" min="1" max="6" value="1" step="1"></label><label title="Lowest floor occupied by the held piece; 1F touches the floor.">Base floor <input id="placeFloor" type="number" min="1" max="200" value="1" step="1"></label><button id="bPlaceDirect" class="main" type="button" disabled title="Place at the selected coordinates if the cells are free.">Place piece</button><div id="directStatusSlot" class="direct-status-slot"><span id="directStatus" role="status"></span></div></div></fieldset>
   <fieldset><legend>Style</legend><label>Colours <select id="colours"><option value="original">Original</option><option value="poster">Poster</option><option value="sorbet">Sorbet</option><option value="ocean">Ocean</option><option value="forest">Forest</option><option value="neon">Neon</option><option value="pencil">Pencil sketch</option></select></label><label>Background <select id="bg"><option value="white">White</option><option value="paper" selected>Paper</option><option value="night">Night</option><option value="dark">Dark gray</option><option value="none">Transparent</option></select></label><label><input type="checkbox" id="faces" checked> Faces</label><label><input type="checkbox" id="letters" checked> Letters</label><label title="Include the floor in artwork or show the grid in layer plans. The editing guide stays visible in Edit."><input type="checkbox" id="exportFloor" checked> Floor in artwork</label><button id="bResetStyle" type="button" title="Reset appearance without changing your pieces">Reset style</button></fieldset>
@@ -47,7 +47,7 @@
 import * as THREE from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
-import {studioFiles,artworkPreview,projectNaming,bindWorkspaceReset,bindExampleEgg} from './studio-tools.js';
+import {studioFiles,artworkPreview,projectNaming,bindWorkspaceReset,bindExampleEgg,appendPieceTile,syncPieceTray} from './studio-tools.js';
 import {framingSettings,fitArtwork,previewDimensions} from './pento-framing.js';
 import {stackHeight,layerColumns,layerPlan,paintLayerSheet} from './pento-layers.js';
 import {MAX_STACK_HEIGHT,pieceAnchor,cellsFit,anchorForColumn,directPlacement,dropFromAbove} from './pento-placement.js';
@@ -417,7 +417,8 @@ function render() {
   }
   syncPlacementControls(candidate);
   $('stage').style.background = BG[$('bg').value] ?? 'repeating-conic-gradient(#ddd 0 25%,#fff 0 50%) 0/24px 24px';
-  for (const img of $('pool').children) img.classList.toggle('held', img.title === hand?.k);
+  // An existing piece remains in use while picked up; a fresh one counts on placement.
+  syncPieceTray($('pool'),hand?.from?[...fig.pieces,hand]:fig.pieces,{action:'pick',held:hand?.k});
   for (const id of ['bTurn', 'bTip', 'bRoll', 'bCancel']) $(id).disabled = !hand;
   $('bUndo').disabled = !undo.length;
   $('bRedo').disabled = !redo.length;
@@ -487,16 +488,8 @@ function thumbnails() {
     renderer.render(scene, camera);
     const img = new Image();
     img.src = renderer.domElement.toDataURL();
-    img.alt = img.title = k;
-    img.tabIndex = 0;
-    img.draggable = false;
-    img.setAttribute('role', 'button');
-    Pento.set(img, 'Pick ' + k + ' piece', k + ' のピースを選ぶ', 'aria-label');
-    img.onclick = () => take(k);
-    img.onkeydown = e => {
-      if (['Enter',' '].includes(e.key)) { e.preventDefault(); take(k); }
-    };
-    $('pool').append(img);
+    const tile=appendPieceTile($('pool'),img,k);
+    tile.onclick = () => take(k);
     scene.remove(g);
   }
   [yaw, pitch] = keepView;
@@ -714,7 +707,7 @@ for (const b of document.querySelectorAll('[data-view]')) b.onclick = () => {
 for (const id of ['width', 'depth']) $(id).onchange = () => {
   release();
   const v = Math.round(+$(id).value), i = id === 'width' ? 0 : 2;
-  const needed = Math.max(3, ...fig.pieces.flatMap(p => p.cells.map(c => c[i] + 1)));
+  const needed = Math.max(1, ...fig.pieces.flatMap(p => p.cells.map(c => c[i] + 1)));
   if (v >= 1) fig[id] = Math.max(needed, Math.min(16, v));   // never cut off a placed piece
   $(id).value = fig[id];
   commit();
@@ -847,7 +840,7 @@ $('bJson').onclick = async () => {
 function open(text) {
   const d = JSON.parse(text);
   if (d.format !== 'pento-stack' || !Array.isArray(d.pieces)) throw new Error('not a PentoStack file');
-  const size = n => Number.isInteger(n) && n >= 3 && n <= 16;
+  const size = n => Number.isInteger(n) && n >= 1 && n <= 16;
   if (!size(d.width) || !size(d.depth)) throw new Error('the floor size is wrong');
   const next = {width:d.width, depth:d.depth, pieces:[]}, used = new Set();
   for (const p of d.pieces) {

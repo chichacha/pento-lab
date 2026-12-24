@@ -1,6 +1,38 @@
-// Shared file destination and artwork preview for the two Pento studios.
+// Shared file destination, piece tray and artwork preview for the two Pento studios.
 // The directory handle is intentionally kept in this tab; no access is retained.
 // A project owns one portable filename stem and a separate image sequence counter.
+// A single keyboard-accessible tile contains its thumbnail and usage sign.
+// Counts are supplied by the composition, not stored separately in the project.
+export function appendPieceTile(pool,img,k) {
+  const tile=document.createElement('button'), label=document.createElement('span');
+  tile.type='button';
+  tile.className='piece-tile';
+  tile.dataset.piece=k;
+  tile.dataset.count='0';
+  img.alt='';
+  img.draggable=false;
+  label.className='piece-count';
+  label.textContent=k+' × 0';
+  label.setAttribute('aria-hidden','true');
+  tile.append(img,label);
+  pool.append(tile);
+  return tile;
+}
+export function syncPieceTray(pool,pieces,{action='add',held=null}={}) {
+  const counts=new Map();
+  for (const p of pieces) counts.set(p.k,(counts.get(p.k)||0)+1);
+  for (const tile of pool.querySelectorAll('.piece-tile')) {
+    const k=tile.dataset.piece,n=counts.get(k)||0;
+    tile.dataset.count=String(n);
+    tile.classList.toggle('held',k===held);
+    const label=tile.querySelector('.piece-count'),text=k+' × '+n;
+    if(label.textContent!==text)label.textContent=text;
+    const en=(action==='pick'?'Pick ':'Add ')+k+' piece · '+n+' used';
+    const ja=k+(action==='pick'?' のピースを選ぶ':' のピースを追加')+' · 使用数 '+n;
+    Pento.set(tile,en,ja,'aria-label');
+    Pento.set(tile,en,ja,'title');
+  }
+}
 export function safeProjectName(value, fallback = 'project') {
   let name = Array.from(String(value ?? '').trim().normalize('NFC').replace(/[\\/:*?"<>|\x00-\x1f\x7f]/g, '_')).slice(0, 60).join('').replace(/[. ]+$/, '');
   if (!name || name === '.' || name === '..') name = fallback;
