@@ -18,7 +18,7 @@
   <fieldset><legend>Board</legend><label>Columns <input type="number" id="cols" min="1" max="40" value="10"></label><label>Rows <input type="number" id="rows" min="1" max="40" value="6"></label><label><input type="checkbox" id="gravity"> Gravity</label></fieldset>
   <fieldset><legend>Piece</legend><button id="bRot" title="R or right-click">Rotate</button><button id="bFlip" title="F">Flip</button><button id="bDup" title="Ctrl+D">Duplicate</button><button id="bDel" title="Delete">Delete</button><button id="bUndo" title="Ctrl+Z">Undo</button><button id="bRedo" title="Ctrl+Y">Redo</button><button id="bNew">Clear</button></fieldset>
   <fieldset><legend>Style</legend><label>Colours <select id="colours"><option value="original">Original</option><option value="poster">Poster</option><option value="sorbet">Sorbet</option><option value="ocean">Ocean</option><option value="forest">Forest</option><option value="neon">Neon</option><option value="pencil">Pencil sketch</option></select></label><label>Background <select id="bg"><option value="white">White</option><option value="paper" selected>Paper</option><option value="night">Night</option><option value="dark">Dark gray</option><option value="none">Transparent</option></select></label><label><input type="checkbox" id="faces" checked> Faces</label><label><input type="checkbox" id="letters" checked> Letters</label><label title="See the change in Artwork preview. The editing guide stays visible in Edit."><input type="checkbox" id="grid" checked> Board in artwork</label><label><input type="checkbox" id="tilt"> 3D view</label><button id="bResetStyle" type="button" title="Reset appearance without changing your pieces">Reset style</button></fieldset>
-  <fieldset><legend>Save</legend><label>Name <input type="text" id="name" value="fig_001"></label><label>Shape <select id="shape"><option value="fit">Fit</option><option value="1">Square</option><option value="0.5625">Portrait 9:16</option><option value="1.7778">Wide 16:9</option></select></label><label>Cell <input type="number" id="px" min="20" max="300" value="120"> px</label><button id="bPng" class="main" title="Download one PNG without changing the filename. (Ctrl+S)">Save image</button><button id="bStep" title="Record an animation frame, download one PNG, and advance the filename.">Save step</button><button id="bJson" title="Save the editable composition as JSON.">Save project</button><button id="bOpen" title="Open a saved JSON project.">Open project</button><div class="save-location"><button id="bFolder" type="button">Select folder</button><button id="bDownloads" type="button" hidden>Use downloads</button><span id="saveDestination" role="status">Browser downloads</span></div></fieldset>
+  <fieldset><legend>Save</legend><label>Project name <input type="text" id="name" value="figure" maxlength="60"></label><label>Step <input type="number" id="stepNumber" value="1" min="1" max="999999" step="1"></label><div class="next-image"><span>Next PNG</span> <output id="nextImage" for="name stepNumber">figure_001.png</output></div><label>Shape <select id="shape"><option value="fit">Fit</option><option value="1">Square</option><option value="0.5625">Portrait 9:16</option><option value="1.7778">Wide 16:9</option></select></label><label>Cell <input type="number" id="px" min="20" max="300" value="120"> px</label><button id="bPng" class="main" title="Save the current numbered PNG without advancing the step. (Ctrl+S)">Save image</button><button id="bStep" title="Record a frame, save the numbered PNG, then advance the step.">Save step</button><button id="bJson" title="Save the editable composition as JSON.">Save project</button><button id="bOpen" title="Open a saved JSON project.">Open project</button><div class="save-location"><button id="bFolder" type="button">Choose location</button><button id="bDownloads" type="button" hidden>Use downloads</button><span id="saveDestination" role="status">Browser downloads</span></div></fieldset>
   <input type="file" id="file" accept=".json" hidden>
 </header>
 <div id="pool" aria-label="Pieces. Drag one onto the board, or tap to add it."></div>
@@ -62,8 +62,8 @@
 </ol>
 <div class="notes">
 <div><h2>Shortcuts</h2><dl><dt><kbd>R</kbd> or right-click</dt><dd>rotate</dd><dt><kbd>F</kbd></dt><dd>flip</dd><dt><kbd>Delete</kbd></dt><dd>remove, or drag the piece off the board</dd><dt><kbd>Arrows</kbd></dt><dd>nudge one square</dd><dt><kbd>Ctrl / ⌘</kbd> <kbd>D</kbd></dt><dd>duplicate</dd><dt><kbd>Ctrl / ⌘</kbd> <kbd>Z</kbd> / <kbd>Y</kbd></dt><dd>undo / redo</dd><dt><kbd>Ctrl / ⌘</kbd> <kbd>S</kbd></dt><dd>save image</dd></dl></div>
-<div><h2>Make a sequence or animation</h2><p>Start with a name such as fig_001. After each move, click Save step. It downloads a PNG, records an editable animation frame, and advances the filename.</p><p>Open Preview &amp; GIF to play the recorded frames, change the timing, remove unwanted frames, or export an animated GIF.</p><p>When you finish, give the composition a name and click Save project once. The JSON includes the final layout and recorded frames, so you can reopen the whole animation later.</p><p>Pencil sketch colours suit printed guides.</p></div>
-<div><h2>Share your work</h2><p>Choose Select folder to save your PNGs and project JSON together. If folder selection is not supported, files use your browser downloads as usual.</p><p><b>Save image</b> exports a PNG. <b>Save project</b> keeps the editable layout as JSON; use <b>Open project</b> to reopen it later or on another computer. Your last layout is saved only in this browser.</p></div>
+<div><h2>Make a sequence or animation</h2><p>Name your project, for example flower. After each move, click Save step to save flower_001.png, flower_002.png and so on, and record a frame for your animation. Save image saves the current number without recording or advancing it.</p><p>Open Preview &amp; GIF to play the recorded frames, change the timing, remove unwanted frames, or export an animated GIF.</p><p>When you finish, click Save project once. The JSON uses your project name and includes the layout, next step number and recorded frames. Export GIF uses the same project name.</p><p>Pencil sketch colours suit printed guides.</p></div>
+<div><h2>Share your work</h2><p>Choose a save location once to create a folder named after your project. Without a selected location, files go to your browser downloads with the same project-based names.</p><p><b>Save image</b> exports a PNG. <b>Save project</b> keeps the editable layout as JSON; use <b>Open project</b> to reopen it later or on another computer. Your last layout is saved only in this browser.</p></div>
 </div>
 </section>
 <script>Pento.init();</script>
@@ -71,7 +71,7 @@
 import * as THREE from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
-import {studioFiles,artworkPreview} from './studio-tools.js';
+import {studioFiles,artworkPreview,projectNaming} from './studio-tools.js';
 import {MAX_FRAMES,newAnimation,readAnimation,snapshotFrame,animationSettings,animationLayout,delayFor,encodeAnimation} from './pento-animation.js';
 
 // Same starting shapes as PentoFigure.html, so saved data means the same thing in both
@@ -357,7 +357,7 @@ function restorePresentation(settings) {
 let before = JSON.stringify(fig);
 const say = (en, ja) => Pento.set($('msg'), en, ja);
 function keep() {
-  try { localStorage.setItem('pentofigure3d', JSON.stringify({fig, name:$('name').value, presentation:presentation(), animation})); } catch (e) {}
+  try { localStorage.setItem('pentofigure3d', JSON.stringify({fig, ...naming.state(), presentation:presentation(), animation})); } catch (e) {}
 }
 function commit() {
   fall();
@@ -500,11 +500,11 @@ $('bResetStyle').onclick = () => {
   keep(); thumbnails(); render();
   say('Default style restored. Your pieces and frames are unchanged.', 'スタイルを初期設定に戻しました。ピースとフレームはそのままです。');
 };
-$('name').onchange = keep;
+
 new ResizeObserver(render).observe($('stage'));
 
 /* ---------- save and open ---------- */
-const fileName = () => $('name').value.trim().replace(/[\\/:*?"<>|]/g, '_') || 'figure';
+
 function picture(maxEdge = 4096) {
   const chosen = sel, px = Math.min(300, Math.max(20, +$('px').value || 120));
   sel = null;
@@ -544,10 +544,12 @@ function data() {                            // same format as PentoFigure.html
     } else outside.push(entry);
   }
   const bg = ['none','dark'].includes($('bg').value) ? $('bg').value : 'white';
-  return JSON.stringify({format:'pento-figure', version:1, name:fileName(), image:fileName() + '.png', cols:fig.cols, rows:fig.rows,
+  return JSON.stringify({format:'pento-figure', version:1, ...naming.state(), image:naming.pngStem() + '.png', cols:fig.cols, rows:fig.rows,
     grid:rows.map(r => r.join('')), pieces:inside, outside, options:{letters:$('letters').checked, outside:true, bg, px:60}, presentation:presentation(), animation}, null, 1);
 }
-const files = studioFiles(say);
+const naming = projectNaming('figure');
+const files = studioFiles(say, naming.projectName);
+naming.bind(keep, files.refresh);
 let exporting = false;
 async function savePicture(advance = false) {
   if (drag || exporting) return false;
@@ -557,18 +559,18 @@ async function savePicture(advance = false) {
   }
   exporting = true;
   syncFileControls();
-  const rawName = $('name').value, name = fileName();
+  const project = naming.projectName(), name = naming.pngStem();
   try {
     // Record the composition before asynchronous PNG encoding.
     const recorded = advance ? snapshotFrame(name,fig,presentation()) : null;
     const png = await picture();
-    if (!await files.save(name + '.png', png)) return false;
+    if (!await files.save(name + '.png', png, project)) return false;
     if (recorded) {
       animation.frames.push(recorded);
       resetAnimationPreview();
-      const next = nextStepName(name);
-      const autoName = $('name').value === rawName;
-      if (autoName) $('name').value = next;
+      const autoName = naming.pngStem() === name;
+      if (autoName) naming.advance();
+      const next = naming.pngStem();
       keep();
       updateAnimationUI();
       if (autoName) say(`Saved ${name}.png · Frame ${animation.frames.length} recorded · Next: ${next}.png`, `${name}.png を保存・フレーム ${animation.frames.length} を記録しました。次は ${next}.png`);
@@ -597,7 +599,7 @@ function open(text) {
   fig = {cols:d.cols, rows:d.rows, pieces:loaded};
   $('cols').value = fig.cols;
   $('rows').value = fig.rows;
-  $('name').value = d.name || 'figure';
+  naming.restore(d);
   $('gravity').checked = false;              // show it exactly as saved
   restorePresentation(d.presentation);
   restoreAnimation(savedAnimation);
@@ -606,17 +608,14 @@ function open(text) {
   commit();
 }
 // A step records an animation frame and downloads a PNG; JSON is saved independently.
-function nextStepName(name) {
-  const m = /^(.*?)(\d+)$/.exec(name);
-  return m ? m[1] + String(+m[2] + 1).padStart(m[2].length, '0') : name + '_002';
-}
+
 $('bPng').onclick = () => savePicture();
 $('bStep').onclick = () => savePicture(true);
 $('bJson').onclick = async () => {
   if (drag || exporting) return;
   exporting = true; syncFileControls();
-  const name = fileName() + '.json';
-  try { if (await files.save(name, new Blob([data()], {type:'application/json'}))) say('Saved ' + name, name + ' を保存しました。'); }
+  const project = naming.projectName(), name = project + '.json';
+  try { if (await files.save(name, new Blob([data()], {type:'application/json'}), project)) say('Saved ' + name, name + ' を保存しました。'); }
   catch (e) { say('Could not save: ' + e.message, '保存できませんでした：' + Pento.error(e)); }
   finally { exporting = false; syncFileControls(); artworkMode.refresh(); }
 };
@@ -685,6 +684,7 @@ function syncAnimationSettings() {
 }
 function syncFileControls() {
   files.setBusy(exporting);
+  naming.setBusy(exporting);
   for (const id of ['bPng','bStep','bJson','bOpen','bAnimation','bDownloads']) $(id).disabled=exporting;
 }
 function updateAnimationUI() {
@@ -812,7 +812,7 @@ $('bExportGif').onclick=async()=>{
   gifBusy=true;
   gifCancelled=false;
   updateAnimationUI();
-  const sequence=animation.frames.slice(), settings={...animation.settings}, name=fileName();
+  const sequence=animation.frames.slice(), settings={...animation.settings}, name=naming.projectName();
   const layout=animationLayout(sequence,cellsOf,$('shape').value,settings.size);
   const canvas=document.createElement('canvas');
   try {
@@ -824,7 +824,7 @@ $('bExportGif').onclick=async()=>{
       progress:(done,total)=>animationSay(`Encoding GIF: ${done} / ${total}`,`GIFを作成中：${done} / ${total}`)
     });
     if (blob && !gifCancelled) {
-      if (await files.save(name+'.gif',blob)) {
+      if (await files.save(name+'.gif',blob,name)) {
         animationSay('Saved '+name+'.gif',name+'.gif を保存しました。');
         say('Saved '+name+'.gif',name+'.gif を保存しました。');
       } else animationSay('GIF export cancelled.','GIFの書き出しを中止しました。');
@@ -849,13 +849,13 @@ function toggleExamples() {
 }
 $('bEgg').onclick = toggleExamples;
 function loadExample(name) {
-  if (drag) return;
+  if (drag || exporting) return;
   const [cols, rows, list] = EXAMPLES[name];
   fig = {cols, rows, pieces:list.map(([k, rot, flip, x, y]) => ({k, rot, flip:!!flip, x, y}))};
   sel = null;
   $('cols').value = cols;
   $('rows').value = rows;
-  $('name').value = 'letter_' + name;
+  naming.restore({projectName:'letter_' + name, nextStep:1});
   $('gravity').checked = false;              // keep the shape as drawn
   $('grid').checked = false;
   $('colours').value = 'poster';
@@ -882,7 +882,7 @@ for (const [name, [cols, rows, list]] of Object.entries(EXAMPLES)) {
 /* ---------- start ---------- */
 try {
   const saved = JSON.parse(localStorage.getItem('pentofigure3d'));
-  if (saved?.fig?.pieces) { fig = saved.fig; $('name').value = saved.name || 'fig_001'; $('cols').value = fig.cols; $('rows').value = fig.rows; restorePresentation(saved.presentation); before = JSON.stringify(fig); restoreAnimation(saved.animation); }
+  if (saved?.fig?.pieces) { fig = saved.fig; naming.restore(saved); $('cols').value = fig.cols; $('rows').value = fig.rows; restorePresentation(saved.presentation); before = JSON.stringify(fig); restoreAnimation(saved.animation); }
 } catch (e) {}
 syncAnimationSettings();
 updateAnimationUI();

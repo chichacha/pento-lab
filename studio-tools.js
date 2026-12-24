@@ -1,33 +1,89 @@
 // Shared file destination and artwork preview for the two Pento studios.
 // The directory handle is intentionally kept in this tab; no access is retained.
-export function studioFiles(say) {
+// A project owns one portable filename stem and a separate image sequence counter.
+export function safeProjectName(value, fallback = 'project') {
+  let name = Array.from(String(value ?? '').trim().normalize('NFC').replace(/[\\/:*?"<>|\x00-\x1f\x7f]/g, '_')).slice(0, 60).join('').replace(/[. ]+$/, '');
+  if (!name || name === '.' || name === '..') name = fallback;
+  if (/^(CON|PRN|AUX|NUL|COM[1-9]|LPT[1-9])(?:\.|$)/i.test(name)) name = '_' + name;
+  return name;
+}
+export function validStep(value) {
+  const n = Number(value);
+  return Number.isSafeInteger(n) && n >= 1 ? Math.min(n, 999999) : 1;
+}
+export function imageStem(name, step) {
+  return name + '_' + String(validStep(step)).padStart(3, '0');
+}
+export function readProjectIdentity(data, fallback) {
+  // Older saved projects used the filename itself as their name, e.g. fig_007.
+  if (typeof data?.projectName === 'string' || data?.nextStep != null) {
+    return {projectName:safeProjectName(data.projectName ?? data.name, fallback), nextStep:validStep(data.nextStep)};
+  }
+  const legacy = typeof data?.name === 'string' ? data.name : '';
+  const match = legacy.match(/^(.+?)[_-](\d{3,6})$/);
+  return {projectName:safeProjectName(match ? match[1] : legacy, fallback), nextStep:match ? validStep(match[2]) : 1};
+}
+export function projectNaming(fallback) {
+  const name = document.getElementById('name'), step = document.getElementById('stepNumber');
+  const next = document.getElementById('nextImage');
+  let changed = () => {}, live = () => {};
+  const projectName = () => safeProjectName(name.value, fallback);
+  const nextStep = () => validStep(step.value);
+  const pngStem = () => imageStem(projectName(), nextStep());
+  function update() { next.textContent = pngStem() + '.png'; live(); }
+  function normalize() { name.value = projectName(); step.value = String(nextStep()); update(); }
+  name.addEventListener('input', update);
+  step.addEventListener('input', update);
+  for (const el of [name,step]) el.addEventListener('change', () => { normalize(); changed(); });
+  function restore(data) {
+    const saved = readProjectIdentity(data, fallback);
+    name.value = saved.projectName; step.value = String(saved.nextStep); update();
+  }
+  update();
+  return {
+    projectName, nextStep, pngStem, restore,
+    state:() => ({name:projectName(), projectName:projectName(), nextStep:nextStep()}),
+    advance() { step.value = String(validStep(nextStep() + 1)); update(); },
+    bind(onChange,onLive) { changed = onChange; live = onLive; update(); },
+    setBusy(value) { name.disabled = step.disabled = value; }
+  };
+}
+
+export function studioFiles(say, projectName) {
   const $ = id => document.getElementById(id);
-  let folder = null, busy = false;
+  let folder = null, busy = false, lastProjectFolder = null, lastProjectName = null;
   const picker = typeof window.showDirectoryPicker === 'function';
   function update() {
     $('bFolder').disabled = !picker || busy;
     $('bDownloads').disabled = busy;
     $('bDownloads').hidden = !folder;
     const label = $('saveDestination');
-    if (folder) Pento.set(label, 'Folder: ' + folder.name, '保存先：' + folder.name);
-    else if (picker) Pento.set(label, 'Browser downloads', 'ブラウザのダウンロード');
+    if (folder) {
+      const name = projectName();
+      const path = folder.name === name ? name : folder.name + '/' + name;
+      Pento.set(label, 'Project folder: ' + path, '作品フォルダ：' + path);
+    } else if (picker) Pento.set(label, 'Browser downloads · choose location to create a project folder', 'ブラウザのダウンロード · 保存先を選ぶと作品フォルダを作成します');
     else Pento.set(label, 'Browser downloads · folder selection unavailable', 'ブラウザのダウンロード（フォルダ選択非対応）');
   }
   $('bFolder').onclick = async () => {
     try {
-      folder = await window.showDirectoryPicker({mode:'readwrite', id:'pento-lab-projects'});
+      folder = await window.showDirectoryPicker({mode:'readwrite', id:'pento-lab-projects', startIn:'downloads'});
+      lastProjectFolder = lastProjectName = null;
       update();
     } catch (e) {
       if (e.name !== 'AbortError') say('Could not select folder: ' + e.message, 'フォルダを選択できませんでした：' + Pento.error(e));
     }
   };
-  $('bDownloads').onclick = () => { folder = null; update(); };
+  $('bDownloads').onclick = () => { folder = lastProjectFolder = lastProjectName = null; update(); };
   update();
-  async function save(name, blob) {
-    const destination = folder;
-    if (destination) {
-      const permission = await destination.queryPermission({mode:'readwrite'});
+  async function save(name, blob, project = projectName()) {
+    const parent = folder;
+    if (parent) {
+      const permission = await parent.queryPermission({mode:'readwrite'});
       if (permission !== 'granted') throw new Error(Pento.t('Folder access expired. Select the folder again.', 'フォルダへのアクセスが失効しました。もう一度選択してください。'));
+      // Reuse a directly selected project folder instead of creating name/name.
+      const destination = parent.name === project ? parent : await parent.getDirectoryHandle(project, {create:true});
+      lastProjectFolder = destination; lastProjectName = project;
       let handle;
       try { handle = await destination.getFileHandle(name); }
       catch (e) { if (e.name !== 'NotFoundError') throw e; }
@@ -55,7 +111,7 @@ export function studioFiles(say) {
     }
     try {
       const [handle] = await window.showOpenFilePicker({
-        startIn:folder, id:'pento-lab-open', multiple:false,
+        startIn:lastProjectName === projectName() && lastProjectFolder ? lastProjectFolder : folder, id:'pento-lab-open', multiple:false,
         types:[{description:'Pento Lab JSON',accept:{'application/json':['.json']}}]
       });
       await readProject(await (await handle.getFile()).text());
@@ -63,7 +119,7 @@ export function studioFiles(say) {
       if (e.name !== 'AbortError') say('Could not open: ' + e.message, '開けませんでした：' + Pento.error(e));
     }
   }
-  return {save, open, setBusy(value) { busy = value; update(); }};
+  return {save, open, refresh:update, setBusy(value) { busy = value; update(); }};
 }
 
 // Preview uses the same capture function and framing as PNG output, at a smaller

@@ -100,3 +100,9 @@ kbd{font:inherit;font-weight:700;background:#fff;border:1.5px solid var(--ink);b
 .egg-button{flex:none;font-size:23px;line-height:1;padding:5px 9px;background:#fff9de;border-color:#dcae65}
 .egg-button[aria-expanded="true"]{background:#fff3c4}
 @media(max-width:480px){.studio-view{top:7px;right:7px}.studio-view button{font-size:.86rem;padding:3px 6px}.artwork-preview{padding:52px 8px 8px}}
+
+/* File naming belongs to the project, not the current animation frame. */
+#name{width:clamp(128px,15vw,210px)}
+#stepNumber{width:76px}
+.next-image{display:flex;align-items:center;gap:6px;flex-wrap:wrap;max-width:100%;font-size:.83rem;color:#53618b}
+.next-image output{font-weight:700;font-variant-numeric:tabular-nums;overflow-wrap:anywhere;min-width:0;color:var(--ink)}

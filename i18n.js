@@ -5,6 +5,19 @@
 (() => {
   'use strict';
   const dictionary = {
+  "Project name": "作品名",
+  "Step": "手順番号",
+  "Next PNG": "保存するPNG",
+  "Choose location": "保存先を選択",
+  "Choose a save location once to create a folder named after your project. Without a selected location, files go to your browser downloads with the same project-based names.": "保存先を一度選ぶと、作品名のフォルダが作成されます。保存先を選ばない場合も、同じ作品名のファイルがブラウザのダウンロードに保存されます。",
+  "Name your project, for example flower. After each move, click Save step to save flower_001.png, flower_002.png and so on, and record a frame for your animation. Save image saves the current number without recording or advancing it.": "はじめに作品名（例：flower）を入力します。ピースを動かすたびに「手順を保存」を押すと flower_001.png、flower_002.png…と保存され、アニメーションのフレームも記録されます。「画像を保存」は現在の番号で保存するだけで、記録や番号の更新はしません。",
+  "When you finish, click Save project once. The JSON uses your project name and includes the layout, next step number and recorded frames. Export GIF uses the same project name.": "完成したら「作品データを保存」を一度押します。JSONは作品名で保存され、配置、次の手順番号、記録したフレームを保持します。GIFも同じ作品名で書き出します。",
+  "Save the current numbered PNG without advancing the step. (Ctrl+S)": "現在の番号でPNGを保存します。番号は進みません。（Ctrl+S）",
+  "Record a frame, save the numbered PNG, then advance the step.": "フレームを記録し、番号付きPNGを保存して、次の番号に進めます。",
+  "Name your project, for example tower. After each move, click Save step to save tower_001.png, tower_002.png and so on. Save image saves the current number without advancing it.": "はじめに作品名（例：tower）を入力します。ピースを動かすたびに「手順を保存」を押すと tower_001.png、tower_002.png…と保存されます。「画像を保存」は現在の番号で保存するだけで、番号は進みません。",
+  "When the sequence is finished, click Save project once. The editable JSON uses the same project name and remembers the next step number.": "手順が完成したら「作品データを保存」を一度押します。編集用JSONは同じ作品名で保存され、次の手順番号も保持します。",
+  "Save the current numbered PNG without advancing the step.": "現在の番号でPNGを保存します。番号は進みません。",
+  "Save the numbered PNG, then advance the step.": "番号付きPNGを保存し、次の番号に進めます。",
   "Select folder": "フォルダを選択",
   "Use downloads": "ダウンロードに戻す",
   "Browser downloads": "ブラウザのダウンロード",

@@ -17,11 +17,22 @@ A pentomino is a shape made from exactly five edge-connected squares. There are 
 | [PentoFigure — 2D](gomasu_utility_2d.html) | Compose illustrations on a configurable grid. Rotate, flip, duplicate and arrange pieces; experiment with gravity, colour palettes and presentation settings. |
 | [PentoStack — 3D](gomasu_utility_3d.html) | Create spatial compositions by turning, tipping, rolling and stacking pieces. Orbit, zoom and capture the sculpture from different viewpoints. |
 
-Both creative tools include illustrated instructions and keyboard shortcuts. **Save image** downloads one PNG without changing the filename. **Save step** downloads one PNG and advances the filename (for example, `fig_001.png`, `fig_002.png`, `fig_003.png`) — useful for illustrated instructions. When the sequence is finished, give your composition a name and choose **Save project** to download the editable JSON once. Use **Open project** to reopen it. Your latest composition stays in your browser; export JSON to share it or save a lasting copy.
+Both creative tools include illustrated instructions and keyboard shortcuts. Enter a **Project name** once, and choose the current **Step** number (starts at 1). The next PNG filename is shown before saving. **Save image** saves the current numbered PNG without changing the step; **Save step** saves the same PNG and advances the number after a successful save. **Save project** uses the unnumbered project name for its editable JSON and remembers the next step. **Open project** restores the name, numbering and layout. The latest composition also stays in browser storage; export JSON to keep a lasting copy.
 
 The board in PentoFigure and floor in PentoStack remain visible in **Edit** mode. **Board in artwork** (2D) or **Floor in artwork** (3D) immediately switches to **Artwork preview**, which uses the PNG export framing and style. Return to Edit to place pieces. **Reset style** restores the original look and export settings without clearing the layout or animation frames (and resets the camera in PentoStack). PentoFigure records the board preference with each animation frame.
 
-Use **Select folder** in either studio to save PNG, JSON and (in PentoFigure) GIF files together. **Open project** starts in that folder on supported browsers. Existing files require confirmation before replacement. Folder access is kept for the current tab only; **Use downloads** switches back to normal browser downloads. On browsers that do not support directory access, the normal download and JSON file picker workflow remains available.
+Use **Choose location** in either studio to select a parent folder once. The studio creates (or reuses) the subfolder matching the project name on the first save, unless you selected that exact folder already. For a project named `flower`, the 2D output is:
+
+```text
+flower/
+  flower_001.png
+  flower_002.png
+  flower_003.png
+  flower.json
+  flower.gif
+```
+
+Existing files require confirmation before replacement. The folder handle lasts for the current tab only; **Use downloads** switches back to normal browser downloads. With no selected location, files still get the same project-based filenames in the browser's usual download location. Web browsers cannot silently create a directory in Downloads without explicit folder access. On browsers without directory access, use the standard download and JSON file picker workflow. Old projects with names such as `fig_007` open as project `fig` at step 7.
 
 ### Animation in PentoFigure (2D)
 

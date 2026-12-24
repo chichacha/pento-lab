@@ -19,7 +19,7 @@
   <fieldset><legend>Piece</legend><button id="bTurn" title="R">Turn</button><button id="bTip" title="T">Tip</button><button id="bRoll" title="E">Roll</button><button id="bCancel" title="Delete">Remove</button><button id="bUndo" title="Ctrl+Z">Undo</button><button id="bRedo" title="Ctrl+Y">Redo</button><button id="bClear">Clear</button></fieldset>
   <fieldset><legend>Style</legend><label>Colours <select id="colours"><option value="original">Original</option><option value="poster">Poster</option><option value="sorbet">Sorbet</option><option value="ocean">Ocean</option><option value="forest">Forest</option><option value="neon">Neon</option><option value="pencil">Pencil sketch</option></select></label><label>Background <select id="bg"><option value="white">White</option><option value="paper" selected>Paper</option><option value="night">Night</option><option value="dark">Dark gray</option><option value="none">Transparent</option></select></label><label><input type="checkbox" id="faces" checked> Faces</label><label><input type="checkbox" id="letters" checked> Letters</label><label title="See the change in Artwork preview. The editing guide stays visible in Edit."><input type="checkbox" id="exportFloor" checked> Floor in artwork</label><button id="bResetStyle" type="button" title="Reset appearance without changing your pieces">Reset style</button></fieldset>
   <fieldset><legend>View</legend><button data-view="0,0.08">Front</button><button data-view="0.7,0.6">Corner</button><button data-view="0,1.5">Top</button></fieldset>
-  <fieldset><legend>Save</legend><label>Name <input type="text" id="name" value="step_001"></label><button id="bPng" class="main" title="Download one PNG without changing the filename.">Save image</button><button id="bStep" title="Download one PNG and advance the filename.">Save step</button><button id="bJson" title="Save the editable composition as JSON.">Save project</button><button id="bOpen" title="Open a saved JSON project.">Open project</button><div class="save-location"><button id="bFolder" type="button">Select folder</button><button id="bDownloads" type="button" hidden>Use downloads</button><span id="saveDestination" role="status">Browser downloads</span></div></fieldset>
+  <fieldset><legend>Save</legend><label>Project name <input type="text" id="name" value="sculpture" maxlength="60"></label><label>Step <input type="number" id="stepNumber" value="1" min="1" max="999999" step="1"></label><div class="next-image"><span>Next PNG</span> <output id="nextImage" for="name stepNumber">sculpture_001.png</output></div><button id="bPng" class="main" title="Save the current numbered PNG without advancing the step.">Save image</button><button id="bStep" title="Save the numbered PNG, then advance the step.">Save step</button><button id="bJson" title="Save the editable composition as JSON.">Save project</button><button id="bOpen" title="Open a saved JSON project.">Open project</button><div class="save-location"><button id="bFolder" type="button">Choose location</button><button id="bDownloads" type="button" hidden>Use downloads</button><span id="saveDestination" role="status">Browser downloads</span></div></fieldset>
   <input type="file" id="file" accept=".json" hidden>
 </header>
 <div id="pool" aria-label="Pieces"></div>
@@ -36,8 +36,8 @@
 </ol>
 <div class="notes">
 <div><h2>Shortcuts</h2><dl><dt><kbd>R</kbd> or right-click</dt><dd>turn</dd><dt><kbd>T</kbd></dt><dd>tip</dd><dt><kbd>E</kbd></dt><dd>roll</dd><dt><kbd>Delete</kbd></dt><dd>remove the held piece</dd><dt><kbd>Esc</kbd></dt><dd>put a picked-up piece back</dd><dt><kbd>Ctrl / ⌘</kbd> <kbd>Z</kbd> / <kbd>Y</kbd></dt><dd>undo / redo</dd></dl></div>
-<div><h2>Making a how-to</h2><p>Start with a name such as step_001. After each move, click Save step. It downloads only a PNG (step_001.png, step_002.png, step_003.png, …) and automatically advances the filename.</p><p>When the sequence is finished, give the completed composition its own name and click Save project once to keep an editable JSON file. There is no need to save a project for every image.</p><p>Pencil sketch colours suit printed guides.</p></div>
-<div><h2>Share your work</h2><p>Choose Select folder to save your PNGs and project JSON together. If folder selection is not supported, files use your browser downloads as usual.</p><p><b>Save image</b> exports a PNG. <b>Save project</b> keeps the editable layout as JSON; use <b>Open project</b> to reopen it later or on another computer. Your last layout is saved only in this browser.</p></div>
+<div><h2>Making a how-to</h2><p>Name your project, for example tower. After each move, click Save step to save tower_001.png, tower_002.png and so on. Save image saves the current number without advancing it.</p><p>When the sequence is finished, click Save project once. The editable JSON uses the same project name and remembers the next step number.</p><p>Pencil sketch colours suit printed guides.</p></div>
+<div><h2>Share your work</h2><p>Choose a save location once to create a folder named after your project. Without a selected location, files go to your browser downloads with the same project-based names.</p><p><b>Save image</b> exports a PNG. <b>Save project</b> keeps the editable layout as JSON; use <b>Open project</b> to reopen it later or on another computer. Your last layout is saved only in this browser.</p></div>
 </div>
 </section>
 <script>Pento.init();</script>
@@ -45,7 +45,7 @@
 import * as THREE from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
-import {studioFiles,artworkPreview} from './studio-tools.js';
+import {studioFiles,artworkPreview,projectNaming} from './studio-tools.js';
 
 const SHAPES = {
   F:[[1,0],[2,0],[0,1],[1,1],[1,2]], I:[[0,0],[0,1],[0,2],[0,3],[0,4]], L:[[0,0],[0,1],[0,2],[0,3],[1,3]],
@@ -308,7 +308,7 @@ function restorePresentation(settings) {
 const say = (en, ja) => Pento.set($('msg'), en, ja);
 const snapshot = () => JSON.stringify(fig);
 let before = snapshot();
-function keep() { try { const stable = JSON.parse(before); localStorage.setItem('pentostack', JSON.stringify({...stable, name:$('name').value, presentation:presentation()})); } catch (e) {} }
+function keep() { try { const stable = JSON.parse(before); localStorage.setItem('pentostack', JSON.stringify({...stable, ...naming.state(), presentation:presentation()})); } catch (e) {} }
 function commit() {
   const now = snapshot();
   if (now !== before) { undo.push(before); redo = []; before = now; }
@@ -457,7 +457,7 @@ for (const id of ['width', 'depth']) $(id).onchange = () => {
 };
 for (const id of ['faces', 'bg']) $(id).onchange = () => { keep(); render(); };
 $('letters').onchange = $('colours').onchange = () => { keep(); thumbnails(); render(); };
-$('name').onchange = keep;
+
 $('exportFloor').onchange = () => { keep(); artworkMode.show(); };
 $('bResetStyle').onclick = () => {
   restorePresentation({colours:'original',bg:'paper',faces:true,letters:true,floor:true,yaw:.6,pitch:.55,zoom:1});
@@ -467,9 +467,11 @@ $('bResetStyle').onclick = () => {
 new ResizeObserver(render).observe($('stage'));
 
 /* ---------- save and open ---------- */
-const files = studioFiles(say);
-function projectBlob(name) {
-  const data = {format:'pento-stack', version:1, name, width:fig.width, depth:fig.depth, pieces:fig.pieces.map(p => ({piece:p.k, cells:p.cells})), presentation:presentation()};
+const naming = projectNaming('sculpture');
+const files = studioFiles(say, naming.projectName);
+naming.bind(keep, files.refresh);
+function projectBlob() {
+  const data = {format:'pento-stack', version:1, ...naming.state(), width:fig.width, depth:fig.depth, pieces:fig.pieces.map(p => ({piece:p.k, cells:p.cells})), presentation:presentation()};
   return new Blob([JSON.stringify(data)], {type:'application/json'});
 }
 let exporting = false;
@@ -497,20 +499,21 @@ function picture(maxEdge = 2000) {
 artworkMode = artworkPreview(picture, () => !exporting);
 function syncFileControls() {
   files.setBusy(exporting);
+  naming.setBusy(exporting);
   for (const id of ['bPng','bStep','bJson','bOpen','bDownloads']) $(id).disabled = exporting;
 }
 async function savePicture(advance = false) {
   if (exporting) return false;
   exporting = true; syncFileControls();
-  const rawName = $('name').value, name = fileName();
+  const project = naming.projectName(), name = naming.pngStem();
   try {
     release();
     render();
     const png = await picture();
-    if (!await files.save(name + '.png', png)) return false;
-    if (advance && $('name').value === rawName) {
-      const next = nextStepName(name);
-      $('name').value = next;
+    if (!await files.save(name + '.png', png, project)) return false;
+    if (advance && naming.pngStem() === name) {
+      naming.advance();
+      const next = naming.pngStem();
       keep();
       say('Saved ' + name + '.png · Next: ' + next + '.png', name + '.png を保存しました。次は ' + next + '.png');
     } else {
@@ -522,12 +525,9 @@ async function savePicture(advance = false) {
     return false;
   } finally { exporting = false; syncFileControls(); artworkMode.refresh(); }
 }
-const fileName = () => $('name').value.trim().replace(/[\\/:*?"<>|]/g, '_') || 'figure';
+
 // A step is a PNG only; projects are saved independently.
-function nextStepName(name) {
-  const m = /^(.*?)(\d+)$/.exec(name);
-  return m ? m[1] + String(+m[2] + 1).padStart(m[2].length, '0') : name + '_002';
-}
+
 $('bPng').onclick = () => savePicture();
 $('bStep').onclick = () => savePicture(true);
 $('bJson').onclick = async () => {
@@ -535,8 +535,8 @@ $('bJson').onclick = async () => {
   exporting = true; syncFileControls();
   try {
     release(); render();
-    const name = fileName();
-    if (await files.save(name + '.json', projectBlob(name))) say('Saved ' + name + '.json', name + '.json を保存しました。');
+    const name = naming.projectName();
+    if (await files.save(name + '.json', projectBlob(), name)) say('Saved ' + name + '.json', name + '.json を保存しました。');
   } catch (e) { say('Could not save: ' + e.message, '保存できませんでした：' + Pento.error(e)); }
   finally { exporting = false; syncFileControls(); artworkMode.refresh(); }
 };
@@ -557,7 +557,7 @@ function open(text) {
   hand = null;
   $('width').value = fig.width;
   $('depth').value = fig.depth;
-  if (typeof d.name === 'string' && d.name) $('name').value = d.name;
+  naming.restore(d);
   restorePresentation(d.presentation);
   thumbnails();
   commit();
@@ -572,7 +572,7 @@ $('file').onchange = async e => {
 /* ---------- start ---------- */
 try {
   const saved = JSON.parse(localStorage.getItem('pentostack'));
-  if (saved?.pieces) { fig = {width:saved.width, depth:saved.depth, pieces:saved.pieces}; before = snapshot(); $('width').value = fig.width; $('depth').value = fig.depth; $('name').value = saved.name || 'step_001'; restorePresentation(saved.presentation); }
+  if (saved?.pieces) { fig = {width:saved.width, depth:saved.depth, pieces:saved.pieces}; before = snapshot(); $('width').value = fig.width; $('depth').value = fig.depth; naming.restore(saved); restorePresentation(saved.presentation); }
 } catch (e) {}
 standIn();
 try { useKit((await new GLTFLoader().loadAsync('./data/models/kit.glb')).scene); say('Pento Lab kit loaded. Pick a piece, then click to place it.', 'Pento Lab のピースを読み込みました。ピースを選んでクリックで配置します。'); }
