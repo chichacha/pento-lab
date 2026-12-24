@@ -36,7 +36,7 @@
 </ol>
 <div class="notes">
 <div><h2>Shortcuts</h2><dl><dt><kbd>R</kbd> or right-click</dt><dd>turn</dd><dt><kbd>T</kbd></dt><dd>tip</dd><dt><kbd>E</kbd></dt><dd>roll</dd><dt><kbd>Delete</kbd></dt><dd>remove the held piece</dd><dt><kbd>Esc</kbd></dt><dd>put a picked-up piece back</dd><dt><kbd>Ctrl / ⌘</kbd> <kbd>Z</kbd> / <kbd>Y</kbd></dt><dd>undo / redo</dd></dl></div>
-<div><h2>Making a how-to</h2><p>Name your first picture <b>step_001</b>, place one piece, then press <b>Save step</b>. The number counts up each time, so you get one illustration per move, in order. The <b>Pencil sketch</b> colours suit printed guides.</p></div>
+<div><h2>Making a how-to</h2><p>Name your first picture <b>step_001</b>, place one piece, then press <b>Save step</b> to download a PNG and matching JSON, then automatically advance the filename. Allow multiple downloads if your browser asks. The <b>Pencil sketch</b> colours suit printed guides.</p></div>
 <div><h2>Share your work</h2><p><b>Save picture</b> exports a PNG. <b>Save project</b> keeps the editable layout as JSON; use <b>Open project</b> to reopen it later or on another computer. Your last layout is saved only in this browser.</p></div>
 </div>
 </section>
@@ -464,40 +464,64 @@ function download(name, blob) {
   a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 60000);
 }
-// save a picture, then count the name up: step_001, step_002 ...
-function nextName() {
-  const name = $('name').value.trim(), m = /^(.*?)(\d+)$/.exec(name);
+// After a step export, advance the shared filename: step_001, step_002 ...
+function nextName(name) {
+  const m = /^(.*?)(\d+)$/.exec(name);
   $('name').value = m ? m[1] + String(+m[2] + 1).padStart(m[2].length, '0') : name + '_002';
   keep();
 }
-function savePicture() {
-  const name = fileName();          // read now: the file is written a moment later
-  release();
-  render();
-  renderer.setPixelRatio(1);
-  renderer.setSize(2000, 2000, false);
-  aimAtPile(2000, 2000);
-  const color = BG[$('bg').value];
-  renderer.setClearColor(color ?? '#000000', color ? 1 : 0);
-  renderer.render(scene, camera);
-  const result = new Promise(resolve => canvas.toBlob(blob => {
-    if (!blob) { say('Could not save picture.', '画像を保存できませんでした。'); return resolve(false); }
-    download(name + '.png', blob);
-    say('Downloaded ' + name + '.png', name + '.png をダウンロードしました。');
-    resolve(true);
-  }, 'image/png'));
-  renderer.setClearColor('#000000', 0);
-  draw();
-  return result;
+function projectBlob(name) {
+  const data = {format:'pento-stack', version:1, name, width:fig.width, depth:fig.depth, pieces:fig.pieces.map(p => ({piece:p.k, cells:p.cells})), presentation:presentation()};
+  return new Blob([JSON.stringify(data)], {type:'application/json'});
+}
+let exporting = false;
+async function savePicture(step = false) {
+  if (exporting) return false;
+  exporting = true;
+  const rawName = $('name').value, name = fileName();
+  try {
+    release();
+    render();
+    // Capture project data from the same placed pieces and view as the PNG.
+    const project = step ? projectBlob(name) : null;
+    let result;
+    try {
+      renderer.setPixelRatio(1);
+      renderer.setSize(2000, 2000, false);
+      aimAtPile(2000, 2000);
+      const color = BG[$('bg').value];
+      renderer.setClearColor(color ?? '#000000', color ? 1 : 0);
+      renderer.render(scene, camera);
+      result = new Promise((resolve, reject) => canvas.toBlob(blob => {
+        if (blob) resolve(blob); else reject(new Error('Could not encode PNG'));
+      }, 'image/png'));
+    } finally {
+      renderer.setClearColor('#000000', 0);
+      draw();
+    }
+    const png = await result;
+    download(name + '.png', png);
+    if (project) {
+      download(name + '.json', project);
+      say('Requested ' + name + '.png and .json. Allow multiple downloads if prompted.', name + '.png と .json のダウンロードを開始しました。確認が出たら複数ファイルのダウンロードを許可してください。');
+      if ($('name').value === rawName) nextName(name);
+    } else {
+      say('Downloaded ' + name + '.png', name + '.png をダウンロードしました。');
+    }
+    return true;
+  } catch (e) {
+    say('Could not save: ' + e.message, '保存できませんでした：' + Pento.error(e));
+    return false;
+  } finally { exporting = false; }
 }
 const fileName = () => $('name').value.trim().replace(/[\\/:*?"<>|]/g, '_') || 'figure';
-$('bPng').onclick = savePicture;
-$('bStep').onclick = async () => { if (await savePicture()) nextName(); };
+$('bPng').onclick = () => savePicture();
+$('bStep').onclick = () => savePicture(true);
 $('bJson').onclick = () => {
   release();
   render();
-  const data = {format:'pento-stack', version:1, name:fileName(), width:fig.width, depth:fig.depth, pieces:fig.pieces.map(p => ({piece:p.k, cells:p.cells})), presentation:presentation()};
-  download(fileName() + '.json', new Blob([JSON.stringify(data)], {type:'application/json'}));
+  const name = fileName();
+  download(name + '.json', projectBlob(name));
 };
 function open(text) {
   const d = JSON.parse(text);

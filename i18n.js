@@ -130,7 +130,6 @@
   "Making a how-to": "手順イラストを作る",
   "Name your first picture": "最初の画像の名前を",
   ", place one piece, then press": "にして、ピースを1つ置き、",
-  ". The number counts up each time, so you get one illustration per move, in order. The": "を押します。保存するたびに番号が増えるので、1手ずつ順番にイラストができます。",
   "colours suit printed guides.": "の配色は印刷用の説明図にぴったりです。",
   "Share your work": "作品を共有する",
   "exports a PNG.": "でPNG画像を書き出します。",
@@ -182,7 +181,8 @@
   "Read the Pentomino Quest preface": "Pentomino Quest の前書きを読む",
   "When I was growing up, my dad's handmade wooden pentomino puzzle was always somewhere in the house. We could never quite put it away neatly. And sometimes there weren't even twelve pieces to put away — my little sister had hidden one.": "子どもの頃、父が木で作ったペントミノのパズルが、いつも家のどこかにありました。なかなかきれいにしまえない。しかも時々、ピースが足りない。犯人は、妹でした。",
   "Save project": "作品データを保存",
-  "Open project": "作品データを開く"
+  "Open project": "作品データを開く",
+  "to download a PNG and matching JSON, then automatically advance the filename. Allow multiple downloads if your browser asks. The": "を押すと、PNG画像と対応するJSONが保存され、ファイル名の番号が自動で進みます。確認が出たら複数ファイルのダウンロードを許可してください。"
 };
   const storageKey = 'pento-lab-language';
   let language = 'ja';
@@ -284,6 +284,7 @@
     const message = String(err?.message ?? err);
     const known = {
       'Try a smaller cell size':'セルのサイズを小さくしてください。',
+      'Could not encode PNG':'PNG画像を作成できませんでした。',
       'not a PentoFigure file':'PentoFigure のファイルではありません。',
       'not a PentoStack file':'PentoStack のファイルではありません。',
       'the data is damaged':'データが破損しています。',

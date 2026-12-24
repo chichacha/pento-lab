@@ -35,7 +35,7 @@
 </ol>
 <div class="notes">
 <div><h2>Shortcuts</h2><dl><dt><kbd>R</kbd> or right-click</dt><dd>rotate</dd><dt><kbd>F</kbd></dt><dd>flip</dd><dt><kbd>Delete</kbd></dt><dd>remove, or drag the piece off the board</dd><dt><kbd>Arrows</kbd></dt><dd>nudge one square</dd><dt><kbd>Ctrl / ⌘</kbd> <kbd>D</kbd></dt><dd>duplicate</dd><dt><kbd>Ctrl / ⌘</kbd> <kbd>Z</kbd> / <kbd>Y</kbd></dt><dd>undo / redo</dd><dt><kbd>Ctrl / ⌘</kbd> <kbd>S</kbd></dt><dd>save picture</dd></dl></div>
-<div><h2>Making a how-to</h2><p>Name your first picture <b>fig_001</b>, place one piece, then press <b>Save step</b>. The number counts up each time, so you get one illustration per move, in order. The <b>Pencil sketch</b> colours suit printed guides.</p></div>
+<div><h2>Making a how-to</h2><p>Name your first picture <b>fig_001</b>, place one piece, then press <b>Save step</b> to download a PNG and matching JSON, then automatically advance the filename. Allow multiple downloads if your browser asks. The <b>Pencil sketch</b> colours suit printed guides.</p></div>
 <div><h2>Share your work</h2><p><b>Save picture</b> exports a PNG. <b>Save project</b> keeps the editable layout as JSON; use <b>Open project</b> to reopen it later or on another computer. Your last layout is saved only in this browser.</p></div>
 </div>
 </section>
@@ -505,18 +505,29 @@ function download(name, blob) {
   a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 60000);
 }
-async function savePicture() {
-  if (drag) return false;
-  const name = fileName();
+let exporting = false;
+async function savePicture(step = false) {
+  if (drag || exporting) return false;
+  exporting = true;
+  const rawName = $('name').value, name = fileName();
   try {
+    // Snapshot the editable composition before asynchronous PNG encoding.
+    const project = step ? new Blob([data()], {type:'application/json'}) : null;
     const png = await picture();
     download(name + '.png', png);
-    say('Downloaded ' + name + '.png', name + '.png をダウンロードしました。');
+    if (project) {
+      download(name + '.json', project);
+      say('Requested ' + name + '.png and .json. Allow multiple downloads if prompted.', name + '.png と .json のダウンロードを開始しました。確認が出たら複数ファイルのダウンロードを許可してください。');
+      // Don't overwrite a new name entered while the image was encoding.
+      if ($('name').value === rawName) nextName(name);
+    } else {
+      say('Downloaded ' + name + '.png', name + '.png をダウンロードしました。');
+    }
     return true;
   } catch (e) {
     say('Could not save: ' + e.message, '保存できませんでした：' + Pento.error(e));
     return false;
-  }
+  } finally { exporting = false; }
 }
 function open(text) {
   const d = JSON.parse(text);
@@ -534,14 +545,14 @@ function open(text) {
   thumbnails();
   commit();
 }
-// save a picture, then count the name up: step_001, step_002 ...
-function nextName() {
-  const name = $('name').value.trim(), m = /^(.*?)(\d+)$/.exec(name);
+// After a step export, advance the shared filename: step_001, step_002 ...
+function nextName(name) {
+  const m = /^(.*?)(\d+)$/.exec(name);
   $('name').value = m ? m[1] + String(+m[2] + 1).padStart(m[2].length, '0') : name + '_002';
   keep();
 }
-$('bPng').onclick = savePicture;
-$('bStep').onclick = async () => { if (await savePicture()) nextName(); };
+$('bPng').onclick = () => savePicture();
+$('bStep').onclick = () => savePicture(true);
 $('bJson').onclick = () => download(fileName() + '.json', new Blob([data()], {type:'application/json'}));
 $('bOpen').onclick = () => $('file').click();
 $('file').onchange = async e => {
