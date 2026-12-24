@@ -270,7 +270,7 @@
   "My dad explores the puzzle and its mathematics. I like imagining the little characters who live inside it. Pento Lab is a creative companion to his Pentomino App Series.": "父はペントミノの解き方や数学のふしぎを探究し、私はそのピースたちのことを想像して遊んでいます。Pento Lab は父のペントミノ パズル シリーズから生まれた、もうひとつの遊び場です。",
   "Explore the Pentomino App Series": "ペントミノ パズル シリーズを見る",
   "Read the Pentomino Quest preface": "Pentomino Quest の前書きを読む",
-  "Growing up, we had a wooden pentomino puzzle my dad had made. Fitting all the pieces back in the box was a puzzle in itself. Sometimes a piece would go missing — my little sister liked hiding them!": "子どもの頃、家には父が木で作ったペントミノのパズルがありました。全部きれいに箱に収めるのも一苦労。時々ピースが足りないのは、妹が隠していたからです（笑）。",
+  "Growing up, we had a wooden pentomino puzzle my dad had made. Fitting all the pieces back in the box was a puzzle in itself. My little sister had her own way of solving the puzzle: hide a few pieces!": "子どもの頃、家には父が木で作ったペントミノのパズルがありました。全部きれいに箱に収めるのも一苦労。妹には妹なりの解き方があったようで、時々ピースを隠していました（笑）。",
   "Save project": "作品データを保存",
   "Open project": "作品データを開く",
   "Save image": "画像を保存",
