@@ -112,7 +112,12 @@ kbd{font:inherit;font-weight:700;background:#fff;border:1.5px solid var(--ink);b
 .direct-controls{display:flex;align-items:center;gap:6px;flex-wrap:wrap;min-width:0}
 .direct-controls[hidden]{display:none}
 .direct-controls input[type=number]{width:57px}
-#directStatus{font-size:.84rem;font-weight:700;overflow-wrap:anywhere}
+/* Stable feedback slot: status changes must not resize the wrapping toolbar.
+   Overlaid invisible messages reserve the tallest localized state, even when
+   text wraps on smaller screens. The actual status remains a live region. */
+.direct-status-slot{display:grid;grid-template-columns:minmax(0,1fr);flex:0 1 13.5rem;inline-size:13.5rem;max-inline-size:100%;min-inline-size:0;min-block-size:32px;align-items:center;padding:4px 8px;border:1px solid var(--line);border-radius:8px;background:var(--paper);font-size:.84rem;font-weight:700;line-height:1.35;overflow-wrap:anywhere}
+.direct-status-slot>span{grid-area:1/1;min-inline-size:0}
+.direct-status-measure{visibility:hidden;pointer-events:none}
 #directStatus[data-state=valid]{color:#217651}
 #directStatus[data-state=invalid]{color:#b53c42}
 #directStatus[data-state=idle]{color:#53618b}

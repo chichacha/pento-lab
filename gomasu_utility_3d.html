@@ -17,7 +17,7 @@
   <div class="title"><div class="title-copy"><h1>PentoStack</h1><p>3D illustration</p></div><nav aria-label="Explore Pento Lab"><a href="index.html">← Pento Lab</a><a href="gomasu_utility_2d.html">PentoFigure</a><a class="guide-link" href="#guide">How to use</a><div data-language-switch></div></nav></div>
   <fieldset><legend>Floor</legend><label>Width <input type="number" id="width" min="3" max="16" value="8"></label><label>Depth <input type="number" id="depth" min="3" max="16" value="6"></label><label title="Height is calculated from the stacked pieces.">Height <output id="stackHeight" aria-label="Stack height">0</output></label><label title="C = column, R = row. Direct placement highlights the selected coordinates."><input id="coordinateGuides" type="checkbox" checked> Coordinate guides</label></fieldset>
   <fieldset><legend>Piece</legend><button id="bTurn" title="R">Turn</button><button id="bTip" title="T">Tip</button><button id="bRoll" title="E">Roll</button><button id="bCancel" title="Delete">Remove</button><button id="bUndo" title="Ctrl+Z">Undo</button><button id="bRedo" title="Ctrl+Y">Redo</button><button id="bClear">Clear</button></fieldset>
-  <fieldset class="placement-controls"><legend>Placement</legend><select id="placementMode" aria-label="Placement mode" title="Drop from above, or position a piece directly at a chosen floor."><option value="drop">Drop from above</option><option value="direct">Direct placement</option></select><div id="directControls" class="direct-controls" hidden><label title="Column of the leftmost cube of the held piece.">Column <input id="placeCol" type="number" min="1" max="8" value="1" step="1"></label><label title="Row of the front-to-back footprint anchor.">Row <input id="placeRow" type="number" min="1" max="6" value="1" step="1"></label><label title="Lowest floor occupied by the held piece; 1F touches the floor.">Base floor <input id="placeFloor" type="number" min="1" max="200" value="1" step="1"></label><button id="bPlaceDirect" class="main" type="button" disabled title="Place at the selected coordinates if the cells are free.">Place piece</button><span id="directStatus" role="status"></span></div></fieldset>
+  <fieldset class="placement-controls"><legend>Placement</legend><select id="placementMode" aria-label="Placement mode" title="Drop from above, or position a piece directly at a chosen floor."><option value="drop">Drop from above</option><option value="direct">Direct placement</option></select><div id="directControls" class="direct-controls" hidden><label title="Column of the leftmost cube of the held piece.">Column <input id="placeCol" type="number" min="1" max="8" value="1" step="1"></label><label title="Row of the front-to-back footprint anchor.">Row <input id="placeRow" type="number" min="1" max="6" value="1" step="1"></label><label title="Lowest floor occupied by the held piece; 1F touches the floor.">Base floor <input id="placeFloor" type="number" min="1" max="200" value="1" step="1"></label><button id="bPlaceDirect" class="main" type="button" disabled title="Place at the selected coordinates if the cells are free.">Place piece</button><div id="directStatusSlot" class="direct-status-slot"><span id="directStatus" role="status"></span></div></div></fieldset>
   <fieldset><legend>Style</legend><label>Colours <select id="colours"><option value="original">Original</option><option value="poster">Poster</option><option value="sorbet">Sorbet</option><option value="ocean">Ocean</option><option value="forest">Forest</option><option value="neon">Neon</option><option value="pencil">Pencil sketch</option></select></label><label>Background <select id="bg"><option value="white">White</option><option value="paper" selected>Paper</option><option value="night">Night</option><option value="dark">Dark gray</option><option value="none">Transparent</option></select></label><label><input type="checkbox" id="faces" checked> Faces</label><label><input type="checkbox" id="letters" checked> Letters</label><label title="Include the floor in artwork or show the grid in layer plans. The editing guide stays visible in Edit."><input type="checkbox" id="exportFloor" checked> Floor in artwork</label><button id="bResetStyle" type="button" title="Reset appearance without changing your pieces">Reset style</button></fieldset>
   <fieldset><legend>View</legend><button data-view="0,0.08">Front</button><button data-view="0.7,0.6">Corner</button><button data-view="0,1.5">Top</button><label id="layerSelectWrap" hidden>Layer <select id="layerSelection"><option value="all">All floors</option></select></label></fieldset>
   <fieldset class="image-framing"><legend>Image framing</legend><label title="Fit adapts the canvas to the current artwork or layer sheet.">Shape <select id="imageShape"><option value="fit">Fit</option><option value="1">Square</option><option value="0.75">Portrait 3:4</option><option value="1.3333">Wide 4:3</option><option value="0.5625">Portrait 9:16</option><option value="1.7778">Wide 16:9</option></select></label><label title="Pixel count of the longer side of the PNG.">Long edge <input type="number" id="imageEdge" min="256" max="4096" step="1" value="2000"> px</label><label title="Extra space around the artwork.">Margin <input type="number" id="imageMargin" min="0" max="30" step="1" value="6"> %</label><div class="image-dimensions"><span>PNG size</span> <output id="exportDimensions" aria-label="PNG dimensions">—</output></div></fieldset>
@@ -109,6 +109,20 @@ function aimDirectAt(column) {
   const anchor=anchorForColumn(hand.shape,column,fig.width,fig.depth);
   if (anchor) setDirectAnchor([anchor[0],directAnchor()[1],anchor[1]]);
 }
+// Reserve the largest of the localized status messages in the same grid cell.
+// The invisible copies affect sizing only, never focus or screen-reader announcements.
+const placementMessages = {
+  idle: ['Pick a piece to position.','ピースを選んでください。'],
+  valid: ['Fits!','配置できます！'],
+  invalid: ['Blocked or outside the grid.','重なっているか、範囲外です。']
+};
+for (const message of Object.values(placementMessages)) {
+  const sizing = document.createElement('span');
+  sizing.className = 'direct-status-measure';
+  sizing.setAttribute('aria-hidden','true');
+  $('directStatusSlot').append(sizing);
+  Pento.set(sizing,...message);
+}
 function syncPlacementControls(candidate) {
   const direct=placementMode==='direct';
   $('directControls').hidden=!direct;
@@ -118,16 +132,9 @@ function syncPlacementControls(candidate) {
   $('bPlaceDirect').disabled=!direct||!candidate?.valid;
   if (!direct) return;
   const status=$('directStatus');
-  if (!hand) {
-    Pento.set(status,'Pick a piece to position.','ピースを選んでください。');
-    status.dataset.state='idle';
-  } else if (candidate?.valid) {
-    Pento.set(status,'Fits!','配置できます！');
-    status.dataset.state='valid';
-  } else {
-    Pento.set(status,'Blocked or outside the grid.','重なっているか、範囲外です。');
-    status.dataset.state='invalid';
-  }
+  const state = !hand ? 'idle' : candidate?.valid ? 'valid' : 'invalid';
+  Pento.set(status,...placementMessages[state]);
+  status.dataset.state=state;
 }
 // after a piece leaves, whatever it was holding up falls
 function settle() {
