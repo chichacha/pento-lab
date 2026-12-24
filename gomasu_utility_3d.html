@@ -15,16 +15,16 @@
 <div id="app">
 <header>
   <div class="title"><div class="title-copy"><h1>PentoStack</h1><p>3D illustration</p></div><nav aria-label="Explore Pento Lab"><a href="index.html">← Pento Lab</a><a href="gomasu_utility_2d.html">PentoFigure</a><a class="guide-link" href="#guide">How to use</a><div data-language-switch></div></nav></div>
-  <fieldset><legend>Floor</legend><label>Width <input type="number" id="width" min="3" max="16" value="8"></label><label>Depth <input type="number" id="depth" min="3" max="16" value="6"></label></fieldset>
+  <fieldset><legend>Floor</legend><label>Width <input type="number" id="width" min="3" max="16" value="8"></label><label>Depth <input type="number" id="depth" min="3" max="16" value="6"></label><label title="Height is calculated from the stacked pieces.">Height <output id="stackHeight" aria-label="Stack height">0</output></label></fieldset>
   <fieldset><legend>Piece</legend><button id="bTurn" title="R">Turn</button><button id="bTip" title="T">Tip</button><button id="bRoll" title="E">Roll</button><button id="bCancel" title="Delete">Remove</button><button id="bUndo" title="Ctrl+Z">Undo</button><button id="bRedo" title="Ctrl+Y">Redo</button><button id="bClear">Clear</button></fieldset>
-  <fieldset><legend>Style</legend><label>Colours <select id="colours"><option value="original">Original</option><option value="poster">Poster</option><option value="sorbet">Sorbet</option><option value="ocean">Ocean</option><option value="forest">Forest</option><option value="neon">Neon</option><option value="pencil">Pencil sketch</option></select></label><label>Background <select id="bg"><option value="white">White</option><option value="paper" selected>Paper</option><option value="night">Night</option><option value="dark">Dark gray</option><option value="none">Transparent</option></select></label><label><input type="checkbox" id="faces" checked> Faces</label><label><input type="checkbox" id="letters" checked> Letters</label><label title="See the change in Artwork preview. The editing guide stays visible in Edit."><input type="checkbox" id="exportFloor" checked> Floor in artwork</label><button id="bResetStyle" type="button" title="Reset appearance without changing your pieces">Reset style</button></fieldset>
-  <fieldset><legend>View</legend><button data-view="0,0.08">Front</button><button data-view="0.7,0.6">Corner</button><button data-view="0,1.5">Top</button></fieldset>
-  <fieldset class="image-framing"><legend>Image framing</legend><label title="Fit crops around the visible sculpture at the current angle.">Shape <select id="imageShape"><option value="fit">Fit</option><option value="1">Square</option><option value="0.75">Portrait 3:4</option><option value="1.3333">Wide 4:3</option><option value="0.5625">Portrait 9:16</option><option value="1.7778">Wide 16:9</option></select></label><label title="Pixel count of the longer side of the PNG.">Long edge <input type="number" id="imageEdge" min="256" max="4096" step="1" value="2000"> px</label><label title="Extra space around the artwork.">Margin <input type="number" id="imageMargin" min="0" max="30" step="1" value="6"> %</label><div class="image-dimensions"><span>PNG size</span> <output id="exportDimensions" aria-label="PNG dimensions">—</output></div></fieldset>
-  <fieldset><legend>Save</legend><label>Project name <input type="text" id="name" value="sculpture" maxlength="60"></label><label>Step <input type="number" id="stepNumber" value="1" min="1" max="999999" step="1"></label><div class="next-image"><span>Next PNG</span> <output id="nextImage" for="name stepNumber">sculpture_001.png</output></div><button id="bPng" class="main" title="Save the current numbered PNG without advancing the step.">Save image</button><button id="bStep" title="Save the numbered PNG, then advance the step.">Save step</button><button id="bJson" title="Save the editable composition as JSON.">Save project</button><button id="bOpen" title="Open a saved JSON project.">Open project</button><div class="save-location"><button id="bFolder" type="button">Choose location</button><button id="bDownloads" type="button" hidden>Use downloads</button><span id="saveDestination" role="status">Browser downloads</span></div></fieldset>
+  <fieldset><legend>Style</legend><label>Colours <select id="colours"><option value="original">Original</option><option value="poster">Poster</option><option value="sorbet">Sorbet</option><option value="ocean">Ocean</option><option value="forest">Forest</option><option value="neon">Neon</option><option value="pencil">Pencil sketch</option></select></label><label>Background <select id="bg"><option value="white">White</option><option value="paper" selected>Paper</option><option value="night">Night</option><option value="dark">Dark gray</option><option value="none">Transparent</option></select></label><label><input type="checkbox" id="faces" checked> Faces</label><label><input type="checkbox" id="letters" checked> Letters</label><label title="Include the floor in artwork or show the grid in layer plans. The editing guide stays visible in Edit."><input type="checkbox" id="exportFloor" checked> Floor in artwork</label><button id="bResetStyle" type="button" title="Reset appearance without changing your pieces">Reset style</button></fieldset>
+  <fieldset><legend>View</legend><button data-view="0,0.08">Front</button><button data-view="0.7,0.6">Corner</button><button data-view="0,1.5">Top</button><label id="layerSelectWrap" hidden>Layer <select id="layerSelection"><option value="all">All floors</option></select></label></fieldset>
+  <fieldset class="image-framing"><legend>Image framing</legend><label title="Fit adapts the canvas to the current artwork or layer sheet.">Shape <select id="imageShape"><option value="fit">Fit</option><option value="1">Square</option><option value="0.75">Portrait 3:4</option><option value="1.3333">Wide 4:3</option><option value="0.5625">Portrait 9:16</option><option value="1.7778">Wide 16:9</option></select></label><label title="Pixel count of the longer side of the PNG.">Long edge <input type="number" id="imageEdge" min="256" max="4096" step="1" value="2000"> px</label><label title="Extra space around the artwork.">Margin <input type="number" id="imageMargin" min="0" max="30" step="1" value="6"> %</label><div class="image-dimensions"><span>PNG size</span> <output id="exportDimensions" aria-label="PNG dimensions">—</output></div></fieldset>
+  <fieldset><legend>Save</legend><label>Project name <input type="text" id="name" value="sculpture" maxlength="60"></label><label>Step <input type="number" id="stepNumber" value="1" min="1" max="999999" step="1"></label><div class="next-image"><span>Next PNG</span> <output id="nextImage" for="name stepNumber">sculpture_001.png</output></div><button id="bPng" class="main" title="Save the current artwork or layer plan without advancing the step.">Save image</button><button id="bStep" title="Save the current artwork or layer plan, then advance the step.">Save step</button><button id="bJson" title="Save the editable composition as JSON.">Save project</button><button id="bOpen" title="Open a saved JSON project.">Open project</button><div class="save-location"><button id="bFolder" type="button">Choose location</button><button id="bDownloads" type="button" hidden>Use downloads</button><span id="saveDestination" role="status">Browser downloads</span></div></fieldset>
   <input type="file" id="file" accept=".json" hidden>
 </header>
 <div id="pool" aria-label="Pieces"></div>
-<div id="stage" aria-label="3D illustration workspace"><div class="studio-view" role="group" aria-label="Workspace view"><button id="bEditView" type="button" aria-pressed="true">Edit</button><button id="bArtworkView" type="button" aria-pressed="false">Artwork preview</button></div><div id="artworkPreview" class="artwork-preview" hidden><div class="artwork-caption">Artwork preview · Return to Edit to place pieces.</div><div class="artwork-image-wrap"><img id="artworkImage" alt="Artwork as it will be saved" hidden><p id="artworkStatus" role="status">Preparing preview…</p></div></div></div>
+<div id="stage" aria-label="3D illustration workspace"><div class="studio-view" role="group" aria-label="Workspace view"><button id="bEditView" type="button" aria-pressed="true">Edit</button><button id="bArtworkView" type="button" aria-pressed="false">Artwork preview</button><button id="bLayersView" type="button" aria-pressed="false" title="Separate the sculpture into top-down floor plans.">Layers</button></div><div id="artworkPreview" class="artwork-preview" hidden><div id="artworkCaption" class="artwork-caption">Artwork preview · Return to Edit to place pieces.</div><div class="artwork-image-wrap"><img id="artworkImage" alt="Artwork as it will be saved" hidden><p id="artworkStatus" role="status">Preparing preview…</p></div></div></div>
 <footer class="figure-footer"><div class="figure-message"><span id="msg" role="status">Pick a piece, then click the floor or another piece to stack it.</span> <div class="studio-treats"><span id="count"></span><button id="bEgg" class="egg-button" type="button" aria-label="Hatch the egg" title="Hatch the egg" aria-expanded="false" aria-controls="examples"><span aria-hidden="true">🥚</span></button><button id="bSweep" class="broom-button" type="button" aria-label="Reset workspace" title="Sweep workspace · Reset to defaults"><span aria-hidden="true">🧹</span></button></div></div><div id="examples" aria-label="Example sculptures" hidden><span class="strip-label">Examples</span><button id="bStackExample" class="stack-example" type="button" title="Load the 5 × 6 × 2 solution"><canvas id="stackExampleThumb" width="128" height="58" aria-hidden="true"></canvas><span>5 × 6 × 2 solution</span></button></div></footer>
 </div>
 <section id="guide">
@@ -38,7 +38,7 @@
 <div class="notes">
 <div><h2>Shortcuts</h2><dl><dt><kbd>R</kbd> or right-click</dt><dd>turn</dd><dt><kbd>T</kbd></dt><dd>tip</dd><dt><kbd>E</kbd></dt><dd>roll</dd><dt><kbd>Delete</kbd></dt><dd>remove the held piece</dd><dt><kbd>Esc</kbd></dt><dd>put a picked-up piece back</dd><dt><kbd>Ctrl / ⌘</kbd> <kbd>Z</kbd> / <kbd>Y</kbd></dt><dd>undo / redo</dd></dl></div>
 <div><h2>Making a how-to</h2><p>Name your project, for example tower. After each move, click Save step to save tower_001.png, tower_002.png and so on. Save image saves the current number without advancing it.</p><p>When the sequence is finished, click Save project once. The editable JSON uses the same project name and remembers the next step number.</p><p>Pencil sketch colours suit printed guides.</p></div>
-<div><h2>Share your work</h2><p>The floor width and depth guide placement; the height grows as you stack pieces. Switch off Floor in artwork to crop around just the sculpture.</p><p>To start over completely, click the broom. It clears this studio's saved workspace, not your saved project files or language preference.</p><p>Choose a save location once to create a folder named after your project. Without a selected location, files go to your browser downloads with the same project-based names.</p><p><b>Save image</b> exports a PNG. <b>Save project</b> keeps the editable layout as JSON; use <b>Open project</b> to reopen it later or on another computer. Your last layout is saved only in this browser.</p></div>
+<div><h2>Share your work</h2><p>Choose Layers to see the sculpture as separate top-down floor plans, from 1F upwards. Select all floors or one floor. Save image or Save step exports the current view as a PNG.</p><p>The floor width and depth guide placement; the height grows as you stack pieces. Switch off Floor in artwork to crop around just the sculpture.</p><p>To start over completely, click the broom. It clears this studio's saved workspace, not your saved project files or language preference.</p><p>Choose a save location once to create a folder named after your project. Without a selected location, files go to your browser downloads with the same project-based names.</p><p><b>Save image</b> exports a PNG. <b>Save project</b> keeps the editable layout as JSON; use <b>Open project</b> to reopen it later or on another computer. Your last layout is saved only in this browser.</p></div>
 </div>
 </section>
 <script>Pento.init();</script>
@@ -48,6 +48,7 @@ import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
 import {studioFiles,artworkPreview,projectNaming,bindWorkspaceReset,bindExampleEgg} from './studio-tools.js';
 import {framingSettings,fitArtwork,previewDimensions} from './pento-framing.js';
+import {stackHeight,layerPlan,paintLayerSheet} from './pento-layers.js';
 
 const SHAPES = {
   F:[[1,0],[2,0],[0,1],[1,1],[1,2]], I:[[0,0],[0,1],[0,2],[0,3],[0,4]], L:[[0,0],[0,1],[0,2],[0,3],[1,3]],
@@ -58,7 +59,7 @@ const COLORS = {F:'#FFADA6',I:'#FDCFAB',L:'#FEE1A7',N:'#D2E3AD',P:'#6BB091',T:'#
 const BG = {white:'#ffffff', paper:'#f3ece0', night:'#232848', dark:'#2a2a2a', none:null};
 const FRONT = .48;
 const $ = id => document.getElementById(id);
-let artworkMode = null, dimensionTimer = null;
+let artworkMode = null, dimensionTimer = null, layerOptionCount = -1;
 
 // y is height. A piece: {k, cells:[[x,y,z] x5]} in whole squares.
 let fig = {width:8, depth:6, pieces:[]};
@@ -191,12 +192,34 @@ function measureExportFrame() {
 function showExportDimensions(frame) {
   $('exportDimensions').textContent = frame.width + ' × ' + frame.height + ' px';
 }
+function figureForArtwork() {
+  // Match the 3D export: a picked-up piece is restored until it is placed.
+  return hand?.from ? JSON.parse(before) : fig;
+}
+function currentLayerPlan() {
+  return layerPlan(figureForArtwork(),$('layerSelection').value,currentFraming());
+}
+function syncLayerControls() {
+  const height=stackHeight(figureForArtwork()), count=Math.max(1,height);
+  $('stackHeight').textContent=String(height);
+  if(count===layerOptionCount)return;
+  const select=$('layerSelection'), selected=select.value;
+  // Keep the translated static “All floors” option; numbered floors are universal.
+  while(select.options.length>1)select.remove(1);
+  for(let number=1;number<=count;number++){
+    const option=document.createElement('option');option.value=String(number);option.textContent=number+'F';
+    select.append(option);
+  }
+  select.value=Number(selected)>=1&&Number(selected)<=count?selected:'all';
+  layerOptionCount=count;
+}
 function scheduleExportDimensions() {
   clearTimeout(dimensionTimer);
   dimensionTimer = setTimeout(() => {
-    // The final screenshot restores an unplaced picked-up piece first.
-    if (hand?.from) return;
-    try { showExportDimensions(measureExportFrame()); } catch (e) {}
+    try {
+      if(artworkMode?.mode()==='layers') showExportDimensions(currentLayerPlan());
+      else if(!hand?.from) showExportDimensions(measureExportFrame());
+    } catch (e) {}
   }, 120);
 }
 function aimAtArtwork(frame) {
@@ -266,6 +289,7 @@ function render() {
   for (const id of ['bTurn', 'bTip', 'bRoll', 'bCancel']) $(id).disabled = !hand;
   $('bUndo').disabled = !undo.length;
   $('bRedo').disabled = !redo.length;
+  syncLayerControls();
   Pento.set($('count'), `${fig.pieces.length} ${fig.pieces.length === 1 ? 'piece' : 'pieces'}, ${highest()} high`, `${fig.pieces.length} ピース、高さ ${highest()} マス`);
   draw();
 }
@@ -506,7 +530,10 @@ $('bCancel').onclick = remove;
 $('bUndo').onclick = () => step(undo, redo);
 $('bRedo').onclick = () => step(redo, undo);
 $('bClear').onclick = () => { hand = null; fig.pieces = []; commit(); };
-for (const b of document.querySelectorAll('[data-view]')) b.onclick = () => { [yaw, pitch] = b.dataset.view.split(',').map(Number); draw(); keep(); };
+for (const b of document.querySelectorAll('[data-view]')) b.onclick = () => {
+  if(artworkMode?.mode()==='layers') artworkMode.edit();
+  [yaw, pitch] = b.dataset.view.split(',').map(Number); draw(); keep();
+};
 for (const id of ['width', 'depth']) $(id).onchange = () => {
   release();
   const v = Math.round(+$(id).value), i = id === 'width' ? 0 : 2;
@@ -518,12 +545,17 @@ for (const id of ['width', 'depth']) $(id).onchange = () => {
 for (const id of ['faces', 'bg']) $(id).onchange = () => { keep(); render(); };
 $('letters').onchange = $('colours').onchange = () => { keep(); thumbnails(); render(); };
 
-$('exportFloor').onchange = () => { keep(); scheduleExportDimensions(); artworkMode.show(); };
+function showFramingPreview() {
+  if(artworkMode.mode()==='layers') artworkMode.refresh();
+  else artworkMode.show();
+}
+$('exportFloor').onchange = () => { keep(); scheduleExportDimensions(); showFramingPreview(); };
+$('layerSelection').onchange = () => { scheduleExportDimensions(); artworkMode.refresh(); };
 for (const id of ['imageShape','imageEdge','imageMargin']) $(id).onchange = () => {
   restoreFraming(currentFraming());
   keep();
   scheduleExportDimensions();
-  artworkMode.show();
+  showFramingPreview();
 };
 $('bResetStyle').onclick = () => {
   restorePresentation({colours:'original',bg:'paper',faces:true,letters:true,floor:true,yaw:.6,pitch:.55,zoom:1});
@@ -566,7 +598,24 @@ function picture(maxEdge) {
     render();
   }
 }
-artworkMode = artworkPreview(picture, () => !exporting);
+function layerPicture(maxEdge) {
+  const plan=currentLayerPlan(),canvas=document.createElement('canvas');
+  showExportDimensions(plan);
+  const colours=$('colours').value;
+  paintLayerSheet(canvas,plan,{
+    colors:colours==='original'?COLORS:PALETTES[colours]||COLORS,
+    floor:$('exportFloor').checked,letters:$('letters').checked,background:BG[$('bg').value]
+  },maxEdge);
+  return new Promise((resolve,reject)=>canvas.toBlob(blob=>blob?resolve(blob):reject(new Error('Could not encode PNG')),'image/png'));
+}
+artworkMode = artworkPreview(picture, () => !exporting, {
+  layers:layerPicture,
+  onModeChange(mode) {
+    $('layerSelectWrap').hidden=mode!=='layers';
+    syncLayerControls();
+    scheduleExportDimensions();
+  }
+});
 function syncFileControls() {
   files.setBusy(exporting);
   naming.setBusy(exporting);
@@ -575,11 +624,11 @@ function syncFileControls() {
 async function savePicture(advance = false) {
   if (exporting) return false;
   exporting = true; syncFileControls();
-  const project = naming.projectName(), name = naming.pngStem();
+  const project = naming.projectName(), name = naming.pngStem(), layerMode = artworkMode.mode()==='layers';
   try {
     release();
     render();
-    const png = await picture();
+    const png = await (layerMode?layerPicture():picture());
     if (!await files.save(name + '.png', png, project)) return false;
     if (advance && naming.pngStem() === name) {
       naming.advance();
@@ -625,6 +674,7 @@ function open(text) {
   }
   fig = next;
   hand = null;
+  $('layerSelection').value = 'all';
   $('width').value = fig.width;
   $('depth').value = fig.depth;
   naming.restore(d);

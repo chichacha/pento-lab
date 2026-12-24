@@ -161,46 +161,55 @@ export function bindExampleEgg(onHatch = () => {}) {
 
 // Preview uses the same capture function and framing as PNG output, at a smaller
 // resolution. It never changes the editor, selection or recorded animation.
-export function artworkPreview(capture, ready = () => true) {
+export function artworkPreview(capture, ready = () => true, options = {}) {
   const $ = id => document.getElementById(id);
   const panel = $('artworkPreview'), image = $('artworkImage'), status = $('artworkStatus');
-  const editor = $('bEditView'), artwork = $('bArtworkView');
-  let active = false, queued = false, capturing = false, revision = 0, url = null;
+  const editor = $('bEditView'), artwork = $('bArtworkView'), layerButton = $('bLayersView'), caption = $('artworkCaption');
+  let mode = 'edit', queued = false, capturing = false, revision = 0, url = null;
+  const active = () => mode !== 'edit';
   function clearImage() {
     image.removeAttribute('src');
     image.hidden = true;
     if (url) URL.revokeObjectURL(url);
     url = null;
   }
-  function setActive(next) {
-    active = next;
+  function setMode(next) {
+    if (next === 'layers' && !options.layers) return;
+    const changed = mode !== next;
+    mode = next;
     revision++;
-    panel.hidden = !active;
-    editor.setAttribute('aria-pressed', String(!active));
-    artwork.setAttribute('aria-pressed', String(active));
+    panel.hidden = !active();
+    editor.setAttribute('aria-pressed', String(mode === 'edit'));
+    artwork.setAttribute('aria-pressed', String(mode === 'artwork'));
+    layerButton?.setAttribute('aria-pressed', String(mode === 'layers'));
     const canvas = $('stage').querySelector('canvas');
-    if (canvas) { canvas.style.visibility = active ? 'hidden' : ''; canvas.inert = active; }
-    if (!active) clearImage();
-    else {
+    if (canvas) { canvas.style.visibility = active() ? 'hidden' : ''; canvas.inert = active(); }
+    if (changed || !active()) clearImage();
+    if (caption) {
+      if (mode === 'layers') Pento.set(caption, 'Layers · Top-down floor plans from bottom to top.', '各層の平面図 · 下の段から順に表示します。');
+      else Pento.set(caption, 'Artwork preview · Return to Edit to place pieces.', '作品プレビュー · ピースの配置は「編集」に戻って行います。');
+    }
+    if (active()) {
       status.hidden = false;
       Pento.set(status, 'Preparing preview…', 'プレビューを準備中…');
       refresh();
     }
+    options.onModeChange?.(mode);
   }
   function refresh() {
-    if (!active || capturing || queued || !ready()) return;
+    if (!active() || capturing || queued || !ready()) return;
     queued = true;
     requestAnimationFrame(async () => {
       queued = false;
-      if (!active || !ready()) return;
+      if (!active() || !ready()) return;
       const rev = ++revision;
       try {
         // Suppress refresh calls made by the capture's own editor restoration.
         capturing = true;
-        const pending = capture(1000);
+        const pending = (mode === 'layers' ? options.layers : capture)(1000);
         capturing = false;
         const blob = await pending;
-        if (!active || rev !== revision) return;
+        if (!active() || rev !== revision) return;
         const nextUrl = URL.createObjectURL(blob);
         clearImage();
         url = nextUrl;
@@ -208,7 +217,7 @@ export function artworkPreview(capture, ready = () => true) {
         image.hidden = false;
         status.hidden = true;
       } catch (e) {
-        if (active && rev === revision) {
+        if (active() && rev === revision) {
           clearImage();
           status.hidden = false;
           Pento.set(status, 'Preview unavailable: ' + e.message, 'プレビューできませんでした：' + Pento.error(e));
@@ -216,9 +225,10 @@ export function artworkPreview(capture, ready = () => true) {
       } finally { capturing = false; }
     });
   }
-  editor.onclick = () => setActive(false);
-  artwork.onclick = () => setActive(true);
-  $('pool').addEventListener('pointerdown', () => { if (active) setActive(false); }, true);
-  $('pool').addEventListener('keydown', () => { if (active) setActive(false); }, true);
-  return {refresh, show:() => setActive(true), edit:() => setActive(false)};
+  editor.onclick = () => setMode('edit');
+  artwork.onclick = () => setMode('artwork');
+  if (layerButton && options.layers) layerButton.onclick = () => setMode('layers');
+  $('pool').addEventListener('pointerdown', () => { if (active()) setMode('edit'); }, true);
+  $('pool').addEventListener('keydown', () => { if (active()) setMode('edit'); }, true);
+  return {refresh, show:() => setMode('artwork'), edit:() => setMode('edit'), mode:()=>mode, showLayers:()=>setMode('layers')};
 }

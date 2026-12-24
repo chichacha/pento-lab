@@ -101,3 +101,9 @@ kbd{font:inherit;font-weight:700;background:#fff;border:1.5px solid var(--ink);b
 #imageMargin{width:56px}
 .image-dimensions{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:.83rem;color:#53618b}
 .image-dimensions output{font-weight:700;font-variant-numeric:tabular-nums;color:var(--ink);white-space:nowrap}
+
+/* The layer selector belongs to the decomposed view, not the 3D editor. */
+#layerSelectWrap[hidden]{display:none}
+#stackHeight{min-width:28px;text-align:center;font-weight:700;font-variant-numeric:tabular-nums;background:var(--paper);border:1.5px solid var(--ink);border-radius:7px;padding:4px 6px}
+.studio-view{max-width:calc(100% - 20px);flex-wrap:wrap}
+@media(max-width:480px){.studio-view{max-width:calc(100% - 14px)}}

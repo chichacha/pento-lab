@@ -5,6 +5,18 @@
 (() => {
   'use strict';
   const dictionary = {
+  "Fit adapts the canvas to the current artwork or layer sheet.": "表示中の作品や層の平面図に合わせて画像の範囲を調整します。",
+  "Save the current artwork or layer plan without advancing the step.": "現在表示している作品や層の平面図を保存します。手順番号は進みません。",
+  "Save the current artwork or layer plan, then advance the step.": "現在表示している作品や層の平面図を保存して、次の手順番号に進みます。",
+  "Include the floor in artwork or show the grid in layer plans. The editing guide stays visible in Edit.": "作品に床を含めるか、層の平面図にマス目を表示するか選びます。編集画面では床が常に表示されます。",
+  "Height": "高さ",
+  "Stack height": "立体の高さ",
+  "Height is calculated from the stacked pieces.": "積み重ねたピースから高さを計算します。",
+  "Layer": "層",
+  "All floors": "すべての層",
+  "Layers": "層ごとの表示",
+  "Separate the sculpture into top-down floor plans.": "立体を層ごとの平面図に分けて表示します。",
+  "Choose Layers to see the sculpture as separate top-down floor plans, from 1F upwards. Select all floors or one floor. Save image or Save step exports the current view as a PNG.": "「層ごとの表示」を選ぶと、1Fから順に立体を平面図に分けて表示します。すべての層、または1つの層を選べます。「画像を保存」や「手順を保存」で表示中の図をPNGとして保存します。",
   "Image framing": "画像の範囲",
   "Fit crops around the visible sculpture at the current angle.": "選んだ角度から見える作品全体に合わせます。",
   "Pixel count of the longer side of the PNG.": "PNG画像の長辺のピクセル数です。",
