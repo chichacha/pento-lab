@@ -1,4 +1,4 @@
-/* Pento Lab: Japanese by default, English on request.
+/* Pento Lab: Japanese for Japanese browsers, English otherwise.
  * Static copy is translated without replacing interactive elements.
  * Runtime labels use Pento.set so switching languages preserves the scene.
  */
@@ -320,10 +320,14 @@
   "Drag to spin the view and scroll to zoom, then press Save image. The floor stays visible while editing; Floor in artwork controls whether it appears in PNG exports.": "ドラッグで視点を回転、スクロールで拡大・縮小。「画像を保存」で書き出します。制作中は床が常に表示されます。「作品に床を表示」でPNGに床を含めるか選べます。"
 };
   const storageKey = 'pento-lab-language';
-  let language = 'ja';
+  // Use the browser's primary language on the first visit.
+  // An explicit choice from the language switch always takes precedence.
+  const browserLanguage = navigator.language || navigator.languages?.[0] || '';
+  let language = /^ja(?:[-_]|$)/i.test(browserLanguage) ? 'ja' : 'en';
   try {
-    if (localStorage.getItem(storageKey) === 'en') language = 'en';
-  } catch { /* Storage may be unavailable; Japanese remains the default. */ }
+    const savedLanguage = localStorage.getItem(storageKey);
+    if (savedLanguage === 'ja' || savedLanguage === 'en') language = savedLanguage;
+  } catch { /* Storage may be unavailable; use the browser language. */ }
 
   const staticText = [];
   const staticAttrs = [];
