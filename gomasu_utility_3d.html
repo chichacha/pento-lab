@@ -21,7 +21,7 @@
   <fieldset><legend>Style</legend><label>Colours <select id="colours"><option value="original">Original</option><option value="poster">Poster</option><option value="sorbet">Sorbet</option><option value="ocean">Ocean</option><option value="forest">Forest</option><option value="neon">Neon</option><option value="pencil">Pencil sketch</option></select></label><label>Background <select id="bg"><option value="white">White</option><option value="paper" selected>Paper</option><option value="night">Night</option><option value="dark">Dark gray</option><option value="none">Transparent</option></select></label><label><input type="checkbox" id="faces" checked> Faces</label><label><input type="checkbox" id="letters" checked> Letters</label><label title="Include the floor in artwork or show the grid in layer plans. The editing guide stays visible in Edit."><input type="checkbox" id="exportFloor" checked> Floor in artwork</label><button id="bResetStyle" type="button" title="Reset appearance without changing your pieces">Reset style</button></fieldset>
   <fieldset><legend>View</legend><button data-view="0,0.08">Front</button><button data-view="0.7,0.6">Corner</button><button data-view="0,1.5">Top</button><label id="layerSelectWrap" hidden>Layer <select id="layerSelection"><option value="all">All floors</option></select></label><label id="layerColumnsWrap" hidden title="Choose how many floor plans appear in each row.">Layer columns <select id="layerColumns"><option value="auto">Auto</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option></select></label></fieldset>
   <fieldset class="image-framing"><legend>Image framing</legend><label title="Fit adapts the canvas to the current artwork or layer sheet.">Shape <select id="imageShape"><option value="fit">Fit</option><option value="1">Square</option><option value="0.75">Portrait 3:4</option><option value="1.3333">Wide 4:3</option><option value="0.5625">Portrait 9:16</option><option value="1.7778">Wide 16:9</option></select></label><label title="Pixel count of the longer side of the PNG.">Long edge <input type="number" id="imageEdge" min="256" max="4096" step="1" value="2000"> px</label><label title="Extra space around the artwork.">Margin <input type="number" id="imageMargin" min="0" max="30" step="1" value="6"> %</label><div class="image-dimensions"><span>PNG size</span> <output id="exportDimensions" aria-label="PNG dimensions">—</output></div></fieldset>
-  <fieldset><legend>Save</legend><label>Project name <input type="text" id="name" value="sculpture" maxlength="60"></label><label>Step <input type="number" id="stepNumber" value="1" min="1" max="999999" step="1"></label><div class="next-image"><span>Next PNG</span> <output id="nextImage" for="name stepNumber">sculpture_001.png</output></div><button id="bPng" class="main" title="Save the current artwork or layer plan without advancing the step.">Save image</button><button id="bStep" title="Save the current artwork or layer plan, then advance the step.">Save step</button><button id="bJson" title="Save the editable composition as JSON.">Save project</button><button id="bOpen" title="Open a saved JSON project.">Open project</button><div class="save-location"><button id="bFolder" type="button">Choose location</button><button id="bDownloads" type="button" hidden>Use downloads</button><span id="saveDestination" role="status">Browser downloads</span></div></fieldset>
+  <fieldset><legend>Save</legend><label>Project name <input type="text" id="name" value="sculpture" maxlength="60"></label><label>Step <input type="number" id="stepNumber" value="1" min="1" max="999999" step="1"></label><div class="next-image"><span>Next PNG</span> <output id="nextImage" for="name stepNumber">sculpture_001.png</output></div><button id="bPng" class="main" title="Save the current artwork or layer plan without advancing the step.">Save image</button><button id="bStep" title="Save the current artwork or layer plan, then advance the step.">Save step</button><button id="bJson" title="Save the editable composition as JSON.">Save project</button><button id="bGlb" type="button" title="Export the placed 3D pieces as a Blender-compatible GLB model.">Export GLB</button><button id="bOpen" title="Open a saved JSON project.">Open project</button><div class="save-location"><button id="bFolder" type="button">Choose location</button><button id="bDownloads" type="button" hidden>Use downloads</button><span id="saveDestination" role="status">Browser downloads</span></div></fieldset>
   <input type="file" id="file" accept=".json" hidden>
 </header>
 <div id="pool" aria-label="Pieces"></div>
@@ -46,6 +46,8 @@
 <script type="module">
 import * as THREE from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import {GLTFExporter} from 'three/addons/exporters/GLTFExporter.js';
+import {exportPlacedGLB} from './pento-glb-export.js';
 import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
 import {studioFiles,artworkPreview,projectNaming,bindWorkspaceReset,bindExampleEgg,appendPieceTile,syncPieceTray} from './studio-tools.js';
 import {framingSettings,fitArtwork,previewDimensions} from './pento-framing.js';
@@ -796,7 +798,7 @@ artworkMode = artworkPreview(picture, () => !exporting, {
 function syncFileControls() {
   files.setBusy(exporting);
   naming.setBusy(exporting);
-  for (const id of ['bPng','bStep','bJson','bOpen','bDownloads','bSweep']) $(id).disabled = exporting;
+  for (const id of ['bPng','bStep','bJson','bGlb','bOpen','bDownloads','bSweep']) $(id).disabled = exporting;
   syncExampleControls();
 }
 async function savePicture(advance = false) {
@@ -825,6 +827,27 @@ async function savePicture(advance = false) {
 
 // A step is a PNG only; projects are saved independently.
 
+$('bGlb').onclick = async () => {
+  if (exporting) return;
+  exporting = true; syncFileControls();
+  const project = naming.projectName(), name = project + '.glb';
+  try {
+    // The placement state is authoritative, including a piece temporarily picked up.
+    // In that case, the last committed composition is the exportable artwork.
+    const placed = hand?.from ? JSON.parse(before).pieces : fig.pieces;
+    const composition = new THREE.Group();
+    composition.name = 'PentoStack';
+    placed.forEach((p, index) => {
+      const character = model(p.k, p.cells);
+      character.name = p.k + '_' + String(index + 1).padStart(3, '0');
+      composition.add(character);
+    });
+    if (!composition.children.length) throw new Error('Place a piece before exporting');
+    const glb = await exportPlacedGLB(new GLTFExporter(), composition);
+    if (await files.save(name, glb, project)) say('Saved ' + name + ' · Import into Blender via File → Import → glTF 2.0', name + ' を保存しました · Blender の「ファイル → インポート → glTF 2.0」で開けます。');
+  } catch (e) { say('Could not export GLB: ' + e.message, 'GLB を書き出せませんでした：' + Pento.error(e)); }
+  finally { exporting = false; syncFileControls(); artworkMode.refresh(); }
+};
 $('bPng').onclick = () => savePicture();
 $('bStep').onclick = () => savePicture(true);
 $('bJson').onclick = async () => {
