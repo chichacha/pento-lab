@@ -97,6 +97,12 @@ pento-lab/
         └── solutions.json # 6 × 10 layouts
 ```
 
+## Social sharing
+
+The five main pages include Open Graph and large-image card metadata, using the shared 1200 × 630 JPEG at `assets/pento-lab-share.jpg`. The image features the original GLB characters, rendered for the notebook-themed cover. Social previews are read from static HTML, independently of the language toggle.
+
+When publishing on a different domain, update the absolute `og:url`, `og:image` and `twitter:image` URLs in all five HTML files to match that deployment. Social networks may cache previews; a new image filename or the platform's preview re-scrape tool can help refresh an existing share.
+
 ## Data and design
 
 - The original GLB character sculptures, props and materials were exported from Blender.
