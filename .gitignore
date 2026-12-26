@@ -1,4 +1,5 @@
 
 .DS_Store
 
-blender/
+blender/renders/
+blender/scenes/
