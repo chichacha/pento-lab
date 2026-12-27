@@ -73,17 +73,16 @@ def key(obj, path, frame, value, index=-1):
     obj.keyframe_insert(path, index=index, frame=frame)
 
 
-class straight_keys:
-    """Keyframes made inside this change at an even speed ("LINEAR") or softly ("BEZIER")."""
-
-    def __init__(self, kind="LINEAR"):
-        self.kind, self.keys = kind, bpy.context.preferences.edit
-
-    def __enter__(self):
-        self.old, self.keys.keyframe_new_interpolation_type = self.keys.keyframe_new_interpolation_type, self.kind
-
-    def __exit__(self, *_):
-        self.keys.keyframe_new_interpolation_type = self.old
+def steady(obj):
+    """Everything this object does goes at an even speed, without slowing down between keyframes."""
+    action = obj.animation_data.action
+    if hasattr(action, "layers") and action.layers:  # Blender 4.4 and newer
+        curves = [c for layer in action.layers for strip in layer.strips for bag in strip.channelbags for c in bag.fcurves]
+    else:
+        curves = action.fcurves
+    for curve in curves:
+        for point in curve.keyframe_points:
+            point.interpolation = "LINEAR"
 
 
 # ------------------------------------------------------------------ FINDING THE PLACES
@@ -165,14 +164,14 @@ def fly(scene, col, s, spots, frames, stretch):
         one, two = (b - a), (c - b)
         bend = (one.x * two.y - one.y * two.x) / max(one.length * two.length, 1e-6)
         leans.append(max(-0.09, min(0.09, bend * 0.55)))
-    with straight_keys():
-        for i in range(frames):
-            near = leans[max(0, i - span // 2):i + span // 2 + 1]
-            turn = (looks[i] - path[i]).to_track_quat("-Z", "Y").to_matrix() @ Matrix.Rotation(sum(near) / len(near), 3, "Z")
-            old = turn.to_euler("XYZ", old) if old else turn.to_euler("XYZ")
-            drone.location, drone.rotation_euler = path[i], old
-            drone.keyframe_insert("location", frame=i + 1)
-            drone.keyframe_insert("rotation_euler", frame=i + 1)
+    for i in range(frames):
+        near = leans[max(0, i - span // 2):i + span // 2 + 1]
+        turn = (looks[i] - path[i]).to_track_quat("-Z", "Y").to_matrix() @ Matrix.Rotation(sum(near) / len(near), 3, "Z")
+        old = turn.to_euler("XYZ", old) if old else turn.to_euler("XYZ")
+        drone.location, drone.rotation_euler = path[i], old
+        drone.keyframe_insert("location", frame=i + 1)
+        drone.keyframe_insert("rotation_euler", frame=i + 1)
+    steady(drone)
     return drone
 
 
@@ -241,52 +240,51 @@ def move_cars(scene, frames):
 
     for car in cars + called(scene, "Bus"):
         taken.add(tile(car.location))
-    with straight_keys():
-        for car in cars:
-            angle = car.rotation_euler.z
-            way = Vector((math.sin(angle), -math.cos(angle)))
-            step, here, reach = (round(way.x) * 10, round(way.y) * 10), tile(car.location), [0, 0]
-            for side, sign in enumerate((1, -1)):
-                now = here
-                for _ in range(4):
-                    now = (now[0] + step[0] * sign, now[1] + step[1] * sign)
-                    if now not in roads or now in taken:
-                        break
-                    taken.add(now)
-                    reach[side] += 5
-            if sum(reach):
-                remember(car)
-                home = car.location.copy()
-                for frame, far in ((1, -reach[1]), (frames, reach[0])):
-                    key(car, "location", frame, home + Vector((way.x * far, way.y * far, 0)))
+    for car in cars:
+        angle = car.rotation_euler.z
+        way = Vector((math.sin(angle), -math.cos(angle)))
+        step, here, reach = (round(way.x) * 10, round(way.y) * 10), tile(car.location), [0, 0]
+        for side, sign in enumerate((1, -1)):
+            now = here
+            for _ in range(4):
+                now = (now[0] + step[0] * sign, now[1] + step[1] * sign)
+                if now not in roads or now in taken:
+                    break
+                taken.add(now)
+                reach[side] += 5
+        if sum(reach):
+            remember(car)
+            home = car.location.copy()
+            for frame, far in ((1, -reach[1]), (frames, reach[0])):
+                key(car, "location", frame, home + Vector((way.x * far, way.y * far, 0)))
+            steady(car)
 
 
 def move_little_things(scene, frames, fps):
     chance = random.Random(12)
-    with straight_keys("BEZIER"):
-        for obj in called(scene, "Boat", "Duck"):  # bob on the water
-            remember(obj)
-            z, x, wait = obj.location.z, obj.rotation_euler.x, chance.randrange(fps)
-            for i, frame in enumerate(range(1 - wait, frames + fps, int(fps * 1.2))):
-                up = 1 if i % 2 else -1
-                key(obj, "location", frame, z + 0.05 * up, 2)
-                key(obj, "rotation_euler", frame, x + 0.04 * up, 0)
-        people = next((c for c in scene.collection.children if c.name.split(".")[0] == "Characters"), None)
-        for obj in people.objects if people else ():  # small hops of joy
-            standing = obj.rotation_mode == "XYZ" and abs(obj.rotation_euler.x) + abs(obj.rotation_euler.y) < 0.01
-            if obj.parent or not standing or obj.name.split(".")[0] not in COLOURS or 0.5 < obj.location.z < 1:
-                continue
-            remember(obj)
-            z, frame = obj.location.z, chance.randrange(5, fps * 3)
-            while frame < frames:
-                for step, up in ((0, 0), (5, 0.42), (10, 0), (14, 0.25), (18, 0)):
-                    key(obj, "location", frame + step, z + up, 2)
-                frame += chance.randrange(fps * 2, fps * 5)
-    with straight_keys():
-        for obj in called(scene, "Cloud"):
-            remember(obj)
-            key(obj, "location", 1, obj.location.x, 0)
-            key(obj, "location", frames, obj.location.x + 14, 0)
+    for obj in called(scene, "Boat", "Duck"):  # bob on the water
+        remember(obj)
+        z, x, wait = obj.location.z, obj.rotation_euler.x, chance.randrange(fps)
+        for i, frame in enumerate(range(1 - wait, frames + fps, int(fps * 1.2))):
+            up = 1 if i % 2 else -1
+            key(obj, "location", frame, z + 0.05 * up, 2)
+            key(obj, "rotation_euler", frame, x + 0.04 * up, 0)
+    people = next((c for c in scene.collection.children if c.name.split(".")[0] == "Characters"), None)
+    for obj in people.objects if people else ():  # small hops of joy
+        standing = obj.rotation_mode == "XYZ" and abs(obj.rotation_euler.x) + abs(obj.rotation_euler.y) < 0.01
+        if obj.parent or not standing or obj.name.split(".")[0] not in COLOURS or 0.5 < obj.location.z < 1:
+            continue
+        remember(obj)
+        z, frame = obj.location.z, chance.randrange(5, fps * 3)
+        while frame < frames:
+            for step, up in ((0, 0), (5, 0.42), (10, 0), (14, 0.25), (18, 0)):
+                key(obj, "location", frame + step, z + up, 2)
+            frame += chance.randrange(fps * 2, fps * 5)
+    for obj in called(scene, "Cloud"):
+        remember(obj)
+        key(obj, "location", 1, obj.location.x, 0)
+        key(obj, "location", frames, obj.location.x + 14, 0)
+        steady(obj)
 
 
 def balloons(scene, col, spots, start, fps):
@@ -314,15 +312,15 @@ def balloons(scene, col, spots, start, fps):
         col.objects.link(obj)
         home = spots["clock tower"] + Vector((-5 + chance.uniform(-3.5, 3.5), -3 + chance.uniform(-3.5, 3.5), -4))
         first = start + i * 7
-        with straight_keys():
-            key(obj, "scale", first - 1, (0.001,) * 3)
-            key(obj, "scale", first + 6, (1,) * 3)
-            for k in range(9):
-                drift = Vector((0.5 * math.sin(k * 1.3 + i), 0.5 * math.cos(k * 1.1 + i), 0))
-                if k == 8:
-                    key(obj, "scale", first + k * fps * 2 - 40, (1,) * 3)
-                    key(obj, "scale", first + k * fps * 2, (0.001,) * 3)
-                key(obj, "location", first + k * fps * 2, home + drift + Vector((k * 0.9, k * 0.4, 5.5 + k * 4.2)))
+        key(obj, "scale", first - 1, (0.001,) * 3)
+        key(obj, "scale", first + 6, (1,) * 3)
+        for k in range(9):
+            drift = Vector((0.5 * math.sin(k * 1.3 + i), 0.5 * math.cos(k * 1.1 + i), 0))
+            if k == 8:
+                key(obj, "scale", first + k * fps * 2 - 40, (1,) * 3)
+                key(obj, "scale", first + k * fps * 2, (0.001,) * 3)
+            key(obj, "location", first + k * fps * 2, home + drift + Vector((k * 0.9, k * 0.4, 5.5 + k * 4.2)))
+        steady(obj)
 
 
 # ------------------------------------------------------------------ PANEL

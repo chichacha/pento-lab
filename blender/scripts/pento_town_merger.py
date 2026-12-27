@@ -11,6 +11,7 @@ Pento Town: reusable town pieces for Blender (written for 5.2 LTS)
      Render this still     a big, sharp picture of what the camera sees
      Make asset library    every piece in Blender's Asset Browser, to drag into any scene
      Export for the web    one .glb per piece, plus town.json describing them all (yours only)
+     Export this map       the whole map you are looking at as one .glb, ready to show on a website
 3. To mix in your sister's pieces, choose "Sister's folder" (the one with AudienceBench, Balloon, BigTree...),
    the map "Two sisters' island", and whose pieces to use. Her files are only read, never changed.
 4. Her stories are here as maps too, drawn by this script, so they need none of her files:
@@ -1849,10 +1850,23 @@ def build_sea(col, rows, where):
     edge = [(c, r) for c, r in land if any((c + i, r + j) not in land for i in (-1, 0, 1) for j in (-1, 0, 1))]
 
     def draw(b):
-        for c, r in edge:
-            x, y, _ = where(c, r)
-            for extra, z, colour in ((1.3, -1.035, FOAM), (5.5, -1.05, WATER)):
-                b.box((TILE + extra, TILE + extra, 0.02), (x, y, z), colour, 0)
+        for extra, z, colour in ((1.3, -1.025, FOAM), (5.5, -1.04, WATER)):
+            k = (TILE + extra) / 2  # one flat sheet: overlapping ones would show dark patches
+            spots = [where(c, r) for c, r in edge]
+            across, along = (sorted({round(q[i] + d, 3) for q in spots for d in (-k, k)}) for i in (0, 1))
+            part, corners = bmesh.new(), {}
+
+            def corner(x, y):
+                if (x, y) not in corners:
+                    corners[x, y] = part.verts.new((x, y, z))
+                return corners[x, y]
+
+            for x0, x1 in zip(across, across[1:]):
+                for y0, y1 in zip(along, along[1:]):
+                    x, y = (x0 + x1) / 2, (y0 + y1) / 2
+                    if any(abs(q[0] - x) < k and abs(q[1] - y) < k for q in spots):
+                        part.faces.new((corner(x0, y0), corner(x1, y0), corner(x1, y1), corner(x0, y1)))
+            b.merge(part, colour, False)
 
     one_off(col, "Shore", draw)
     mesh = bpy.data.meshes.new("Sea")
@@ -1902,6 +1916,18 @@ def find_lot(rows, c, r, seen):
     return lot
 
 
+def steady(obj):
+    """Everything this object does goes at an even speed, without slowing down between keyframes."""
+    action = obj.animation_data.action
+    if hasattr(action, "layers") and action.layers:  # Blender 4.4 and newer
+        curves = [c for layer in action.layers for strip in layer.strips for bag in strip.channelbags for c in bag.fcurves]
+    else:
+        curves = action.fcurves
+    for curve in curves:
+        for point in curve.keyframe_points:
+            point.interpolation = "LINEAR"
+
+
 def build_wheel(col, place):
     """The big wheel. It turns once in 24 seconds, and the cabins stay upright. Press Play."""
     x, y, z = place
@@ -1913,14 +1939,12 @@ def build_wheel(col, place):
         seat = one_off(col, f"Cabin {letter}", lambda b, letter=letter: cabin(b, letter))
         seat.parent, seat.location = ring, (WHEEL * math.cos(a), 0, WHEEL * math.sin(a))
         parts.append((seat, -1))
-    keys = bpy.context.preferences.edit
-    old, keys.keyframe_new_interpolation_type = keys.keyframe_new_interpolation_type, "LINEAR"
     for obj, way in parts:
         for frame, turns in ((1, 0), (7201, 10)):
             obj.rotation_euler.y = way * turns * math.tau
             obj.keyframe_insert("rotation_euler", index=1, frame=frame)
+        steady(obj)
         obj.rotation_euler.y = 0
-    keys.keyframe_new_interpolation_type = old
 
 
 def build_lot(col, street, mark, cells, where, shots, crowd):
@@ -3048,6 +3072,81 @@ class PENTO_OT_town_library(bpy.types.Operator):
         return {"FINISHED"}
 
 
+def lots_for_web():
+    """What stands on each numbered lot, using only pieces that are exported. 0, 0 is the middle of the lot."""
+    lots = {}
+    for number, (name, tile, things) in LOTS.items():
+        pieces = []
+        for model, scale, x, y, turn in things:
+            piece = model if model in PIECES else TWINS.get(model)
+            if piece:
+                size = scale if model in PIECES else scale * TWIN_SIZE.get(model, 1)
+                pieces.append({"id": piece, "x": x, "y": y, "turn": turn, "scale": round(size, 3)})
+        lots[number] = {"label": name, "ground": tile, "pieces": pieces}
+    return lots
+
+
+class PENTO_OT_town_export_map(bpy.types.Operator):
+    bl_idname = "pento_town.export_map"
+    bl_label = "Export this map as one file"
+    bl_description = "The whole map in one .glb, without the open sea, clouds, lights and cameras"
+
+    def execute(self, context):
+        scene, s = context.scene, context.scene.pento_town
+        if not scene.get("pento_map"):
+            self.report({"ERROR"}, "Build a map first")
+            return {"CANCELLED"}
+        if s.folder.startswith("//") and not bpy.data.filepath:
+            self.report({"ERROR"}, "Save the .blend first, or choose an export folder")
+            return {"CANCELLED"}
+        if context.mode != "OBJECT":
+            self.report({"ERROR"}, "Press Tab to leave Edit Mode first")
+            return {"CANCELLED"}
+        folder = bpy.path.abspath(s.folder)
+        os.makedirs(folder, exist_ok=True)
+        path = os.path.join(folder, scene.name.lower().replace(" ", "_") + ".glb")
+        chosen, active, now = list(context.selected_objects), context.view_layer.objects.active, scene.frame_current
+        first, last = scene.frame_start, scene.frame_end
+        leave = {o for c in scene.collection.children if c.name.split(".")[0] in ("Clouds", "After dark", "Intro") for o in c.all_objects}
+        wanted = [o for o in scene.objects if o.type in {"MESH", "EMPTY", "ARMATURE", "CURVE", "FONT"}
+                  and o not in leave and o.name.split(".")[0] != "Sea"]
+        parked = []
+        for obj in wanted:  # the drone movie has its own movements: leave them out
+            if "intro_home" in obj and obj.animation_data and obj.animation_data.action:
+                data = obj.animation_data
+                parked.append((obj, data.action, getattr(data, "action_slot", None)))
+                data.action = None
+                home = list(obj["intro_home"])
+                obj.location, obj.rotation_euler = home[:3], home[3:]
+        moving = any(o.animation_data and o.animation_data.action for o in wanted)
+        if s.plan in ISLANDS:  # one turn of the big wheel, so it loops
+            scene.frame_start, scene.frame_end = 1, 721
+        for obj in chosen:
+            obj.select_set(False)
+        for obj in wanted:
+            obj.select_set(True)
+        plain_colours(True)
+        try:
+            bpy.ops.export_scene.gltf(filepath=path, export_format="GLB", use_selection=True, use_active_scene=True,
+                                      export_animations=moving, export_animation_mode="SCENE", export_anim_scene_split_object=False, export_frame_range=True,
+                                      export_frame_step=24 if s.plan in ISLANDS else 2)
+        finally:
+            plain_colours(False)
+            scene.frame_start, scene.frame_end = first, last
+            for obj, action, slot in parked:
+                obj.animation_data.action = action
+                if slot:
+                    obj.animation_data.action_slot = slot
+            for obj in wanted:
+                obj.select_set(False)
+            for obj in chosen:
+                obj.select_set(True)
+            context.view_layer.objects.active = active
+            scene.frame_set(now)
+        self.report({"INFO"}, f"Saved {path} ({os.path.getsize(path) / 1e6:.0f} MB)")
+        return {"FINISHED"}
+
+
 class PENTO_OT_town_export(bpy.types.Operator):
     bl_idname = "pento_town.export"
     bl_label = "Export for the web"
@@ -3086,6 +3185,7 @@ class PENTO_OT_town_export(bpy.types.Operator):
         plain_colours(False)
         with open(os.path.join(folder, "town.json"), "w", encoding="utf-8") as fh:
             json.dump({"format": "pento-town", "version": 2, "tile": TILE, "island": ISLAND, "map": TOWN, "puzzle": PUZZLE,
+                       "together": TOGETHER, "lots": lots_for_web(),
                        "pieces": listing}, fh, indent=1, ensure_ascii=False)
         for obj in chosen:
             obj.select_set(True)
@@ -3136,7 +3236,9 @@ class PENTO_PT_town(bpy.types.Panel):
         layout.separator()
         layout.operator("pento_town.library")
         props("folder")
-        layout.operator("pento_town.export")
+        layout.operator("pento_town.export", text="Export every piece")
+        if context.scene.get("pento_map"):
+            layout.operator("pento_town.export_map")
 
 
 def guess_repo():
@@ -3152,7 +3254,7 @@ def guess_repo():
 
 
 CLASSES = (PentoTownSettings, PENTO_OT_town_add, PENTO_OT_town_build, PENTO_OT_town_library,
-           PENTO_OT_town_export,
+           PENTO_OT_town_export, PENTO_OT_town_export_map,
            PENTO_OT_town_shot, PENTO_OT_town_closer, PENTO_OT_town_still, PENTO_PT_town)
 
 
