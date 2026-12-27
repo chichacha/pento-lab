@@ -1,5 +1,13 @@
 import { THREE, $, json, prop, displayAsset, createStage } from './scene.js';
 import { motionEnvelope, projectedEnvelope } from './toolbox-framing.js';
+import { getDiscovery, discoveryPath } from './discoveries.js';
+
+const from = new URLSearchParams(location.search).get('from');
+if (getDiscovery(from) && from !== 'X') {
+  const back = $('tool-discovery-back');
+  back.href = discoveryPath(from);
+  Pento.set(back, 'Back to the discovery →', 'はっけんにもどる →');
+}
 
 // The prop registry contains just names and model references.
 const buttons = new Map();

@@ -75,3 +75,80 @@
   .rotation-scene{min-height:275px}
 }
 @media(prefers-reduced-motion:reduce){.turn-layer{transition:none}}
+
+/* The three new secret activities use the original character palette.
+   The grids work without 3D and every interaction also has a button. */
+[data-discovery="U"] {--discovery-color:#85d7ef}
+[data-discovery="W"] {--discovery-color:#cbbbe8}
+[data-discovery="F"] {--discovery-color:#ffada6}
+:is([data-discovery="U"],[data-discovery="W"],[data-discovery="F"]) .host-stage {
+  background:radial-gradient(ellipse,#fffdfb,color-mix(in srgb,var(--discovery-color) 38%,#faf5ee));
+}
+.play-scene {
+  --cell-ink:color-mix(in srgb,var(--discovery-color) 30%,#433743);
+  position:relative;isolation:isolate;display:flex;flex-direction:column;align-items:center;gap:1rem;
+  border-radius:18px;padding:1.05rem .65rem;background:color-mix(in srgb,var(--discovery-color) 21%,#fffdf8);
+}
+.play-instruction {font-size:.93rem;line-height:1.6;text-align:center;margin:0;max-width:34ch}
+.play-grid {
+  display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));grid-template-rows:repeat(var(--rows),minmax(0,1fr));
+  aspect-ratio:var(--cols) / var(--rows);width:min(67%,245px);gap:3px;isolation:isolate;
+}
+.play-cell {
+  display:grid;place-items:center;min-width:0;min-height:0;border:1px solid #61515c23;
+  border-radius:7px;background:#fff9;color:#453d45;font-size:clamp(1.1rem,4vw,1.8rem);font-weight:900;
+  transition:background .2s ease,border-color .2s ease;
+}
+.play-cell.filled {
+  background:var(--discovery-color);border:2px solid color-mix(in srgb,var(--discovery-color) 40%,#594b57);
+  box-shadow:inset 0 2px 0 #fff7;
+}
+.fit-board,.fit-tray {width:min(79%,306px)}
+.fit-target {
+  width:100%;height:100%;padding:0;min-width:0;border:2px dashed var(--cell-ink);border-radius:7px;
+  color:var(--cell-ink);background:#fff9;font-size:clamp(1.4rem,4vw,2.4rem);
+}
+.fit-target:hover:not(:disabled),.fit-target.over {background:#fff5be;border-color:#a87525}
+.fit-target.placed {opacity:1;background:#f7d66f;border:2px solid #a87525;color:#6e4e20;cursor:default}
+.fit-tray {display:grid;place-items:center}
+.little-square {
+  display:grid;place-items:center;width:calc((100% - 6px) / 3);aspect-ratio:1;padding:0;border-radius:9px;
+  background:#f7d66f;border:2px solid #a87525;color:#6e4e20;font-size:1.8rem;box-shadow:0 3px 0 #a8752533;
+  cursor:grab;touch-action:none;position:relative;z-index:3;
+}
+.little-square:hover:not(:disabled) {background:#ffe48f;border-color:#a87525}
+.little-square.dragging {cursor:grabbing;transition:none;box-shadow:0 6px 14px #47331a33}
+.fit-equation,.step-readout {font-size:1.45rem;font-weight:900;text-align:center;margin:0;font-variant-numeric:tabular-nums}
+.route-board .walker {background:#67577f;color:#fff;border-color:#493d60}
+.route-board .destination:not(.walker) {background:#fff3d2;color:#8f651b;border-color:#c6a45e}
+.route-board .destination.walker {color:#ffe18e}
+.play-controls {margin:.9rem 0 .6rem}
+.play-controls button {min-height:44px}
+.play-result {border-top:1px solid var(--line);padding:.7rem .2rem .1rem;min-height:66px}
+.play-message {font-size:1.03rem;line-height:1.65;font-weight:700;margin:0}
+.pose-collection {margin-top:.7rem;padding-top:.7rem;border-top:1px solid var(--line)}
+.collection-heading {display:flex;align-items:center;justify-content:space-between;gap:.5rem;margin:0 0 .55rem}
+.collection-heading h3 {font-size:1rem;margin:0;font-weight:900}
+.collection-count {font-size:1.05rem;font-weight:900;font-variant-numeric:tabular-nums}
+.collection-shelf {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.45rem}
+.collection-slot {position:relative;display:grid;place-items:center;aspect-ratio:1;border:1px dashed #bdb2b7;border-radius:12px;background:#f7f3ee}
+.collection-slot .mini-grid {width:72%;gap:1px;visibility:hidden}
+.collection-slot .play-cell {border:0;background:transparent;border-radius:3px;box-shadow:none}
+.collection-slot .play-cell.filled {background:var(--discovery-color);border:1px solid color-mix(in srgb,var(--discovery-color) 46%,#594b57)}
+.collection-slot.found {border:1px solid #d9ced2;background:#fffdf8}
+.collection-slot.found .mini-grid {visibility:visible}
+.empty-slot {position:absolute;font-size:1.25rem;font-weight:900;color:#958792}
+.collection-slot.found .empty-slot {display:none}
+@media(max-width:440px) {
+  .play-grid {width:min(75%,235px)}
+  .fit-board,.fit-tray {width:min(88%,286px)}
+  .collection-slot .mini-grid {width:76%}
+  .play-controls button {font-size:.86rem;padding:.55rem .7rem}
+}
+/* Compact sticker-sized collections on both large and small screens. */
+.collection-slot {aspect-ratio:1.35}
+.collection-slot .mini-grid {max-width:68px}
+[data-discovery="W"] .collection-shelf {grid-template-columns:repeat(6,minmax(0,1fr))}
+@media(max-width:600px) {
+  [data-discovery="W"] .collection-shelf {grid-template-columns:repeat(3,minmax(0,1fr))}
+}

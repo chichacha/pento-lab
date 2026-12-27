@@ -1,4 +1,5 @@
 import { THREE, IDS, reduced, $, json, model, createStage, makeTray } from './scene.js';
+import { getDiscovery, discoveryPath } from './discoveries.js';
 
 const stage = createStage($('stage'));
 const DEFAULT_ELEVATION = Math.atan2(2.7, 25);
@@ -71,7 +72,14 @@ function showInfo(id) {
   Pento.set($('quote'), d?.quote_en ?? '', d?.quote ?? '');
   Pento.set($('story'), d?.story_en ?? '', d?.story ?? '');
   // Discovery is a quiet story-specific link, not part of the public menu.
-  $('discovery-link').hidden = id !== 'X';
+  const secret = getDiscovery(id);
+  const entrance = $('discovery-link');
+  entrance.hidden = !secret;
+  if (secret) {
+    const link = entrance.querySelector('a');
+    link.href = discoveryPath(id);
+    Pento.set(link, ...secret.title.map(title => title + ' →'));
+  }
   $('orientations').textContent = d?.orientation_count ?? '—';
   document.documentElement.style.setProperty('--accent', d?.color ?? '#e3d9da');
   for (const [letter, button] of buttons) button.setAttribute('aria-pressed', String(letter === id));

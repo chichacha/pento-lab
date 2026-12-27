@@ -1,6 +1,49 @@
-// The symmetry experiment works without WebGL. The GLBs are optional
-// illustrations; the mathematical shape comes from characters.json.
+// The activities work without WebGL; the host and prop are optional GLB
+// illustrations. All four activities use the designs in characters.json.
+import { getDiscovery, discoveryToolPath } from './discoveries.js';
+import { startU, startW, startF } from './discovery-activities.js';
 const $ = id => document.getElementById(id);
+const route = () => {
+  const id = location.hash.slice(1).toUpperCase();
+  return getDiscovery(id) ? id : 'X';
+};
+const characterId = route(), secret = getDiscovery(characterId);
+const activities = { U:startU, W:startW, F:startF };
+// A change of character starts a fresh little activity, without any
+// shared progress or stale animation loop from the previous host.
+addEventListener('hashchange', () => {
+  if (route() !== characterId) location.reload();
+});
+
+function prepareNewDiscovery() {
+  document.documentElement.dataset.discovery = characterId;
+  if (characterId === 'X') return;
+  Pento.set($('discovery-topic'), 'Pento Discovery', 'ペントのちいさなはっけん');
+  Pento.set($('discovery-title'), ...secret.title);
+  Pento.set($('discovery-intro'), ...secret.intro);
+  Pento.set(document.querySelector('title'), ...secret.title.map(t => t + ' | Pento Lab'));
+  Pento.set(document.querySelector('meta[name="description"]'), ...secret.intro, 'content');
+  const heading = document.createElement('h2');
+  heading.id = 'experiment-title';
+  Pento.set(heading, ...secret.activity);
+  const status = document.createElement('p');
+  status.id = 'shape-status';
+  status.setAttribute('role', 'status');
+  Pento.set(status, 'Getting ready…', 'じゅんびちゅう…');
+  $('discovery-experiment').replaceChildren(heading, status);
+  $('discovery-note').hidden = true;
+  // The host's labels are filled from characters.json after it loads.
+  for (const id of ['host-name', 'host-quote', 'host-story']) $(id).textContent = '';
+  $('host-character-link').href = 'models.html#' + characterId;
+  Pento.set($('host-character-link'), 'Back to the character →', 'キャラクターにもどる →');
+  $('host-tool-link').href = discoveryToolPath(characterId, secret.prop);
+  Pento.set($('host-tool-link'), 'Explore the ' + secret.tool[0] + ' →', secret.tool[1] + 'を みてみよう →');
+  $('discovery-toolbox-link').href = discoveryToolPath(characterId);
+  Pento.set($('discovery-toolbox-link'), 'Explore the rest of the toolbox →', 'ほかのどうぐも みてみよう →');
+  Pento.set($('host-stage'), '3D character and tool', '3Dのキャラクターとどうぐ', 'aria-label');
+  Pento.set($('host-status'), 'Loading our little friends…', 'おともだちを よんでいるよ…');
+}
+prepareNewDiscovery();
 let cells = [], turns = 0;
 const controls = ['turn-left', 'turn-right', 'turn-reset', 'show-marker'];
 const positions = {
@@ -59,15 +102,26 @@ async function startExperiment() {
   const response = await fetch(new URL('./data/characters.json', import.meta.url));
   if (!response.ok) throw new Error('Character data unavailable');
   const list = await response.json();
-  const host = list.find(character => character.shape === 'X');
-  if (!host || !Array.isArray(host.design?.cells)) throw new Error('X design unavailable');
-  cells = host.design.cells;
+  const host = list.find(character => character.shape === characterId);
+  cells = host?.design?.cells;
+  if (!Array.isArray(cells) || cells.length !== 5 ||
+      cells.some(cell => !Array.isArray(cell) || cell.length !== 2 || !cell.every(Number.isInteger)) ||
+      new Set(cells.map(toKey)).size !== 5) throw new Error('Character design unavailable');
+  Pento.set($('host-name'), host.name_en, host.name_ja);
+  Pento.set($('host-quote'), host.quote_en, secret.quote_ja ?? host.quote);
+  Pento.set($('host-story'), ...(secret.story ?? [host.story_en, host.story]));
+
+  if (characterId !== 'X') {
+    Pento.set($('host-character-link'), 'Meet ' + host.name_en + ' →', host.name_ja + 'に あいにいく →');
+    document.documentElement.style.setProperty('--discovery-color', host.color);
+    const experiment = $('discovery-experiment');
+    experiment.replaceChildren();
+    activities[characterId](experiment, cells, secret);
+    return;
+  }
   if (normalize(cells) !== normalize([[1,0],[0,1],[1,1],[2,1],[1,2]])) {
     throw new Error('The experiment requires the five-cell X design.');
   }
-  Pento.set($('host-name'), host.name_en, host.name_ja);
-  Pento.set($('host-quote'), host.quote_en, host.quote);
-  Pento.set($('host-story'), host.story_en, host.story);
   for (let y = 0; y < 3; y++) for (let x = 0; x < 3; x++) tile($('grid'), x, y, 'grid-square');
   for (const [x, y] of cells) {
     tile($('outline'), x, y, 'outline-square');
@@ -87,8 +141,8 @@ async function startHostPreview() {
   const { THREE, model, prop, displayAsset, createStage } = await import('./scene.js');
   const stage = createStage($('host-stage'));
   const loaded = await Promise.allSettled([
-    model('X').then(source => displayAsset(source, 3.8)),
-    prop('compass').then(source => displayAsset(source, 2.8))
+    model(characterId).then(source => displayAsset(source, 3.8)),
+    prop(secret.prop).then(source => displayAsset(source, 2.8))
   ]);
   const group = new THREE.Group();
   const positions = [-1.65, 1.85];
@@ -113,7 +167,15 @@ async function startHostPreview() {
 
 startExperiment().catch(error => {
   console.error(error);
-  Pento.set($('shape-status'), 'Could not load the X shape.', 'Xの形を読み込めませんでした。');
+  let status = $('shape-status');
+  if (!status) {
+    status = document.createElement('p');
+    status.id = 'shape-status';
+    status.setAttribute('role', 'status');
+    $('discovery-experiment').replaceChildren(status);
+  }
+  status.hidden = false;
+  Pento.set(status, 'Could not start the activity.', 'あそびを はじめられませんでした。');
 });
 startHostPreview().catch(error => {
   console.error(error);
