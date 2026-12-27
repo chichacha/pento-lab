@@ -5,6 +5,7 @@
 (() => {
   'use strict';
   const dictionary = {
+  "Drag to orbit · Scroll or pinch to zoom · + / − keys": "ドラッグで回転 · スクロールまたはピンチで拡大・縮小 · ＋ / − キー",
   "Play animation": "アニメーションを再生",
   "Pause animation": "アニメーションを一時停止",
   "Discover": "発見する",

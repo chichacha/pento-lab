@@ -4,7 +4,8 @@ import { THREE, $, json, prop, displayAsset, createStage } from './scene.js';
 const buttons = new Map();
 const motionPreference = matchMedia('(prefers-reduced-motion: reduce)');
 let tools = [], current = 0, request = 0;
-let stage = null, pivot = null, drag = null;
+let stage = null, pivot = null;
+const pointers = new Map();
 let yaw = 0, pitch = 0;
 let mixer = null, action = null, animationRoot = null, playing = false;
 const status = $('tool-status');
@@ -32,10 +33,21 @@ function releaseAnimation() {
   animationRoot = null;
   setPlaying(false);
 }
+// Orthographic zoom changes only the viewer, not the source GLB or animation.
+const MIN_ZOOM = .65, MAX_ZOOM = 4;
+function setZoom(value) {
+  if (!stage || !Number.isFinite(value)) return;
+  stage.camera.zoom = THREE.MathUtils.clamp(value, MIN_ZOOM, MAX_ZOOM);
+  stage.camera.updateProjectionMatrix();
+}
+function zoomBy(factor) {
+  setZoom(stage.camera.zoom * factor);
+}
 function reset() {
   yaw = .35;
   pitch = -.22;
   if (pivot) pivot.rotation.set(pitch, yaw, 0, 'YXZ');
+  setZoom(1);
 }
 function rotate(dx, dy) {
   yaw += dx;
@@ -51,24 +63,46 @@ function initStage() {
     reset();
     const canvas = stage.renderer.domElement;
     canvas.tabIndex = 0;
-    Pento.set(canvas, '3D tool. Drag or use arrow keys to orbit.', '3Dの道具。ドラッグまたは矢印キーで視点を変えられます。', 'aria-label');
+    Pento.set(canvas,
+      '3D tool. Drag or use arrow keys to orbit. Scroll, pinch, or use plus and minus keys to zoom. Home resets the view.',
+      '3Dの道具。ドラッグまたは矢印キーで視点を変えられます。スクロール、ピンチ、プラス・マイナスキーで拡大・縮小できます。Homeキーで視点を戻せます。',
+      'aria-label');
+    const pinchDistance = () => {
+      const [a, b] = pointers.values();
+      return a && b ? Math.hypot(a.x - b.x, a.y - b.y) : 0;
+    };
     canvas.addEventListener('pointerdown', event => {
-      if (event.button !== 0 || drag) return;
-      drag = {id: event.pointerId, x: event.clientX, y: event.clientY};
+      if (event.button !== 0 || pointers.size >= 2) return;
+      pointers.set(event.pointerId, {x: event.clientX, y: event.clientY});
       canvas.setPointerCapture(event.pointerId);
     });
     canvas.addEventListener('pointermove', event => {
-      if (!drag || event.pointerId !== drag.id) return;
-      rotate((event.clientX - drag.x) * .013, (event.clientY - drag.y) * .013);
-      drag.x = event.clientX;
-      drag.y = event.clientY;
+      const prior = pointers.get(event.pointerId);
+      if (!prior) return;
+      const distance = pinchDistance();
+      pointers.set(event.pointerId, {x: event.clientX, y: event.clientY});
+      if (pointers.size === 2) {
+        const nextDistance = pinchDistance();
+        if (distance > 1 && nextDistance > 1) zoomBy(nextDistance / distance);
+      } else {
+        rotate((event.clientX - prior.x) * .013, (event.clientY - prior.y) * .013);
+      }
     });
     for (const type of ['pointerup', 'pointercancel', 'lostpointercapture']) {
-      canvas.addEventListener(type, event => { if (drag?.id === event.pointerId) drag = null; });
+      canvas.addEventListener(type, event => pointers.delete(event.pointerId));
     }
+    canvas.addEventListener('wheel', event => {
+      // Capture the wheel only inside the viewer; the rest of the page scrolls normally.
+      event.preventDefault();
+      const pixels = event.deltaY * (event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? canvas.clientHeight : 1);
+      zoomBy(Math.exp(THREE.MathUtils.clamp(-pixels * .002, -1, 1)));
+    }, {passive: false});
     canvas.addEventListener('keydown', event => {
+      if (event.ctrlKey || event.metaKey || event.altKey) return;
       const moves = {ArrowLeft: [-.2, 0], ArrowRight: [.2, 0], ArrowUp: [0, -.2], ArrowDown: [0, .2]};
       if (event.key === 'Home') { event.preventDefault(); reset(); }
+      else if (event.key === '+' || event.key === '=') { event.preventDefault(); zoomBy(1.2); }
+      else if (event.key === '-' || event.key === '_') { event.preventDefault(); zoomBy(1 / 1.2); }
       else if (moves[event.key]) { event.preventDefault(); rotate(...moves[event.key]); }
     });
     $('tool-play').onclick = () => setPlaying(!playing);
