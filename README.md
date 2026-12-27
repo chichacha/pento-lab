@@ -14,7 +14,7 @@ A pentomino is a shape made from exactly five edge-connected squares. There are 
 | --- | --- |
 | [Meet the twelve](models.html) | Meet the original 3D characters, read their stories, select a friend from the interactive board and orbit around the sculpture. |
 | [Solution gallery](puzzle.html) | Explore 2,339 arrangements of the twelve pieces on a 6 × 10 board. Browse, roll the 3D dice to shuffle, or autoplay the layouts and switch between front and angled views. |
-| [Pento Toolbox](toolbox.html) | Explore sixteen animated mathematical tools in 3D. Play or pause their original Blender animations, orbit the model, and read its bilingual description and related concepts. |
+| [Pento Toolbox](toolbox.html) | Discover sixteen animated tools in 3D. Play or pause their original Blender animations, orbit and zoom, and see their names in English or easy-to-read Japanese. |
 | [Pento Discovery](discovery.html) | Experiment with rotational symmetry by turning the X pentomino in quarter turns. |
 | [PentoFigure — 2D](gomasu_utility_2d.html) | Compose illustrations on a configurable grid. Rotate, flip, duplicate and arrange pieces; experiment with colour palettes and presentation settings. |
 | [PentoStack — 3D](gomasu_utility_3d.html) | Create spatial compositions by turning, tipping, rolling and stacking pieces. Orbit, zoom and capture the sculpture from different viewpoints with adjustable artwork framing or separate top-down floor plans. |
@@ -81,7 +81,7 @@ pento-lab/
 ├── puzzle.js
 ├── gomasu_utility_2d.html  # PentoFigure
 ├── gomasu_utility_3d.html  # PentoStack
-├── toolbox.html            # Mathematical prop gallery
+├── toolbox.html            # Hidden prop gallery
 ├── toolbox.js
 ├── toolbox-framing.js      # View-specific motion envelope fitting
 ├── discovery.html          # Interactive rotational symmetry experiment
@@ -100,7 +100,7 @@ pento-lab/
 ├── utility.css
 └── data/
     ├── characters.json     # Bilingual names and stories, colours, orientations
-    ├── props.json          # Bilingual prop registry and mathematical concepts
+    ├── props.json          # Prop IDs, bilingual names and model paths
     ├── props-models/       # Sixteen Blender GLB exports
     └── models/
         ├── F.glb … Z.glb   # Twelve individual character models

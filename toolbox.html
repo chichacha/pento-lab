@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Pento Toolbox | Pento Lab</title>
-  <meta name="description" content="Explore the mathematical instruments and stationery of Pento Lab.">
+  <meta name="description" content="A little collection of animated tools from Pento Lab.">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700;900&display=swap">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="props.css">
@@ -24,7 +24,7 @@
     </header>
     <section class="intro">
       <h1>Pento Toolbox</h1>
-      <p>Little tools for big discoveries. Pick an instrument and take a closer look.</p>
+      <p>You found our little toolbox! Pick a tool and see how it moves.</p>
     </section>
     <div class="toolbox-layout">
       <section class="toolbox-preview" aria-label="Selected tool">
@@ -43,9 +43,6 @@
         <p class="hint">Drag to orbit · Scroll or pinch to zoom · + / − keys</p>
         <section class="tool-info" aria-live="polite" aria-atomic="true">
           <h2 id="tool-name">—</h2>
-          <p class="story" id="tool-description"></p>
-          <h3>Mathematical ideas</h3>
-          <ul class="concept-list" id="tool-concepts"></ul>
         </section>
       </section>
       <aside class="tool-cabinet">
@@ -54,13 +51,13 @@
         <p class="tool-list-status" id="tool-list-status" role="status"></p>
       </aside>
     </div>
-    <footer><a href="discovery.html">Try a little mathematical discovery →</a></footer>
+    <footer><a href="discovery.html">Back to Uncle Center’s discovery →</a></footer>
   </main>
   <script>Pento.init();</script>
   <script type="module">
     import('./toolbox.js').catch(error => {
       console.error(error);
-      Pento.set(document.getElementById('tool-status'), 'Could not start the toolbox. Check your internet connection.', '道具箱を開けませんでした。ネット接続を確認してください。');
+      Pento.set(document.getElementById('tool-status'), 'Could not start the toolbox. Check your internet connection.', 'どうぐばこをひらけませんでした。ネットにつながっているか、たしかめてね。');
     });
   </script>
 </body>

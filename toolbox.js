@@ -1,7 +1,7 @@
 import { THREE, $, json, prop, displayAsset, createStage } from './scene.js';
 import { motionEnvelope, projectedEnvelope } from './toolbox-framing.js';
 
-// Labels and descriptions of individual props come only from props.json.
+// The prop registry contains just names and model references.
 const buttons = new Map();
 const motionPreference = matchMedia('(prefers-reduced-motion: reduce)');
 let tools = [], current = 0, request = 0;
@@ -24,7 +24,7 @@ function setPlaying(value) {
   const button = $('tool-play');
   button.disabled = !action;
   button.setAttribute('aria-pressed', String(playing));
-  Pento.set(button, playing ? 'Pause animation' : 'Play animation', playing ? 'アニメーションを一時停止' : 'アニメーションを再生');
+  Pento.set(button, playing ? 'Pause animation' : 'Play animation', playing ? 'とめる' : 'うごかす');
 }
 function releaseAnimation() {
   if (mixer && animationRoot) {
@@ -86,7 +86,7 @@ function initStage() {
     canvas.tabIndex = 0;
     Pento.set(canvas,
       '3D tool. Drag or use arrow keys to orbit. Scroll, pinch, or use plus and minus keys to zoom. Home resets the view.',
-      '3Dの道具。ドラッグまたは矢印キーで視点を変えられます。スクロール、ピンチ、プラス・マイナスキーで拡大・縮小できます。Homeキーで視点を戻せます。',
+      '3Dのどうぐ。ドラッグややじるしキーでまわせます。スクロール、ピンチ、プラス・マイナスキーでおおきさをかえられます。Homeキーでもとのむきにもどります。',
       'aria-label');
     const pinchDistance = () => {
       const [a, b] = pointers.values();
@@ -143,21 +143,13 @@ function initStage() {
   } catch (error) {
     console.error(error);
     stage = null;
-    showStatus('3D is unavailable. You can still explore the tool descriptions.', '3D表示を利用できませんが、道具の説明は読めます。');
+    showStatus('3D is unavailable. You can still browse the tools.', '3Dがひょうじできませんが、どうぐのなまえはみられます。');
   }
 }
 
 function showInfo(tool) {
   $('tool-select').value = tool.id;
   Pento.set($('tool-name'), tool.name_en, tool.name_ja);
-  Pento.set($('tool-description'), tool.description_en, tool.description_ja);
-  const list = $('tool-concepts');
-  list.replaceChildren();
-  for (const idea of tool.concepts) {
-    const li = document.createElement('li');
-    list.append(li);
-    Pento.set(li, idea.name_en, idea.name_ja);
-  }
   for (const [id, button] of buttons) button.setAttribute('aria-pressed', String(id === tool.id));
 }
 
@@ -173,7 +165,7 @@ async function select(index) {
   pivot.clear();
   envelope = null;
   reset();
-  showStatus('Loading ' + tool.name_en + '…', tool.name_ja + 'を読み込んでいます…');
+  showStatus('Loading ' + tool.name_en + '…', tool.name_ja + 'をよみこんでいます…');
   try {
     const source = await prop(tool.id);
     if (token !== request) return;
@@ -204,7 +196,7 @@ async function select(index) {
     pivot.clear();
     envelope = null;
     reset();
-    showStatus('Could not load this tool. Select it again to retry.', '道具を読み込めませんでした。もう一度選んでください。');
+    showStatus('Could not load this tool. Select it again to retry.', 'どうぐをよみこめませんでした。もういちどえらんでね。');
   }
 }
 
@@ -232,11 +224,13 @@ function makeCabinet() {
 try {
   const registry = await json('props.json');
   if (!Array.isArray(registry) || !registry.length || registry.some(t =>
-    !t.id || t.model !== `props-models/${t.id}.glb` || !Array.isArray(t.concepts))) {
+    !t || typeof t.id !== 'string' || !/^[a-z][a-z0-9_]*$/.test(t.id) ||
+    t.model !== `props-models/${t.id}.glb` ||
+    typeof t.name_en !== 'string' || !t.name_en.trim() ||
+    typeof t.name_ja !== 'string' || !t.name_ja.trim())) {
     throw new Error('Invalid prop registry');
   }
   // Use the same flat registry order for both desktop and mobile controls.
-  // Keep category metadata in props.json for future discoveries.
   tools = registry;
   makeCabinet();
   initStage();
@@ -250,6 +244,6 @@ try {
   await select(start < 0 ? 0 : start);
 } catch (error) {
   console.error(error);
-  Pento.set($('tool-list-status'), 'Could not read props.json.', 'props.jsonを読み込めませんでした。');
-  showStatus('Could not load the toolbox.', '道具箱を読み込めませんでした。');
+  Pento.set($('tool-list-status'), 'Could not read props.json.', 'props.jsonをよみこめませんでした。');
+  showStatus('Could not load the toolbox.', 'どうぐばこをよみこめませんでした。');
 }

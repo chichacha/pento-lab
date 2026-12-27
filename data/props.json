@@ -1,398 +1,98 @@
 [
   {
     "id": "calculator",
-    "name_ja": "電卓",
+    "name_ja": "でんたく",
     "name_en": "Calculator",
-    "category": "calculation",
-    "model": "props-models/calculator.glb",
-    "description_ja": "数を使った実験や計算の確認に使う道具。",
-    "description_en": "A tool for exploring numbers and checking calculations.",
-    "concepts": [
-      {
-        "id": "arithmetic",
-        "name_ja": "四則演算",
-        "name_en": "Arithmetic"
-      },
-      {
-        "id": "counting",
-        "name_ja": "数を数える",
-        "name_en": "Counting"
-      },
-      {
-        "id": "grouping",
-        "name_ja": "グループ分け",
-        "name_en": "Grouping"
-      }
-    ]
+    "model": "props-models/calculator.glb"
   },
   {
     "id": "compass",
     "name_ja": "コンパス",
     "name_en": "Drawing compass",
-    "category": "geometry",
-    "model": "props-models/compass.glb",
-    "description_ja": "円や弧を描いたり、長さを写し取ったりする道具。",
-    "description_en": "A tool for drawing circles and arcs and transferring distances.",
-    "concepts": [
-      {
-        "id": "circles",
-        "name_ja": "円",
-        "name_en": "Circles"
-      },
-      {
-        "id": "radius",
-        "name_ja": "半径",
-        "name_en": "Radius"
-      },
-      {
-        "id": "distance",
-        "name_ja": "距離",
-        "name_en": "Distance"
-      }
-    ]
+    "model": "props-models/compass.glb"
   },
   {
     "id": "dice",
     "name_ja": "サイコロ",
     "name_en": "Dice",
-    "category": "probability",
-    "model": "props-models/dice.glb",
-    "description_ja": "偶然性を取り入れ、どんな結果が出るかを考える道具。",
-    "description_en": "A tool for introducing chance and exploring possible outcomes.",
-    "concepts": [
-      {
-        "id": "randomness",
-        "name_ja": "ランダム性",
-        "name_en": "Randomness"
-      },
-      {
-        "id": "probability",
-        "name_ja": "確率",
-        "name_en": "Probability"
-      },
-      {
-        "id": "outcomes",
-        "name_ja": "起こりうる結果",
-        "name_en": "Outcomes"
-      }
-    ]
+    "model": "props-models/dice.glb"
   },
   {
     "id": "eraser",
-    "name_ja": "消しゴム",
+    "name_ja": "けしゴム",
     "name_en": "Eraser",
-    "category": "stationery",
-    "model": "props-models/eraser.glb",
-    "description_ja": "描いたものを消したり、考え直したり、空いた空間に注目したりする道具。",
-    "description_en": "A tool for removing marks, revising ideas and exploring empty space.",
-    "concepts": [
-      {
-        "id": "negative_space",
-        "name_ja": "余白・空間",
-        "name_en": "Negative space"
-      },
-      {
-        "id": "iteration",
-        "name_ja": "試行錯誤",
-        "name_en": "Iteration"
-      }
-    ]
+    "model": "props-models/eraser.glb"
   },
   {
     "id": "glue",
     "name_ja": "のり",
     "name_en": "Glue",
-    "category": "stationery",
-    "model": "props-models/glue.glb",
-    "description_ja": "別々の形をつないで、ひとつの作品にまとめる道具。",
-    "description_en": "A tool for joining separate shapes into a composition.",
-    "concepts": [
-      {
-        "id": "connectivity",
-        "name_ja": "つながり",
-        "name_en": "Connectivity"
-      },
-      {
-        "id": "composition",
-        "name_ja": "組み合わせ",
-        "name_en": "Composition"
-      },
-      {
-        "id": "grouping",
-        "name_ja": "グループ分け",
-        "name_en": "Grouping"
-      }
-    ]
+    "model": "props-models/glue.glb"
   },
   {
     "id": "magnifier",
-    "name_ja": "虫めがね",
+    "name_ja": "むしめがね",
     "name_en": "Magnifying glass",
-    "category": "observation",
-    "model": "props-models/magnifier.glb",
-    "description_ja": "細かな部分やパターンをじっくり観察する道具。",
-    "description_en": "A tool for looking closely and discovering small details and patterns.",
-    "concepts": [
-      {
-        "id": "observation",
-        "name_ja": "観察",
-        "name_en": "Observation"
-      },
-      {
-        "id": "scale",
-        "name_ja": "拡大・縮小",
-        "name_en": "Scale"
-      },
-      {
-        "id": "patterns",
-        "name_ja": "パターン",
-        "name_en": "Patterns"
-      }
-    ]
+    "model": "props-models/magnifier.glb"
   },
   {
     "id": "notebook",
     "name_ja": "ノート",
     "name_en": "Notebook",
-    "category": "stationery",
-    "model": "props-models/notebook.glb",
-    "description_ja": "発見を記録したり、アイデアを描いたり、方眼を使って考えたりする道具。",
-    "description_en": "A place to record discoveries, sketch ideas and explore grids.",
-    "concepts": [
-      {
-        "id": "grids",
-        "name_ja": "方眼",
-        "name_en": "Grids"
-      },
-      {
-        "id": "coordinates",
-        "name_ja": "座標",
-        "name_en": "Coordinates"
-      },
-      {
-        "id": "sequences",
-        "name_ja": "数列・順序",
-        "name_en": "Sequences"
-      }
-    ]
+    "model": "props-models/notebook.glb"
   },
   {
     "id": "paperclip",
     "name_ja": "クリップ",
     "name_en": "Paper clip",
-    "category": "stationery",
-    "model": "props-models/paperclip.glb",
-    "description_ja": "関係のあるものをひとまとめにする道具。",
-    "description_en": "A tool for keeping related things together.",
-    "concepts": [
-      {
-        "id": "grouping",
-        "name_ja": "グループ分け",
-        "name_en": "Grouping"
-      },
-      {
-        "id": "classification",
-        "name_ja": "分類",
-        "name_en": "Classification"
-      }
-    ]
+    "model": "props-models/paperclip.glb"
   },
   {
     "id": "pencil",
     "name_ja": "えんぴつ",
     "name_en": "Pencil",
-    "category": "stationery",
-    "model": "props-models/pencil.glb",
-    "description_ja": "形を描いたり、位置に印をつけたり、アイデアを試したりする道具。",
-    "description_en": "A tool for sketching shapes, marking positions and trying new ideas.",
-    "concepts": [
-      {
-        "id": "lines",
-        "name_ja": "直線",
-        "name_en": "Lines"
-      },
-      {
-        "id": "coordinates",
-        "name_ja": "座標",
-        "name_en": "Coordinates"
-      },
-      {
-        "id": "translation",
-        "name_ja": "平行移動",
-        "name_en": "Translation"
-      }
-    ]
+    "model": "props-models/pencil.glb"
   },
   {
     "id": "protractor",
-    "name_ja": "分度器",
+    "name_ja": "ぶんどき",
     "name_en": "Protractor",
-    "category": "geometry",
-    "model": "props-models/protractor.glb",
-    "description_ja": "角度を測ったり、回転について考えたりする道具。",
-    "description_en": "A tool for measuring angles and exploring turns.",
-    "concepts": [
-      {
-        "id": "angles",
-        "name_ja": "角度",
-        "name_en": "Angles"
-      },
-      {
-        "id": "rotation",
-        "name_ja": "回転",
-        "name_en": "Rotation"
-      }
-    ]
+    "model": "props-models/protractor.glb"
   },
   {
     "id": "ruler",
-    "name_ja": "定規",
+    "name_ja": "じょうぎ",
     "name_en": "Ruler",
-    "category": "measurement",
-    "model": "props-models/ruler.glb",
-    "description_ja": "長さを測ったり、直線を引いたりする道具。",
-    "description_en": "A tool for measuring lengths and drawing straight lines.",
-    "concepts": [
-      {
-        "id": "length",
-        "name_ja": "長さ",
-        "name_en": "Length"
-      },
-      {
-        "id": "distance",
-        "name_ja": "距離",
-        "name_en": "Distance"
-      },
-      {
-        "id": "perimeter",
-        "name_ja": "周の長さ",
-        "name_en": "Perimeter"
-      }
-    ]
+    "model": "props-models/ruler.glb"
   },
   {
     "id": "scissors",
     "name_ja": "はさみ",
     "name_en": "Scissors",
-    "category": "stationery",
-    "model": "props-models/scissors.glb",
-    "description_ja": "形を切り分け、組み合わせ方を考える道具。",
-    "description_en": "A tool for cutting shapes apart and exploring how they can be recombined.",
-    "concepts": [
-      {
-        "id": "dissection",
-        "name_ja": "分割",
-        "name_en": "Dissection"
-      },
-      {
-        "id": "composition",
-        "name_ja": "組み合わせ",
-        "name_en": "Composition"
-      },
-      {
-        "id": "symmetry",
-        "name_ja": "対称性",
-        "name_en": "Symmetry"
-      }
-    ]
+    "model": "props-models/scissors.glb"
   },
   {
     "id": "set_square",
-    "name_ja": "三角定規",
+    "name_ja": "さんかくじょうぎ",
     "name_en": "Set square",
-    "category": "geometry",
-    "model": "props-models/set_square.glb",
-    "description_ja": "直線を引いたり、直角を調べたりする道具。",
-    "description_en": "A tool for drawing straight lines and exploring right angles.",
-    "concepts": [
-      {
-        "id": "triangles",
-        "name_ja": "三角形",
-        "name_en": "Triangles"
-      },
-      {
-        "id": "right_angles",
-        "name_ja": "直角",
-        "name_en": "Right angles"
-      },
-      {
-        "id": "parallel_lines",
-        "name_ja": "平行線",
-        "name_en": "Parallel lines"
-      }
-    ]
+    "model": "props-models/set_square.glb"
   },
   {
     "id": "set_square_60",
-    "name_ja": "三角定規（60°）",
+    "name_ja": "さんかくじょうぎ（60°）",
     "name_en": "60° set square",
-    "category": "geometry",
-    "model": "props-models/set_square_60.glb",
-    "description_ja": "角度や図形の作図について考える三角形の道具。",
-    "description_en": "A triangular drawing tool for exploring angles and geometric constructions.",
-    "concepts": [
-      {
-        "id": "triangles",
-        "name_ja": "三角形",
-        "name_en": "Triangles"
-      },
-      {
-        "id": "angles",
-        "name_ja": "角度",
-        "name_en": "Angles"
-      },
-      {
-        "id": "right_angles",
-        "name_ja": "直角",
-        "name_en": "Right angles"
-      }
-    ]
+    "model": "props-models/set_square_60.glb"
   },
   {
     "id": "sharpener",
-    "name_ja": "えんぴつ削り",
+    "name_ja": "えんぴつけずり",
     "name_en": "Pencil sharpener",
-    "category": "stationery",
-    "model": "props-models/sharpener.glb",
-    "description_ja": "えんぴつの芯を整える道具。仕組みを観察するきっかけにもなる。",
-    "description_en": "A tool for keeping pencils ready to draw; its mechanism can inspire closer observation of shapes.",
-    "concepts": [
-      {
-        "id": "observation",
-        "name_ja": "観察",
-        "name_en": "Observation"
-      },
-      {
-        "id": "geometry",
-        "name_ja": "図形",
-        "name_en": "Geometry"
-      }
-    ]
+    "model": "props-models/sharpener.glb"
   },
   {
     "id": "soroban",
     "name_ja": "そろばん",
     "name_en": "Soroban (Japanese abacus)",
-    "category": "calculation",
-    "model": "props-models/soroban.glb",
-    "description_ja": "数の位取りや計算を学ぶ、日本で親しまれている計算道具。",
-    "description_en": "A traditional Japanese counting tool for exploring place value and arithmetic.",
-    "concepts": [
-      {
-        "id": "place_value",
-        "name_ja": "位取り",
-        "name_en": "Place value"
-      },
-      {
-        "id": "counting",
-        "name_ja": "数を数える",
-        "name_en": "Counting"
-      },
-      {
-        "id": "arithmetic",
-        "name_ja": "四則演算",
-        "name_en": "Arithmetic"
-      }
-    ]
+    "model": "props-models/soroban.glb"
   }
 ]
