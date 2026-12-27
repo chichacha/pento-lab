@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pento Toolbox | Pento Lab</title>
+  <meta name="description" content="Explore the mathematical instruments and stationery of Pento Lab.">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700;900&display=swap">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="props.css">
+  <link rel="stylesheet" href="i18n.css">
+  <script src="i18n.js"></script>
+  <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+</head>
+<body>
+  <main class="shell">
+    <header class="masthead">
+      <a class="wordmark" href="index.html">← Pento Lab</a>
+      <nav aria-label="Explore Pento Lab">
+        <a href="models.html">12 characters</a>
+        <a href="puzzle.html">Solution gallery</a>
+        <a href="toolbox.html" aria-current="page">Pento Toolbox</a>
+        <a href="discovery.html">Pento Discovery</a>
+        <div data-language-switch></div>
+      </nav>
+    </header>
+    <section class="intro">
+      <h1>Pento Toolbox</h1>
+      <p>Little tools for big discoveries. Pick an instrument and take a closer look.</p>
+    </section>
+    <div class="toolbox-layout">
+      <section class="toolbox-preview" aria-label="Selected tool">
+        <div class="mobile-tool-picker">
+          <label for="tool-select">Choose a tool</label>
+          <select id="tool-select" disabled></select>
+        </div>
+        <div class="stage tool-stage" id="tool-stage">
+          <p class="stage-status" id="tool-status" role="status">Loading tools…</p>
+        </div>
+        <div class="controls turn-controls">
+          <button type="button" id="tool-prev" aria-label="Previous tool" disabled>←</button>
+          <button type="button" id="tool-reset" disabled>Reset view</button>
+          <button type="button" id="tool-spin" aria-pressed="false" disabled>Auto-spin</button>
+          <button type="button" id="tool-next" aria-label="Next tool" disabled>→</button>
+        </div>
+        <p class="hint">Drag in any direction to orbit · Arrow keys work too</p>
+        <section class="tool-info" aria-live="polite" aria-atomic="true">
+          <p class="eyebrow" id="tool-category"></p>
+          <h2 id="tool-name">—</h2>
+          <p class="story" id="tool-description"></p>
+          <h3>Mathematical ideas</h3>
+          <ul class="concept-list" id="tool-concepts"></ul>
+        </section>
+      </section>
+      <aside class="tool-cabinet">
+        <h2>Choose a tool</h2>
+        <p id="tool-count" class="tool-count"></p>
+        <div class="tool-groups" id="tool-groups"></div>
+        <p class="tool-list-status" id="tool-list-status" role="status"></p>
+      </aside>
+    </div>
+    <footer><a href="discovery.html">Try a little mathematical discovery →</a></footer>
+  </main>
+  <script>Pento.init();</script>
+  <script type="module">
+    import('./toolbox.js').catch(error => {
+      console.error(error);
+      Pento.set(document.getElementById('tool-status'), 'Could not start the toolbox. Check your internet connection.', '道具箱を開けませんでした。ネット接続を確認してください。');
+    });
+  </script>
+</body>
+</html>

@@ -108,3 +108,16 @@ body{margin:0;background-image:linear-gradient(#dbe3f499 1px,transparent 1px),li
  .art{height:105px}.mini-figure{transform:scale(.8) rotate(-4deg)}.stack-illustration{transform:scale(.8) translate(0,7px)}
 }
 @media(prefers-reduced-motion:reduce){.experience,.hero-cta{transition:none}.experience:hover,.hero-cta:hover{transform:none}}
+
+/* The new Discovery cards follow the existing illustrated notebook style. */
+.art-toolbox{position:relative;background:#e3efdf}
+.toolbox-die{width:54px;height:54px;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);gap:3px;padding:8px;background:#fffdf2;border:2px solid var(--ink);border-radius:10px;box-shadow:3px 4px 0 #22356f66;transform:translate(-10px,-8px) rotate(-12deg)}
+.toolbox-die i{border-radius:50%;background:var(--ink);width:7px;height:7px;align-self:center;justify-self:center}
+.toolbox-die i:nth-child(1){grid-area:1/1}.toolbox-die i:nth-child(2){grid-area:1/3}.toolbox-die i:nth-child(3){grid-area:2/2}.toolbox-die i:nth-child(4){grid-area:3/1}.toolbox-die i:nth-child(5){grid-area:3/3}
+.toolbox-ruler{position:absolute;bottom:20%;left:23%;width:65%;height:20px;border:1.5px solid var(--ink);border-radius:3px;background:#fde4a2;box-shadow:2px 3px 0 #22356f66;transform:rotate(-20deg)}
+.toolbox-ruler::before{content:"";display:block;position:absolute;inset:0 3px auto;height:8px;background:repeating-linear-gradient(90deg,var(--ink) 0 1px,transparent 1px 9px)}
+.art-discovery{background:#f6e4ea}
+.discovery-card-grid{position:relative;padding:10px}
+.discovery-card-grid .mini-cross{transform:none;width:91px;height:91px}
+.discovery-rotation{position:absolute;top:-5px;right:-3px;font-size:2rem;line-height:1;color:#5d4773;font-weight:900}
+@media(max-width:440px){.discovery-card-grid{transform:scale(.85)}.toolbox-die{transform:translate(-5px,-10px) rotate(-12deg) scale(.9)}}

@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pento Discovery — Did I even turn? | Pento Lab</title>
+  <meta name="description" content="Explore rotational symmetry with Uncle Center and his five squares.">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700;900&display=swap">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="props.css">
+  <link rel="stylesheet" href="i18n.css">
+  <script src="i18n.js"></script>
+  <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+</head>
+<body>
+  <main class="shell">
+    <header class="masthead">
+      <a class="wordmark" href="index.html">← Pento Lab</a>
+      <nav aria-label="Explore Pento Lab">
+        <a href="models.html">12 characters</a>
+        <a href="puzzle.html">Solution gallery</a>
+        <a href="toolbox.html">Pento Toolbox</a>
+        <a href="discovery.html" aria-current="page">Pento Discovery</a>
+        <div data-language-switch></div>
+      </nav>
+    </header>
+    <section class="intro">
+      <p class="discovery-topic">Pento Discovery · Rotational symmetry</p>
+      <h1>Did I even turn?</h1>
+      <p>Uncle Center insists he turned. Can you tell?</p>
+    </section>
+    <div class="discovery-layout">
+      <section class="experiment" aria-labelledby="experiment-title">
+        <h2 id="experiment-title">Try a quarter turn</h2>
+        <div class="rotation-scene">
+          <div class="angle-readout" aria-hidden="true"><span id="angle">0°</span></div>
+          <div class="shape-board" id="shape-board" aria-hidden="true">
+            <div id="grid" class="shape-grid"></div>
+            <div id="outline" class="shape-layer fixed-outline"></div>
+            <div id="turn-layer" class="shape-layer turn-layer"></div>
+          </div>
+          <div class="rotation-legend">
+            <span><i class="legend-outline"></i>Original outline</span>
+            <span><i class="legend-marker"></i>Tracked square</span>
+          </div>
+          <p id="shape-status" class="stage-status" role="status">Loading the experiment…</p>
+        </div>
+        <div class="controls experiment-controls">
+          <button id="turn-left" type="button" aria-label="Turn 90° anticlockwise" disabled>↶ Turn 90°</button>
+          <button id="turn-right" class="primary-action" type="button" aria-label="Turn 90° clockwise" disabled>Turn 90° ↷</button>
+          <button id="turn-reset" type="button" disabled>Reset</button>
+          <label class="marker-toggle"><input type="checkbox" id="show-marker" checked disabled>Mark one square</label>
+        </div>
+        <div class="experiment-result" aria-live="polite" aria-atomic="true">
+          <p class="eyebrow">What do you notice?</p>
+          <p id="turn-result">Turn the shape and compare the outline.</p>
+          <p id="marker-result"></p>
+        </div>
+      </section>
+      <aside class="discovery-aside">
+        <div class="host-card">
+          <div class="host-stage stage" id="host-stage" aria-label="Uncle Center and a drawing compass">
+            <p id="host-status" class="stage-status" role="status">Loading Uncle Center and the compass…</p>
+          </div>
+          <div class="host-copy">
+            <h2 id="host-name">Uncle Center</h2>
+            <p class="quote" id="host-quote">“I'm right here.”</p>
+            <p id="host-story">Uncle Center looks the same after every quarter turn.</p>
+            <div class="host-links">
+              <a href="models.html#X">Meet Uncle Center →</a>
+              <a href="toolbox.html#compass">Explore the compass →</a>
+            </div>
+          </div>
+        </div>
+        <section class="discovery-note">
+          <h2>Why does it work?</h2>
+          <p>Rotational symmetry means a shape matches its original outline after a turn of less than 360°. The X pentomino matches after 90°, 180° and 270°.</p>
+          <dl class="discovery-facts">
+            <div><dt>Distinct orientations by rotation</dt><dd>1</dd></div>
+            <div><dt>Matching positions in a full turn (including the start)</dt><dd>4</dd></div>
+          </dl>
+          <p class="hint">The shape is symmetric; Uncle Center's face and accessories need not be.</p>
+        </section>
+      </aside>
+    </div>
+    <footer><a href="toolbox.html">Explore the rest of the toolbox →</a></footer>
+  </main>
+  <script>Pento.init();</script>
+  <script type="module">
+    import('./discovery.js').catch(error => {
+      console.error(error);
+      const status = document.getElementById('shape-status');
+      status.hidden = false;
+      Pento.set(status, 'Could not start the experiment.', '実験を開始できませんでした。');
+    });
+  </script>
+</body>
+</html>

@@ -16,14 +16,47 @@ export async function json(path) {
 
 // These are the existing Blender exports, not new approximations of the characters.
 const loader = new GLTFLoader();
-const models = new Map();
-export function model(name) {
-  if (!models.has(name)) {
-    models.set(name, loader.loadAsync(new URL(`models/${name}.glb`, data).href)
+// Cache by the full relative path so identical IDs in different collections
+// never collide. Failed loads are evicted and can be retried.
+const assets = new Map();
+function loadAsset(path) {
+  if (!assets.has(path)) {
+    assets.set(path, loader.loadAsync(new URL(path, data).href)
       .then(gltf => gltf.scene)
-      .catch(error => { models.delete(name); throw error; }));
+      .catch(error => { assets.delete(path); throw error; }));
   }
-  return models.get(name);
+  return assets.get(path);
+}
+
+export function model(name) {
+  return loadAsset(`models/${name}.glb`);
+}
+
+// Props have their own namespace and are only loaded when requested.
+export function prop(id) {
+  if (typeof id !== 'string' || !/^[a-z][a-z0-9_]*$/.test(id)) {
+    return Promise.reject(new Error('Invalid prop ID: ' + id));
+  }
+  return loadAsset(`props-models/${id}.glb`);
+}
+
+// Centre and scale a clone for display. Never modify the cached source,
+// or assume the Blender exports share an origin or scale.
+export function displayAsset(source, diameter = 3) {
+  const asset = source.clone(true);
+  asset.updateMatrixWorld(true);
+  const bounds = new THREE.Box3().setFromObject(asset);
+  const sphere = bounds.getBoundingSphere(new THREE.Sphere());
+  if (bounds.isEmpty() || !Number.isFinite(sphere.radius) || sphere.radius <= 0) {
+    throw new Error('Empty display asset');
+  }
+  const offset = new THREE.Group();
+  offset.position.copy(sphere.center).negate();
+  offset.add(asset);
+  const normalized = new THREE.Group();
+  normalized.add(offset);
+  normalized.scale.setScalar(diameter / (2 * sphere.radius));
+  return normalized;
 }
 
 export function createStage(container) {
