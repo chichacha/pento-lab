@@ -15,11 +15,14 @@ A pentomino is a shape made from exactly five edge-connected squares. There are 
 | [Meet the twelve](models.html) | Meet the original 3D characters, read their stories, select a friend from the interactive board and orbit around the sculpture. |
 | [Solution gallery](puzzle.html) | Explore 2,339 arrangements of the twelve pieces on a 6 × 10 board. Browse, roll the 3D dice to shuffle, or autoplay the layouts and switch between front and angled views. |
 | [Pento Toolbox](toolbox.html) | Discover sixteen animated tools in 3D. Play or pause their original Blender animations, orbit and zoom, and see their names in English or easy-to-read Japanese. |
+| [Pento Town](town.html) | A hidden gallery of concept renders from the little world in development. |
 | [Pento Discovery](discovery.html) | Four little secret activities: turn X, fit a square into U, collect routes with W, and discover F’s eight poses. |
 | [PentoFigure — 2D](gomasu_utility_2d.html) | Compose illustrations on a configurable grid. Rotate, flip, duplicate and arrange pieces; experiment with colour palettes and presentation settings. |
 | [PentoStack — 3D](gomasu_utility_3d.html) | Create spatial compositions by turning, tipping, rolling and stacking pieces. Orbit, zoom and capture the sculpture from different viewpoints with adjustable artwork framing or separate top-down floor plans. |
 
 The Toolbox and Discovery are quiet prototypes, not listed on the homepage or in the main navigation. Enter a discovery through the story link on [Uncle Center (X)](models.html#X), [Auntie Hug (U)](models.html#U), [Auntie Step (W)](models.html#W), or [Little Fidget (F)](models.html#F). The other eight profiles have no discovery link yet. Each activity links to its matching Toolbox tools: X has the compass, U the ruler, W the notebook and pencil, and F the protractor. The Toolbox link returns to the discovery that led there.
+
+Pento Town is another quiet preview, accessible via the small “Where do the Pentos live?” sign below the character picker. It is an illustration gallery, not a playable town. To add another render, place a web-sized image in `data/town-images/` and add an entry to `data/town.json` with a unique ID, date, relative image path, width, height and bilingual title, caption and alt text. Entries appear in JSON order (the first is featured), and images can be opened in a larger view. Keep high-resolution masters outside the web repository.
 
 Both creative tools include illustrated instructions and keyboard shortcuts. Each piece-tray tile shows its live usage count (e.g. F × 1): neutral for unused, green for one, and amber for repeats. Counts include pieces in the composition (including an already-placed piece being moved), not a new piece awaiting placement. Multiple copies remain allowed. PentoFigure boards support 1–40 columns and rows; PentoStack floors support 1–16 cells in width and depth, with automatic height up to 200 cells. Enter a **Project name** once, and choose the current **Step** number (starts at 1). The next PNG filename is shown before saving. **Save image** saves the current numbered PNG without changing the step; **Save step** saves the same PNG and advances the number after a successful save. **Save project** uses the unnumbered project name for its editable JSON and remembers the next step. **Open project** restores the name, numbering and layout. The latest composition also stays in browser localStorage; export JSON to keep a lasting copy. The broom icon resets the current studio to its original blank workspace after confirmation. It removes only that studio's stored workspace (not the other studio, exported files or language preference).
 
@@ -77,6 +80,9 @@ pento-lab/
 ├── index.html              # Entry point
 ├── models.html             # Character gallery
 ├── models.js
+├── town.html               # Hidden concept-art gallery
+├── town.js
+├── town.css
 ├── puzzle.html             # Solution gallery
 ├── puzzle.js
 ├── gomasu_utility_2d.html  # PentoFigure
@@ -102,6 +108,8 @@ pento-lab/
 ├── style.css
 ├── utility.css
 └── data/
+    ├── town.json           # Bilingual town gallery entries
+    ├── town-images/        # Optimized town renders
     ├── characters.json     # Bilingual names and stories, colours, orientations
     ├── props.json          # Prop IDs, bilingual names and model paths
     ├── props-models/       # Sixteen Blender GLB exports

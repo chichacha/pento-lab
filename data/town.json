@@ -1,0 +1,23 @@
+{
+  "entries": [
+    {
+      "id": "pento-island",
+      "date": "2026-12-27",
+      "image": "data/town-images/pento-island.webp",
+      "width": 1536,
+      "height": 864,
+      "title": {
+        "en": "Pento Island",
+        "ja": "ペント島"
+      },
+      "caption": {
+        "en": "A first peek at the island where our twelve friends might live. The little town is still taking shape.",
+        "ja": "12人のなかまたちは、こんなしまにすむのかな？ まだまちづくりのとちゅうだよ。"
+      },
+      "alt": {
+        "en": "A miniature island with colorful houses, roads, gardens, canals, windmills and pentomino-shaped platforms surrounded by turquoise water.",
+        "ja": "みずいろのうみにうかぶしま。カラフルな家や道、公園、すいろ、風車とペントミノの形の小さなしまがある。"
+      }
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pento Town | Pento Lab</title>
+  <meta name="description" content="A sneak peek at Pento Town, a little world in the making.">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700;900&display=swap">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="town.css">
+  <link rel="stylesheet" href="i18n.css">
+  <script src="i18n.js"></script>
+</head>
+<body>
+  <main class="shell town-shell">
+    <header class="masthead">
+      <a class="wordmark" href="index.html">← Pento Lab</a>
+      <nav aria-label="Explore Pento Lab">
+        <a href="models.html">12 characters</a>
+        <a href="puzzle.html">Solution gallery</a>
+        <div data-language-switch></div>
+      </nav>
+    </header>
+
+    <section class="intro town-intro">
+      <h1>Pento Town</h1>
+      <p>A little world in the making.</p>
+      <span class="town-status">In development</span>
+    </section>
+
+    <section aria-label="Town gallery">
+      <p id="town-status" role="status">Loading the town…</p>
+      <div id="town-gallery" class="town-gallery"></div>
+    </section>
+
+    <dialog id="town-dialog" class="town-dialog" aria-labelledby="town-dialog-title">
+      <div class="town-dialog-header">
+        <h2 id="town-dialog-title"></h2>
+        <button id="town-close" type="button" autofocus>Close</button>
+      </div>
+      <a id="town-full-image" target="_blank" rel="noopener" aria-label="Open full-size image">
+        <img id="town-dialog-image" alt="">
+      </a>
+      <p id="town-dialog-caption"></p>
+    </dialog>
+
+    <footer><a href="models.html">Meet the twelve again →</a></footer>
+  </main>
+  <script>Pento.init();</script>
+  <script type="module" src="town.js"></script>
+</body>
+</html>
