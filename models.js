@@ -70,6 +70,8 @@ function showInfo(id) {
   $('english').textContent = d?.title_en ?? '';
   Pento.set($('quote'), d?.quote_en ?? '', d?.quote ?? '');
   Pento.set($('story'), d?.story_en ?? '', d?.story ?? '');
+  // Discovery is a quiet story-specific link, not part of the public menu.
+  $('discovery-link').hidden = id !== 'X';
   $('orientations').textContent = d?.orientation_count ?? '—';
   document.documentElement.style.setProperty('--accent', d?.color ?? '#e3d9da');
   for (const [letter, button] of buttons) button.setAttribute('aria-pressed', String(letter === id));

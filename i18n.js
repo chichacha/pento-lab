@@ -30,6 +30,7 @@
   "Explore rotational symmetry with Uncle Center and his five squares.": "まんなかおじさんと5つのマスで、回転対称性を見つけよう。",
   "Pento Discovery · Rotational symmetry": "ペントの小さな発見 · 回転対称性",
   "Did I even turn?": "回ったのかな？",
+  "Did I even turn? →": "回ったのかな？ →",
   "Uncle Center insists he turned. Can you tell?": "まんなかおじさんは回ったと言っています。わかるかな？",
   "Try a quarter turn": "90°回してみよう",
   "Original outline": "元の輪郭",
