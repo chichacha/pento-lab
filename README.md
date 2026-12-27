@@ -83,6 +83,7 @@ pento-lab/
 ├── gomasu_utility_3d.html  # PentoStack
 ├── toolbox.html            # Mathematical prop gallery
 ├── toolbox.js
+├── toolbox-framing.js      # View-specific motion envelope fitting
 ├── discovery.html          # Interactive rotational symmetry experiment
 ├── discovery.js
 ├── props.css               # Toolbox, Discovery and dice control
@@ -112,7 +113,7 @@ pento-lab/
 
 - The original GLB character sculptures, props and materials were exported from Blender.
 - The solution viewer uses the actual exported layouts. Animation between layouts is a visual transition, not a solving algorithm. The dice chooses another random solution; its animation does not represent the solution number.
-- The shared loader caches character and prop GLBs separately by asset path and loads them on demand. The Toolbox loads its selected prop and plays its embedded GLB animation in a loop, with play/pause and manual orbit controls. Scroll the mouse wheel or pinch to zoom; with the 3D viewer focused, use + / − to zoom and Home to restore the initial view. Animation bounds are sampled so the whole performance stays in view; visitors who prefer reduced motion can start playback manually. Discovery loads only its character and compass for the optional 3D preview. The symmetry experiment uses the X cells from characters.json and works without WebGL.
+- The shared loader caches character and prop GLBs separately by asset path and loads them on demand. The Toolbox loads its selected prop and plays its embedded GLB animation in a loop, with play/pause and manual orbit controls. Scroll the mouse wheel or pinch to zoom; with the 3D viewer focused, use + / − to zoom and Home to restore the initial view. Each tool’s oriented mesh bounds are sampled throughout its animation. The viewer fits the projected motion envelope to the current viewing angle and viewport, so its default framing is tight without clipping the performance; visitors who prefer reduced motion can start playback manually. Discovery loads only its character and compass for the optional 3D preview. The symmetry experiment uses the X cells from characters.json and works without WebGL.
 - Piece identity comes from the pentomino letter in the data rather than the position of an entry in the JSON array.
 - The illustration tools automatically load the shared kit and use stand-in pieces if the asset is unavailable. Both support browser downloads, plus writing directly to a user-selected folder on compatible browsers.
 - To edit the language copy, see `i18n.js` for static text, `Pento.set` calls for changing UI messages, and `data/characters.json` for the character profiles.

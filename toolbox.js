@@ -1,4 +1,5 @@
 import { THREE, $, json, prop, displayAsset, createStage } from './scene.js';
+import { motionEnvelope, projectedEnvelope } from './toolbox-framing.js';
 
 // Labels and descriptions of individual props come only from props.json.
 const buttons = new Map();
@@ -6,6 +7,8 @@ const motionPreference = matchMedia('(prefers-reduced-motion: reduce)');
 let tools = [], current = 0, request = 0;
 let stage = null, pivot = null;
 const pointers = new Map();
+const envelopes = new Map();
+let envelope = null;
 let yaw = 0, pitch = 0;
 let mixer = null, action = null, animationRoot = null, playing = false;
 const status = $('tool-status');
@@ -35,6 +38,22 @@ function releaseAnimation() {
 }
 // Orthographic zoom changes only the viewer, not the source GLB or animation.
 const MIN_ZOOM = .65, MAX_ZOOM = 4;
+const FRAME_MARGIN = 1.14;
+function fitView() {
+  if (!stage || !pivot) return;
+  if (!envelope) {
+    stage.camera.position.set(0, 0, 25);
+    stage.camera.lookAt(0, 0, 0);
+    stage.fit(3.6, 3.6);
+    return;
+  }
+  // Center on the full authored motion at this viewing angle, not on the
+  // current animation frame. The camera is stable while the tool performs.
+  const frame = projectedEnvelope(envelope, pivot.rotation);
+  stage.camera.position.set(frame.centerX, frame.centerY, 25);
+  stage.camera.lookAt(frame.centerX, frame.centerY, 0);
+  stage.fit(frame.width * FRAME_MARGIN, frame.height * FRAME_MARGIN);
+}
 function setZoom(value) {
   if (!stage || !Number.isFinite(value)) return;
   stage.camera.zoom = THREE.MathUtils.clamp(value, MIN_ZOOM, MAX_ZOOM);
@@ -47,12 +66,14 @@ function reset() {
   yaw = .35;
   pitch = -.22;
   if (pivot) pivot.rotation.set(pitch, yaw, 0, 'YXZ');
+  fitView();
   setZoom(1);
 }
 function rotate(dx, dy) {
   yaw += dx;
   pitch = THREE.MathUtils.clamp(pitch + dy, -Math.PI / 2, Math.PI / 2);
   pivot.rotation.set(pitch, yaw, 0, 'YXZ');
+  fitView();
 }
 function initStage() {
   try {
@@ -150,6 +171,7 @@ async function select(index) {
   if (!stage) return;
   releaseAnimation();
   pivot.clear();
+  envelope = null;
   reset();
   showStatus('Loading ' + tool.name_en + '…', tool.name_ja + 'を読み込んでいます…');
   try {
@@ -157,7 +179,12 @@ async function select(index) {
     if (token !== request) return;
     const clip = source.animations?.find(clip => clip.duration > 0 && clip.tracks.length);
     const instance = displayAsset(source, 3, clip);
+    // Each prop's display clone is normalized identically on every selection.
+    // Cache its sampled motion envelope so revisiting it is inexpensive.
+    if (!envelopes.has(tool.id)) envelopes.set(tool.id, motionEnvelope(instance, clip));
+    envelope = envelopes.get(tool.id);
     pivot.add(instance);
+    fitView();
     if (clip) {
       animationRoot = instance;
       mixer = new THREE.AnimationMixer(animationRoot);
@@ -175,6 +202,8 @@ async function select(index) {
     console.error(error);
     releaseAnimation();
     pivot.clear();
+    envelope = null;
+    reset();
     showStatus('Could not load this tool. Select it again to retry.', '道具を読み込めませんでした。もう一度選んでください。');
   }
 }
