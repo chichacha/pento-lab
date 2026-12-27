@@ -1,0 +1,248 @@
+/* A little sign in the character gallery; the town stays out of the menus. */
+.town-sign-wrap {
+  text-align: center;
+  margin: .9rem 0 .05rem;
+}
+.town-sign {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .55rem;
+  max-width: 100%;
+  min-height: 44px;
+  padding: .35rem .75rem;
+  border: 1px solid #d9c6a8;
+  border-radius: 9px;
+  background: #f8eedc;
+  color: #64543d;
+  font-size: .82rem;
+  font-weight: 700;
+  line-height: 1.45;
+  text-decoration: none;
+  box-shadow: 0 2px 0 #e9dbc2;
+}
+.town-sign:hover { background: #f0e1c7; color: #493c29; }
+.town-sign span[aria-hidden] { flex-shrink: 0; font-size: 1.1em; }
+.town-sign-house {
+  width: 15px; height: 15px; background: currentColor;
+  clip-path: polygon(50% 0, 100% 42%, 87% 42%, 87% 100%, 61% 100%, 61% 65%, 39% 65%, 39% 100%, 13% 100%, 13% 42%, 0 42%);
+}
+
+/* The town is a quiet, image-led gallery, separate from the character viewer. */
+.town-shell { max-width: 1240px; --town-ink: #315b56; }
+.town-shell .masthead nav a:hover { color: var(--town-ink); }
+.town-welcome {
+  display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.65fr);
+  align-items: center; gap: clamp(1.4rem, 4vw, 3.5rem);
+  padding: clamp(2rem, 5vw, 4.6rem) 0 clamp(2rem, 5vw, 4rem);
+}
+.town-intro { min-width: 0; }
+.town-intro h1 {
+  color: var(--town-ink); font-size: clamp(3rem, 6vw, 5.5rem);
+  line-height: 1.03; letter-spacing: -.065em; margin: .7rem 0 1.1rem; font-weight: 900;
+}
+:lang(ja) .town-intro h1 { font-size: clamp(2.6rem, 5.2vw, 4.4rem); letter-spacing: -.045em; }
+.town-intro p { line-height: 1.8; color: var(--muted); margin: 0 0 1rem; }
+.town-intro .town-intro-lede { color: var(--town-ink); font-size: clamp(1.15rem, 2vw, 1.6rem); font-weight: 900; line-height: 1.4; }
+.town-status {
+  display: inline-block; padding: .24rem .65rem; background: #e9eee6; border: 1px solid #d1ddce;
+  border-radius: 99px; color: #46634e; font-size: .78rem; font-weight: 700;
+}
+.town-cta {
+  display: inline-flex; padding: .65rem 1rem; margin-top: .4rem;
+  border-radius: 99px; background: var(--town-ink); color: white; text-decoration: none; font-weight: 700;
+}
+.town-cta:hover { background: #224842; }
+.town-opening {
+  min-width: 0; margin: 0; padding: .65rem; background: var(--card);
+  border: 1px solid var(--line); border-radius: 24px; box-shadow: 0 8px 30px #315b5612;
+}
+.town-opening-player {
+  display: grid; place-items: center; position: relative; aspect-ratio: 16 / 10;
+  border-radius: 17px; background: #cfe1da; overflow: hidden; isolation: isolate;
+}
+.town-opening-player iframe, .town-episode-player iframe { width: 100%; height: 100%; border: 0; display: block; }
+.town-opening-play, .town-episode-play {
+  width: 100%; height: 100%; min-height: 0; display: grid; place-items: center;
+  border: 0; border-radius: 0; padding: 0; position: relative; overflow: hidden;
+  background: #cfe1da; cursor: pointer;
+}
+.town-opening-play img, .town-episode-play img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.town-opening-play::after, .town-episode-play::after { content: ""; position: absolute; inset: 0; background: #253b3920; }
+.town-opening-play:hover::after, .town-episode-play:hover::after { background: #253b3935; }
+.town-play-icon {
+  z-index: 1; display: grid; place-items: center; width: 68px; aspect-ratio: 1;
+  border-radius: 50%; background: #fffdf9f5; color: var(--town-ink);
+  box-shadow: 0 5px 24px #172e3350;
+}
+.town-play-icon::before {
+  content: ""; width: 0; height: 0; border-top: 12px solid transparent;
+  border-bottom: 12px solid transparent; border-left: 19px solid currentColor; margin-left: 4px;
+}
+.town-opening-caption { display:flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .4rem 1rem; padding: .85rem .45rem .35rem; }
+.town-opening-caption h2 { font-size: 1.18rem; margin: 0; letter-spacing: -.025em; }
+.town-opening-caption p { font-size: .83rem; color: var(--muted); margin: .25rem 0 0; }
+.town-opening-caption a, .town-channel, .town-episode-watch { font-size: .85rem; font-weight: 700; color: var(--town-ink); }
+.town-section { padding: clamp(1.8rem, 4.5vw, 3rem) 0; border-top: 1px solid var(--line); scroll-margin-top: 1.2rem; }
+.town-section-heading { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: .35rem 1.1rem; margin: 0 0 1.35rem; }
+.town-section-heading h2 { margin: 0; color: var(--town-ink); font-size: clamp(1.65rem, 3.4vw, 2.5rem); }
+.town-section-heading p { margin: .2rem 0 0; color: var(--muted); font-size: .95rem; }
+.town-gallery { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: clamp(1rem, 2.4vw, 1.6rem); align-items: start; }
+.town-card { min-width: 0; margin: 0; background: var(--card); border: 1px solid var(--line); border-radius: 20px; overflow: hidden; }
+.town-image-button {
+  display:block; width:100%; min-height:0; border:0; border-radius:0; padding:0; position:relative;
+  background:#e1ece6; overflow:hidden; cursor:zoom-in;
+}
+.town-image-button:focus-visible, .town-opening-play:focus-visible, .town-episode-play:focus-visible { outline-offset: -6px; }
+.town-image-button img { display:block; width:100%; height:100%; object-fit:cover; }
+.town-view-label { position:absolute; right:.8rem; bottom:.8rem; color:var(--ink); background:#fffdf5f2; border-radius:99px; padding:.4rem .75rem; font-size:.8rem; font-weight:700; box-shadow:0 2px 12px #302b3220; }
+.town-card figcaption { padding: .9rem 1rem 1.15rem; }
+.town-caption-heading { display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:.3rem 1rem; }
+.town-caption-heading h3 { font-size:clamp(1.15rem, 2vw, 1.5rem); margin:0; }
+.town-caption-heading time { color:var(--muted); font-size:.82rem; font-weight:700; }
+.town-card figcaption p { margin:.4rem 0 0; line-height:1.6; color:var(--muted); font-size:.92rem; }
+.town-placeholder {
+  display:grid; place-content:center; text-align:center; color:#526962;
+  background:var(--placeholder, #e7eee4);
+}
+.town-placeholder-mark { width:44px; height:34px; margin:auto; position:relative; border:2px solid currentColor; border-radius:5px; opacity:.5; }
+.town-placeholder-mark::before { content:""; position:absolute; width:6px; height:6px; border-radius:50%; background:currentColor; top:5px; right:7px; }
+.town-placeholder-mark::after { content:""; position:absolute; left:4px; right:4px; bottom:4px; height:16px; background:currentColor; clip-path:polygon(0 100%,32% 13%,52% 63%,74% 32%,100% 100%); }
+.town-placeholder span { font-size:.85rem; margin-top:.4rem; font-weight:700; }
+.town-card:nth-child(2) { --placeholder:#f6e5d8; }
+.town-card:nth-child(3) { --placeholder:#e5e1ef; }
+.town-card:nth-child(4) { --placeholder:#e1eae0; }
+.town-image-error { padding:2rem 1rem; color:var(--muted); text-align:center; }
+.town-episode-grid { display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:clamp(.65rem,1.6vw,1rem); }
+.town-episode-card { min-width:0; margin:0; }
+.town-episode-cover { aspect-ratio:9/16; border-radius:13px; overflow:hidden; border:1px solid #b7c7ba; background:var(--episode-color,#e0ebdb); display:grid; place-items:center; }
+.town-episode-card:nth-child(7n+2) { --episode-color:#f1dce7; }
+.town-episode-card:nth-child(7n+3) { --episode-color:#f5e9ca; }
+.town-episode-card:nth-child(7n+4) { --episode-color:#e1e9f2; }
+.town-episode-card:nth-child(7n+5) { --episode-color:#eee1cf; }
+.town-episode-card:nth-child(7n+6) { --episode-color:#e9e1f1; }
+.town-episode-card:nth-child(7n+7) { --episode-color:#dcece9; }
+.town-episode-cover .town-placeholder { background:transparent; }
+.town-episode-cover .town-placeholder-mark { width:27px; height:43px; border-radius:6px; }
+.town-episode-cover .town-placeholder-mark::before { left:5px; right:5px; bottom:7px; top:auto; width:auto; height:3px; border-radius:2px; }
+.town-episode-cover .town-placeholder-mark::after { left:5px; right:5px; top:6px; height:23px; width:auto; border-radius:2px; clip-path:none; opacity:.4; }
+.town-episode-play { background:var(--episode-color,#e0ebdb); }
+.town-episode-play .town-play-icon { width:44px; }
+.town-episode-play .town-play-icon::before { border-top-width:8px; border-bottom-width:8px; border-left-width:12px; margin-left:3px; }
+.town-episode-card figcaption { padding:.55rem .1rem 0; }
+.town-episode-card h3 { font-size:.97rem; line-height:1.4; margin:0; font-weight:900; overflow-wrap:anywhere; }
+.town-episode-card p { font-size:.8rem; color:var(--muted); margin:.2rem 0 0; }
+.town-dialog {
+  width:min(1100px,calc(100% - 1.5rem)); max-width:none; max-height:calc(100% - 1.5rem);
+  overflow:auto; padding:clamp(.65rem,2vw,1rem); background:var(--card); color:var(--ink); border:1px solid var(--line); border-radius:18px;
+}
+.town-dialog::backdrop { background:#263331c9; }
+.town-dialog-header { display:flex; align-items:center; justify-content:space-between; gap:1rem; margin-bottom:.75rem; }
+.town-dialog-header h2 { font-size:clamp(1rem,3vw,1.4rem); margin:0; }
+.town-dialog-header button { flex-shrink:0; }
+.town-dialog a { display:block; }
+.town-dialog img { display:block; width:100%; max-height:72vh; object-fit:contain; border-radius:10px; background:#e1ece6; cursor:zoom-in; }
+.town-dialog p { color:var(--muted); line-height:1.6; margin:.7rem .2rem .2rem; }
+.town-video-dialog { width:min(430px,calc(100% - 1.5rem)); }
+.town-episode-player { aspect-ratio:9/16; width:min(100%,calc(68vh * 9 / 16)); margin:auto; background:#263331; border-radius:12px; overflow:hidden; }
+.town-episode-watch { text-align:center; margin:.65rem auto .2rem; }
+@media(max-width: 900px) {
+  .town-welcome { grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr); gap:1.4rem; }
+  .town-episode-grid { grid-template-columns:repeat(4,minmax(0,1fr)); }
+}
+@media(max-width: 680px) {
+  .town-welcome { grid-template-columns:1fr; padding-top:1.8rem; gap:1.5rem; }
+  .town-intro h1 { margin:.55rem 0 .75rem; font-size:clamp(3rem,12vw,4.4rem); }
+  .town-intro p { max-width:46ch; }
+  .town-opening { padding:.45rem; border-radius:18px; }
+  .town-opening-player { border-radius:13px; }
+  .town-gallery { grid-template-columns:1fr; }
+  .town-card { border-radius:15px; }
+  .town-episode-grid { grid-template-columns:repeat(3,minmax(0,1fr)); }
+  .town-section-heading { align-items:flex-start; }
+}
+@media(max-width: 400px) {
+  .town-episode-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .town-opening-caption a { font-size:.8rem; }
+}
+
+/* A photographic tour of the island. Images retain their original framing. */
+.town-overview { margin: 0 0 clamp(2.8rem, 6vw, 5.2rem); }
+.town-card {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  overflow: visible;
+}
+.town-card .town-image-button {
+  border-radius: 12px;
+  background: #e1ece6;
+}
+.town-image-button img { object-fit: contain; }
+.town-card figcaption { padding: .75rem .1rem .2rem; }
+.town-card figcaption p { line-height: 1.65; }
+.town-overview-card figcaption {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .35rem 1.5rem;
+  padding: 1rem .1rem .4rem;
+}
+.town-overview-card .town-caption-heading h3 { font-size: clamp(1.25rem, 2.4vw, 1.7rem); }
+.town-overview-card figcaption p { margin: 0; max-width: 62ch; }
+.town-overview-options {
+  max-width: 740px;
+  margin: 1.3rem auto 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(.5rem, 1.7vw, 1rem);
+}
+.town-overview-option {
+  min-width: 0;
+  display: grid;
+  gap: .45rem;
+  padding: .32rem;
+  border: 2px solid transparent;
+  border-radius: 10px;
+  background: transparent;
+  font-size: .9rem;
+  text-align: center;
+  color: var(--town-ink);
+}
+.town-overview-option img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: contain; border-radius: 6px; }
+.town-overview-option span { display: block; padding: 0 .1rem .3rem; }
+.town-overview-option[aria-pressed="true"]:not(.picker button) {
+  background: #e8f0ec;
+  border-color: var(--town-ink);
+  color: #244a45;
+}
+.town-landmarks .town-section-heading { margin-bottom: 1.4rem; }
+.town-landmarks .town-gallery {
+  column-gap: clamp(1rem, 2.8vw, 2rem);
+  row-gap: clamp(1.7rem, 4vw, 3rem);
+}
+.town-card-wide { grid-column: 1 / -1; }
+.town-photo-time {
+  color: var(--muted);
+  font-size: .8rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.town-view-label { opacity: 0; transition: opacity .15s ease; }
+.town-image-button:hover .town-view-label,
+.town-image-button:focus-visible .town-view-label { opacity: 1; }
+.town-lightbox-footer { display: flex; align-items: center; justify-content: space-between; gap: .6rem 1.25rem; flex-wrap: wrap; padding-top: .25rem; }
+.town-lightbox-footer p { flex: 1 1 240px; }
+.town-lightbox-controls { display: flex; align-items: center; gap: .65rem; }
+.town-lightbox-controls button { padding: .3rem .75rem; min-width: 42px; font-size: 1.15rem; }
+.town-lightbox-controls span { min-width: 4rem; text-align: center; color: var(--muted); font-size: .9rem; font-variant-numeric: tabular-nums; }
+@media (hover: none) { .town-view-label { opacity: 1; } }
+@media (max-width: 680px) {
+  .town-card .town-image-button { border-radius: 9px; }
+  .town-overview-card figcaption { padding-top: .65rem; }
+  .town-overview-options { margin-top: .85rem; gap: .35rem; }
+  .town-overview-option { padding: .2rem; gap: .3rem; font-size: .8rem; }
+  .town-view-label { font-size: .72rem; right: .45rem; bottom: .45rem; padding: .24rem .5rem; }
+  .town-lightbox-controls { margin: 0 auto; }
+}

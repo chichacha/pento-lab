@@ -6,6 +6,7 @@ Pento Town: reusable town pieces for Blender (written for 5.2 LTS)
      Add this piece        one object at the 3D cursor. G moves, R turns, S scales.
      Build the map         a new scene made from one of the maps below. Change a map, build again!
      Shots                 one camera for every nice spot. Click a name to look through it.
+     Time of day           day, sunset or night, without building again
      Look closer           a new camera for whatever you have selected
      Render this still     a big, sharp picture of what the camera sees
      Make asset library    every piece in Blender's Asset Browser, to drag into any scene
@@ -78,7 +79,7 @@ GRASS, ASPHALT, PAVING, KERB = "#A3CF6E", "#97929B", "#F5D29B", "#FFF3DC"
 WATER, FOAM, BANK, WALL = "#50BFBA", "#A9E3DC", "#BC8862", "#F5CFA2"
 GLASS, METAL, WOOD, RED = "#47708C", "#23595B", "#A5673F", "#E2503F"
 WHITE, INK, GOLD = "#FFFFFF", "#33323F", "#F6BC36"
-SAND, SEA, LIGHT = "#F7DDA6", "#3FA9B3", "#FFDC8C"
+SAND, SEA, LIGHT, LAMP, MOON = "#F7DDA6", "#3FA9B3", "#FFDC8C", "#FFE9A8", "#FFF0C4"
 SHAPES = {  # (column, row), row 0 is the top
     "F": [(1, 0), (2, 0), (0, 1), (1, 1), (1, 2)], "I": [(0, 0), (0, 1), (0, 2), (0, 3), (0, 4)],
     "L": [(0, 0), (0, 1), (0, 2), (0, 3), (1, 3)], "N": [(1, 0), (1, 1), (0, 2), (1, 2), (0, 3)],
@@ -168,6 +169,12 @@ def plain_colours(on):
     """glTF files cannot hold the clay, so it is unplugged while exporting."""
     for mat in bpy.data.materials:
         nodes = mat.node_tree.nodes if mat.node_tree else {}
+        if "Window light" in nodes:
+            glow = next(n for n in nodes if n.type == "BSDF_PRINCIPLED").inputs["Emission Strength"]
+            for old in list(glow.links):
+                mat.node_tree.links.remove(old)
+            if not on:
+                mat.node_tree.links.new(nodes["Window light"].outputs[0], glow)
         if "Clay tone" in nodes:
             bsdf = next(n for n in nodes if n.type == "BSDF_PRINCIPLED")
             for socket, node, out in (("Base Color", "Clay tone", 0), ("Normal", "Clay grain", "Normal")):
@@ -188,9 +195,19 @@ def material(hex_colour):
         bsdf = next(n for n in mat.node_tree.nodes if n.type == "BSDF_PRINCIPLED")
         bsdf.inputs["Base Color"].default_value = mat.diffuse_color = rgba(hex_colour)
         bsdf.inputs["Roughness"].default_value = 0.25 if hex_colour == GLASS else 0.55 if hex_colour in (WATER, SEA, FOAM) else 0.85
-        if hex_colour == LIGHT:
+        if hex_colour in (LIGHT, LAMP, MOON):
             bsdf.inputs["Emission Color"].default_value = rgba(hex_colour)
-            bsdf.inputs["Emission Strength"].default_value = 0.9
+            bsdf.inputs["Emission Strength"].default_value = {LIGHT: 0.9, MOON: 0.92}.get(hex_colour, 0)
+        if hex_colour == GLASS:  # after dark most houses have their lights on, and some are asleep
+            nodes, links = mat.node_tree.nodes, mat.node_tree.links
+            awake, bright = nodes.new("ShaderNodeMath"), nodes.new("ShaderNodeMath")
+            awake.operation, bright.operation, bright.name = "GREATER_THAN", "MULTIPLY", "Window light"
+            awake.inputs[1].default_value, bright.inputs[1].default_value = 0.3, 0
+            links.new(nodes.new("ShaderNodeObjectInfo").outputs["Random"], awake.inputs[0])
+            links.new(awake.outputs[0], bright.inputs[0])
+            links.new(bright.outputs[0], bsdf.inputs["Emission Strength"])
+            bsdf.inputs["Emission Color"].default_value = rgba("#FFC766")
+            bsdf.inputs["Emission Strength"].default_value = 0
         clay(mat, hex_colour in (GRASS, ASPHALT, PAVING, WATER, SEA, FOAM, BANK))
     return mat
 
@@ -535,7 +552,7 @@ def flowerbed(b, s):
 def lamp(b, s):
     b.box((0.5, 0.5, 0.3), (0, 0, 0.15), METAL, 0.06)
     b.rod((0, 0, 0.3), (0, 0, 2.6), 0.08, METAL)
-    b.box((0.46, 0.46, 0.55), (0, 0, 2.87), "#FFE9A8", 0.05)
+    b.box((0.46, 0.46, 0.55), (0, 0, 2.87), LAMP, 0.05)
     b.box((0.74, 0.74, 0.16), (0, 0, 3.2), METAL, 0.05)
     b.box((0.3, 0.3, 0.16), (0, 0, 3.34), METAL, 0.05)
 
@@ -1387,26 +1404,202 @@ def light_and_camera(scene, wide, high, s):
         obj = bpy.data.objects.new(name, light)
         scene.collection.objects.link(obj)
         obj.rotation_euler, obj.location = [math.radians(a) for a in angle], (0, 0, 40)
+
+
+# ------------------------------------------------------------------ TIME OF DAY
+# sun: strength, colour, height and direction in degrees. The rest is colours and how bright things glow.
+TIMES = {
+    "DAY": dict(sun=(3.0, "#FFF6E2", 48, -50), fill=(0.7, "#ECF5FF"), air=("#FDF5E4", 0.5), sky=("#DDF1F5", "#7FC6EA"),
+                windows=0, lamps=0, light=0.9, page="#FDF5E4"),
+    "SUNSET": dict(sun=(3.2, "#FFB070", 70, -62), fill=(0.55, "#B7A3E0"), air=("#E9B9B4", 0.42), sky=("#FFC58F", "#8E86C9"),
+                   windows=1.6, lamps=2.5, light=2.2, page="#FBD9BC"),
+    "NIGHT": dict(sun=(0.55, "#A9C4FF", 42, 35), fill=(0.16, "#7F8FE0"), air=("#4A5FA8", 0.2), sky=("#2B3F78", "#0E1738"),
+                  windows=2.4, lamps=5, light=2.8, page="#1B2650"),
+}
+
+
+def night_lights(scene, buildings, street, s):
+    """Everything that only shows after dark, in a collection of its own."""
+    col = group(scene, "After dark")
+
+    def lamp_light(place, watts, colour="#FFC06A", size=0.3):
+        data = bpy.data.lights.new("Glow", "POINT")
+        data.energy, data.color, data.shadow_soft_size, data.use_shadow = watts, rgba(colour)[:3], size, False
+        obj = bpy.data.objects.new("Glow", data)
+        col.objects.link(obj)
+        obj.location = place
+
+    for obj in street.objects:
+        kind, (x, y, z) = obj.name.split(".")[0], obj.location
+        if kind == PIECES["lamp"][0]:
+            lamp_light((x, y, z + 2.5), 90)
+        elif kind == PIECES["bus_stop"][0]:
+            lamp_light((x - 2, y - 1.6, z + 2.4), 75)
+        elif kind == PIECES["bollard"][0]:
+            lamp_light((x, y, z + 1.3), 22)
+        elif kind == PIECES["lighthouse"][0]:
+            for turn in (-62, 8):  # two beams over the sea
+                glow = bpy.data.materials.get("Town beam") or bpy.data.materials.new("Town beam")
+                if glow.node_tree is None:
+                    glow.use_nodes = True
+                nodes, links = glow.node_tree.nodes, glow.node_tree.links
+                nodes.clear()
+                end, mix = nodes.new("ShaderNodeOutputMaterial"), nodes.new("ShaderNodeMixShader")
+                clear, shine = nodes.new("ShaderNodeBsdfTransparent"), nodes.new("ShaderNodeEmission")
+                shine.inputs["Color"].default_value, shine.inputs["Strength"].default_value = rgba(LIGHT), 1.2
+                fade, split = nodes.new("ShaderNodeMapRange"), nodes.new("ShaderNodeSeparateXYZ")
+                links.new(nodes.new("ShaderNodeTexCoord").outputs["Object"], split.inputs[0])
+                links.new(split.outputs["Y"], fade.inputs["Value"])
+                fade.inputs["From Min"].default_value, fade.inputs["From Max"].default_value = 0, -46
+                fade.inputs["To Min"].default_value, fade.inputs["To Max"].default_value = 0.12, 0
+                links.new(fade.outputs[0], mix.inputs[0])
+                links.new(clear.outputs[0], mix.inputs[1])
+                links.new(shine.outputs[0], mix.inputs[2])
+                links.new(mix.outputs[0], end.inputs[0])
+                if hasattr(glow, "surface_render_method"):
+                    glow.surface_render_method = "BLENDED"
+                builder = Builder()
+                builder.rod((0, -0.5, 0), (0, -46, 0.6), 0.4, LIGHT, 4.2, 32)
+                beam = builder.finish("Beam", on_floor=False)
+                beam.data.materials.clear()
+                beam.data.materials.append(glow)
+                col.objects.link(beam)
+                beam.location, beam.rotation_euler.z, beam.visible_shadow = (x, y, z + 6.65), math.radians(turn), False
+            lamp_light((x, y, z + 8.3), 260)
+        elif kind == PIECES["balloon"][0]:
+            chance = random.Random(3)
+            builder = Builder()
+            for _ in range(26):  # fireflies in the park
+                builder.ball((0.09,) * 3, (chance.uniform(-7, 5), chance.uniform(-4, 5), chance.uniform(-1.8, 2.2)), LAMP)
+            flies = builder.finish("Fireflies", on_floor=False)
+            col.objects.link(flies)
+            flies.location = obj.location
+            lamp_light((x - 0.6, y - 2.2, z + 0.4), 85)
+    for obj in buildings.objects:
+        kind, (x, y, z) = obj.name.split(".")[0], obj.matrix_world.translation if obj.parent else obj.location
+        if kind.startswith("Home of"):
+            lamp_light((x + 0.4, y - 2.3, z + 1.7), 45)
+        elif kind == PIECES["workshop"][0]:
+            lamp_light((x + 0.6, y - 2.4, z + 1.8), 60)
+        elif kind in (PIECES["cafe"][0], PIECES["shop"][0], PIECES["townhouse"][0]):
+            lamp_light((x, y - 2.3, z + 1.5), 24)
+    builder = Builder()  # a big clay moon
+    builder.ball((105, 105, 105), (0, 0, 0), MOON)
+    for x, z, k in ((-16, 14, 24), (18, -6, 17), (-6, -22, 14), (12, 26, 11)):  # craters
+        builder.ball((k, 8, k), (x, -math.sqrt(52 ** 2 - x * x - z * z) + 2, z), "#E9D49A")
+    moon = builder.finish("Moon", on_floor=False)
+    col.objects.link(moon)
+    moon.location, moon.visible_shadow = (270, 1500, 150), False
+    if s.plan != "ISLAND":
+        bpy.data.objects.remove(moon)
+
+
+def set_time(scene, s):
+    """Switches the light. Nothing is rebuilt, so everything you arranged stays."""
+    now = TIMES[s.time]
+    for obj in scene.collection.objects:
+        if obj.type == "LIGHT" and obj.name.split(".")[0] in ("Sun", "Fill"):
+            is_sun = obj.name.startswith("Sun")
+            obj.data.energy, colour = now["sun" if is_sun else "fill"][:2]
+            obj.data.color = rgba(colour)[:3]
+            if is_sun:
+                obj.rotation_euler = (math.radians(now["sun"][2]), 0, math.radians(now["sun"][3]))
+    for col in scene.collection.children:
+        if col.name.split(".")[0] == "After dark":
+            col.hide_viewport = col.hide_render = s.time == "DAY"
+            for obj in col.objects:
+                if obj.name.split(".")[0] in ("Moon", "Beam", "Fireflies"):
+                    obj.hide_viewport = obj.hide_render = s.time != "NIGHT"
+    for hex_colour, strength in ((LIGHT, now["light"]), (LAMP, now["lamps"])):
+        next(n for n in material(hex_colour).node_tree.nodes if n.type == "BSDF_PRINCIPLED").inputs["Emission Strength"].default_value = strength
+    material(GLASS).node_tree.nodes["Window light"].inputs[1].default_value = now["windows"]
+
     world = scene.world = scene.world or bpy.data.worlds.new("Town_World")
     if world.node_tree is None:
         world.use_nodes = True
-    # a soft light for the town, but a bright cream page behind it
+    # a soft light for the town, and a bright page or sky behind it
     nodes, links = world.node_tree.nodes, world.node_tree.links
     nodes.clear()
     glow, page, mix, end = (nodes.new(f"ShaderNode{k}") for k in ("Background", "Background", "MixShader", "OutputWorld"))
-    glow.inputs["Color"].default_value = page.inputs["Color"].default_value = rgba("#FDF5E4")
-    if s.plan == "ISLAND":  # a blue sky, paler near the sea
+    glow.inputs["Color"].default_value, page.inputs["Color"].default_value = rgba(now["air"][0]), rgba(now["page"])
+    glow.inputs["Strength"].default_value, page.inputs["Strength"].default_value = now["air"][1], 1
+    if s.plan == "ISLAND":
+        where = nodes.new("ShaderNodeTexCoord").outputs["Generated"]
         split, fade = nodes.new("ShaderNodeSeparateXYZ"), nodes.new("ShaderNodeValToRGB")
-        links.new(nodes.new("ShaderNodeTexCoord").outputs["Generated"], split.inputs[0])
-        fade.color_ramp.elements[0].color, fade.color_ramp.elements[1].color = rgba("#DDF1F5"), rgba("#7FC6EA")
+        links.new(where, split.inputs[0])
+        fade.color_ramp.elements[0].color, fade.color_ramp.elements[1].color = (rgba(c) for c in now["sky"])
         fade.color_ramp.elements[1].position = 0.35
         links.new(split.outputs["Z"], fade.inputs[0])
-        links.new(fade.outputs[0], page.inputs["Color"])
-    glow.inputs["Strength"].default_value, page.inputs["Strength"].default_value = 0.5, 1
+        colour = fade.outputs[0]
+        if s.time == "NIGHT":  # stars
+            dots, small, sky = nodes.new("ShaderNodeTexVoronoi"), nodes.new("ShaderNodeMath"), nodes.new("ShaderNodeMixRGB")
+            dots.inputs["Scale"].default_value = 70
+            small.operation, small.inputs[1].default_value = "LESS_THAN", 0.07
+            links.new(where, dots.inputs["Vector"])
+            links.new(dots.outputs["Distance"], small.inputs[0])
+            links.new(small.outputs[0], sky.inputs[0])
+            links.new(colour, sky.inputs[1])
+            sky.inputs[2].default_value = rgba("#FFF3D0")
+            colour = sky.outputs[0]
+        links.new(colour, page.inputs["Color"])
     links.new(nodes.new("ShaderNodeLightPath").outputs["Is Camera Ray"], mix.inputs[0])
     links.new(glow.outputs[0], mix.inputs[1])
     links.new(page.outputs[0], mix.inputs[2])
     links.new(mix.outputs[0], end.inputs[0])
+    set_glow(scene, s.time != "DAY")
+
+
+def set_glow(scene, on):
+    """In the Compositor: lights spill softly after dark. A setup of your own is left alone."""
+    new = hasattr(scene, "compositing_node_group")  # Blender 5
+    has_tree = scene.compositing_node_group if new else scene.use_nodes
+    if has_tree and not scene.get("pento_glow"):
+        return
+    if not on:
+        if new:
+            scene.compositing_node_group = None
+        else:
+            scene.use_nodes = False
+        scene["pento_glow"] = False
+        return
+    if has_tree:
+        return
+    tree, final = new_tree(scene)
+    layers, glare = tree.nodes.new("CompositorNodeRLayers"), tree.nodes.new("CompositorNodeGlare")
+    layers.scene = scene
+    layers.location, glare.location, final.location = (0, 0), (300, 0), (600, 0)
+    if hasattr(glare, "glare_type"):
+        glare.glare_type = "BLOOM"
+    tune(glare, Type="Bloom", Threshold=1.0, Strength=0.45, Size=0.5)
+    tree.links.new(layers.outputs["Image"], glare.inputs["Image"])
+    tree.links.new(glare.outputs["Image"], final.inputs[0])
+    scene["pento_glow"] = True
+
+
+def new_tree(scene):
+    """An empty compositor for this scene, and its last node."""
+    if hasattr(scene, "compositing_node_group"):  # Blender 5
+        old = scene.compositing_node_group
+        tree = bpy.data.node_groups.new(f"Compositor {scene.name}", "CompositorNodeTree")
+        tree.interface.new_socket("Image", in_out="OUTPUT", socket_type="NodeSocketColor")
+        scene.compositing_node_group = tree
+        if old and not old.users:
+            bpy.data.node_groups.remove(old)
+        return tree, tree.nodes.new("NodeGroupOutput")
+    scene.use_nodes = True
+    scene.node_tree.nodes.clear()
+    return scene.node_tree, scene.node_tree.nodes.new("CompositorNodeComposite")
+
+
+def tune(node, **values):
+    """Set sliders by name. Some were options on the node itself in older versions."""
+    for name, value in values.items():
+        label = name.replace("_", " ")
+        socket = next((i for i in node.inputs if i.name == label), None)
+        if socket:
+            socket.default_value = value
+        elif hasattr(node, name.lower()):
+            setattr(node, name.lower(), value)
 
 
 PICTURES = {"WIDE": ("Video, wide 1920 x 1080", 1920, 1080), "TALL": ("Video, tall 1080 x 1920", 1080, 1920),
@@ -1436,8 +1629,13 @@ def set_up(scene, s):
 
 def on_picture(s, context):
     """Picture settings work straight away, without building again."""
-    if context.scene.get("pento_map"):
-        set_up(context.scene, s)
+    if s.id_data.get("pento_map"):
+        set_up(s.id_data, s)
+
+
+def on_time(s, context):
+    if s.id_data.get("pento_map"):
+        set_time(s.id_data, s)
 
 
 def on_clay(s, context):
@@ -1463,6 +1661,8 @@ class PentoTownSettings(bpy.types.PropertyGroup):
                                     description="The missing bridge, the perfect line and the lost balloon")
     clay: bpy.props.FloatProperty(name="Handmade clay", default=1, min=0, max=2, update=on_clay)
     wonky: bpy.props.FloatProperty(name="Set down by hand", default=1, min=0, max=3, description="How crooked houses and trees stand")
+    time: bpy.props.EnumProperty(name="Time of day", update=on_time, items=[
+        ("DAY", "Day", ""), ("SUNSET", "Sunset", ""), ("NIGHT", "Night", "")])
     blur: bpy.props.FloatProperty(name="Miniature blur", default=0.5, min=0, max=2)
     quality: bpy.props.EnumProperty(name="Quality", update=on_picture, items=[
         ("BEST", "Best (Cycles, slow)", ""), ("FAST", "Fast (Eevee)", "")])
@@ -1517,14 +1717,19 @@ class PENTO_OT_town_build(bpy.types.Operator):
                 if item not in ("rna_type", "name"):
                     setattr(s, item, getattr(source, item))
         plan = {"ISLAND": ISLAND, "TOWN": TOWN, "PUZZLE": PUZZLE}[s.plan]
-        shots = build_puzzle_town(scene, s) if s.plan == "PUZZLE" else build_town(scene, s, plan)
+        extra = [("Across the water", (0, 0, 9), 70, 0, 2)] if s.plan == "ISLAND" else []
+        shots = extra + build_puzzle_town(scene, s) if s.plan == "PUZZLE" else extra + build_town(scene, s, plan)
         set_up(scene, s)
         light_and_camera(scene, max(map(len, plan)) * TILE, len(plan) * TILE, s)
         scene.view_layers[0].update()
+        find = {c.name.split(".")[0]: c for c in scene.collection.children}
+        night_lights(scene, find["Buildings"], find.get("Street", find["Nature"]), s)
+        set_time(scene, s)
         for name, target, size, turn, tilt in shots:
             _, w, h = PICTURES[s.shape]
-            turn, tilt = clear_view(scene, target, size, size * 70 / 36 * max(w, h) / min(w, h), turn, tilt)
-            add_shot(scene, name, target, size, turn, tilt, s.blur)
+            if name != "Across the water":
+                turn, tilt = clear_view(scene, target, size, size * 70 / 36 * max(w, h) / min(w, h), turn, tilt)
+            add_shot(scene, name, target, size, turn, tilt, 0 if name == "Across the water" else s.blur)
         if context.window:
             context.window.scene = scene
             look_through(context)
@@ -1535,7 +1740,8 @@ def look_through(context):
     for area in context.window.screen.areas if context.window else ():
         if area.type == "VIEW_3D":
             area.spaces.active.region_3d.view_perspective = "CAMERA"
-            area.spaces.active.shading.type = "MATERIAL"
+            area.spaces.active.shading.type = "RENDERED" if context.scene.pento_town.time != "DAY" else "MATERIAL"
+            area.spaces.active.shading.use_compositor = "CAMERA"
 
 
 class PENTO_OT_town_shot(bpy.types.Operator):
@@ -1590,7 +1796,7 @@ class PENTO_OT_town_still(bpy.types.Operator):
         for camera in cameras:
             scene.camera = camera
             name = "".join(ch if ch.isalnum() else "_" for ch in camera.name.replace("Shot ", ""))
-            scene.render.filepath = os.path.join(s.stills, f"{scene.name.replace(' ', '_')}_{name}.png")
+            scene.render.filepath = os.path.join(s.stills, f"{scene.name.replace(' ', '_')}_{name}{'' if s.time == 'DAY' else '_' + s.time.lower()}.png")
             if len(cameras) == 1 and not bpy.app.background:
                 bpy.ops.render.render("INVOKE_DEFAULT", write_still=True)
             else:
@@ -1708,6 +1914,7 @@ class PENTO_PT_town(bpy.types.Panel):
                 grid.operator("pento_town.shot", text=camera.name.replace("Shot ", ""),
                               depress=camera == context.scene.camera).camera = camera.name
             layout.operator("pento_town.closer")
+            layout.prop(s, "time", expand=False)
             props("shape", "quality", "cut_out", "stills")
             layout.operator("pento_town.still", text="Render this still").every = False
             layout.operator("pento_town.still", text="Render every shot").every = True

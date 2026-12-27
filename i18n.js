@@ -5,6 +5,17 @@
 (() => {
   'use strict';
   const dictionary = {
+  "Where do the Pentos live?": "ペントたちはどこにすんでいるの？",
+  "Pento Town": "ペントタウン",
+  "Pento Town | Pento Lab": "ペントタウン | Pento Lab",
+  "A little world in the making.": "ペントたちのまちを、すこしずつつくっています。",
+  "A sneak peek at Pento Town, a little world in the making.": "ペントたちのまちを、ちょっとのぞいてみよう。",
+  "In development": "まちづくりのとちゅう",
+  "Town gallery": "まちのギャラリー",
+  "Loading the town…": "まちをよみこんでいます…",
+  "Meet the twelve again →": "12人のなかまたちにあう →",
+  "View larger": "おおきくみる",
+  "Open full-size image": "おおきなえをひらく",
   "Drag to orbit · Scroll or pinch to zoom · + / − keys": "ドラッグでくるくる · スクロールやピンチでおおきく・ちいさく · ＋ / − キー",
   "Play animation": "うごかす",
   "Pause animation": "とめる",

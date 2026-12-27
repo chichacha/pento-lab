@@ -1,0 +1,318 @@
+{
+  "opening": {
+    "youtubeId": "rgO5n8DNNPE",
+    "aspectRatio": [
+      16,
+      10
+    ],
+    "poster": "data/town-images/pento-island.webp",
+    "placeholder": false,
+    "title": {
+      "en": "Pento Town opening film",
+      "ja": "ペントタウン オープニング"
+    }
+  },
+  "entries": [
+    {
+      "id": "island-day",
+      "group": "overview",
+      "timeOfDay": "day",
+      "image": "data/town-images/Two_Sisters_Island_Everything.webp",
+      "width": 1920,
+      "height": 1080,
+      "title": {
+        "en": "Pento Town by day",
+        "ja": "昼のペントタウン"
+      },
+      "caption": {
+        "en": "A bird's-eye view of the island, from its colourful houses and canals to the Ferris wheel and lighthouse.",
+        "ja": "カラフルな家々や運河、観覧車、灯台まで、島全体を見渡す風景。"
+      },
+      "alt": {
+        "en": "A miniature island town with a grid of streets, pastel houses, canals and pentomino-shaped platforms in turquoise water.",
+        "ja": "ターコイズブルーの海に浮かぶ島。格子状の道、パステルカラーの家々、運河、ペントミノ型の小島が広がる。"
+      }
+    },
+    {
+      "id": "island-sunset",
+      "group": "overview",
+      "timeOfDay": "sunset",
+      "image": "data/town-images/Two_Sisters_Island_Everything_sunset.webp",
+      "width": 1920,
+      "height": 1080,
+      "title": {
+        "en": "Golden hour",
+        "ja": "夕暮れのペントタウン"
+      },
+      "caption": {
+        "en": "Warm evening light falls across the rooftops as the windows begin to glow.",
+        "ja": "夕日が屋根を照らし、家々の窓に明かりがともり始める。"
+      },
+      "alt": {
+        "en": "The entire island in golden sunset light, with glowing windows and long shadows.",
+        "ja": "夕暮れの光に包まれた島全体。窓には明かりがともし、長い影が伸びる。"
+      }
+    },
+    {
+      "id": "island-night",
+      "group": "overview",
+      "timeOfDay": "night",
+      "image": "data/town-images/Two_Sisters_Island_Everything_night.webp",
+      "width": 1920,
+      "height": 1080,
+      "title": {
+        "en": "Pento Town after dark",
+        "ja": "夜のペントタウン"
+      },
+      "caption": {
+        "en": "The island settles into blue night, with little illuminated windows and a lighthouse beam over the water.",
+        "ja": "青い夜に包まれた島。小さな窓が光り、灯台の光が海へ伸びる。"
+      },
+      "alt": {
+        "en": "A dark blue aerial view of the town with illuminated buildings and a glowing lighthouse projecting light across the water.",
+        "ja": "青い夜の島を見下ろした風景。建物の窓が光り、灯台の光が海を照らす。"
+      }
+    },
+    {
+      "id": "town-square",
+      "group": "landmark",
+      "timeOfDay": "day",
+      "image": "data/town-images/Two_Sisters_Island_The_town_square.webp",
+      "width": 1920,
+      "height": 1080,
+      "title": {
+        "en": "The Town Square",
+        "ja": "まちの広場"
+      },
+      "caption": {
+        "en": "A clock tower, fountain and checkerboard paving at the heart of town.",
+        "ja": "時計塔と噴水、市松模様のタイルがある、まちの中心の広場。"
+      },
+      "alt": {
+        "en": "A sunny tiled town square with a cream clock tower, turquoise fountain, benches, a canal and a passing bus.",
+        "ja": "明るいタイル張りの広場に、時計塔、水色の噴水、ベンチが並ぶ。そばを運河とバスが通る。"
+      }
+    },
+    {
+      "id": "market",
+      "group": "landmark",
+      "timeOfDay": "day",
+      "image": "data/town-images/Two_Sisters_Island_The_market.webp",
+      "width": 1920,
+      "height": 1080,
+      "title": {
+        "en": "The Market",
+        "ja": "マーケット"
+      },
+      "caption": {
+        "en": "A cheerful row of colourful market stalls beside the fountain.",
+        "ja": "噴水のそばに、色とりどりの屋台が並ぶ。"
+      },
+      "alt": {
+        "en": "Five striped market stalls filled with colourful produce, surrounded by pastel shops.",
+        "ja": "パステルカラーのお店に囲まれた、色とりどりの果物と縞模様の屋根の屋台。"
+      }
+    },
+    {
+      "id": "big-wheel",
+      "group": "landmark",
+      "timeOfDay": "sunset",
+      "image": "data/town-images/Two_Sisters_Island_The_big_wheel_sunset.webp",
+      "width": 1920,
+      "height": 1080,
+      "title": {
+        "en": "The Big Wheel",
+        "ja": "観覧車"
+      },
+      "caption": {
+        "en": "A pastel Ferris wheel overlooks the harbour in the last light of day.",
+        "ja": "夕日の中、パステルカラーの観覧車が港を見渡す。"
+      },
+      "alt": {
+        "en": "A red and white Ferris wheel with pastel gondolas, warm rooftops and a small pier with sailboats.",
+        "ja": "夕暮れの赤と白の観覧車。パステルカラーのゴンドラ、屋根、小さな桟橋とヨットが見える。"
+      }
+    },
+    {
+      "id": "workshop",
+      "group": "landmark",
+      "timeOfDay": "sunset",
+      "image": "data/town-images/Two_Sisters_Island_The_workshop_sunset.webp",
+      "width": 1920,
+      "height": 1080,
+      "title": {
+        "en": "The Workshop",
+        "ja": "工房"
+      },
+      "caption": {
+        "en": "A tiny canal-side workshop with pentomino pieces on the bench outside.",
+        "ja": "運河沿いの小さな工房。外の作業台にはペントミノのピースが並ぶ。"
+      },
+      "alt": {
+        "en": "A warmly lit orange workshop with a chimney, pentomino pieces on a bench and ducks in the canal.",
+        "ja": "暖かな明かりがともるオレンジ色の工房。煙突、台に並ぶペントミノ、運河を泳ぐアヒル。"
+      }
+    },
+    {
+      "id": "circle-coffee",
+      "group": "landmark",
+      "timeOfDay": "night",
+      "image": "data/town-images/Two_Sisters_Island_Circle_Coffee_night.webp",
+      "width": 1920,
+      "height": 1080,
+      "title": {
+        "en": "Circle Coffee",
+        "ja": "サークル・コーヒー"
+      },
+      "caption": {
+        "en": "Round windows and a familiar bus stop outside the café from No Corners.",
+        "ja": "丸い窓とバス停。『角がない！』に登場するカフェの夜の風景。"
+      },
+      "alt": {
+        "en": "The Circle Coffee café at night with round windows, a striped awning, pentomino characters and a bus outside.",
+        "ja": "夜のサークル・コーヒー。丸い窓と縞模様の日よけ、店の前のペントたちとバス。"
+      }
+    },
+    {
+      "id": "cinema",
+      "group": "landmark",
+      "timeOfDay": "night",
+      "image": "data/town-images/Two_Sisters_Island_The_cinema_night.webp",
+      "width": 1920,
+      "height": 1080,
+      "title": {
+        "en": "The Cinema",
+        "ja": "映画館"
+      },
+      "caption": {
+        "en": "The lights are on, and Pento Town is now showing.",
+        "ja": "明かりがともり、『PENTO TOWN』が上映中。"
+      },
+      "alt": {
+        "en": "A miniature cinema at night with a lit marquee reading NOW SHOWING PENTO TOWN, a red carpet and a donut shop nearby.",
+        "ja": "『NOW SHOWING PENTO TOWN』の看板が光る夜の映画館。赤いじゅうたんと近くのドーナツ店。"
+      }
+    },
+    {
+      "id": "lighthouse",
+      "group": "landmark",
+      "timeOfDay": "night",
+      "image": "data/town-images/Two_Sisters_Island_The_lighthouse_night.webp",
+      "width": 1920,
+      "height": 1080,
+      "title": {
+        "en": "The Lighthouse",
+        "ja": "灯台"
+      },
+      "caption": {
+        "en": "A beam of light reaches out across the dark water at the edge of town.",
+        "ja": "まちの端から、灯台の光が夜の海へと伸びていく。"
+      },
+      "alt": {
+        "en": "A red and white striped lighthouse casting a golden beam over the water, near a windmill and neat garden rows.",
+        "ja": "赤と白の縞模様の灯台が、夜の海に金色の光を放つ。近くに風車と畑が見える。"
+      },
+      "layout": "wide"
+    }
+  ],
+  "episodes": [
+    {
+      "id": "episode-01",
+      "number": 1,
+      "title": {
+        "en": "The Missing Bridge",
+        "ja": "橋がない！"
+      },
+      "youtubeId": "wGp63HLEHyA",
+      "thumbnail": null,
+      "description": {
+        "en": "A little red car is stranded at a canal. I becomes a bridge and helps it cross.",
+        "ja": "橋のない運河で立ち往生する赤い車。Iが自分の体を橋にして、向こう岸へ渡るのを助けます。"
+      }
+    },
+    {
+      "id": "episode-02",
+      "number": 2,
+      "title": {
+        "en": "The Perfect Line",
+        "ja": "完璧な整列"
+      },
+      "youtubeId": "ZAd3Q0_GnOo",
+      "thumbnail": null,
+      "description": {
+        "en": "Four friends become so absorbed in fitting together perfectly that they miss their bus.",
+        "ja": "バス停で整列する4人。パズルのようにぴったりはまることに夢中になり、バスに乗り遅れてしまいます。"
+      }
+    },
+    {
+      "id": "episode-03",
+      "number": 3,
+      "title": {
+        "en": "The Lost Balloon",
+        "ja": "迷子の風船"
+      },
+      "youtubeId": "f4vXVMdEIUk",
+      "thumbnail": null,
+      "description": {
+        "en": "When Y's balloon gets stuck in a tree, L offers a little lift to help retrieve it.",
+        "ja": "Yの風船が木の枝に引っかかってしまいます。Lが踏み台になり、二人で風船を取り戻します。"
+      }
+    },
+    {
+      "id": "episode-04",
+      "number": 4,
+      "title": {
+        "en": "The Amazing Makeover",
+        "ja": "華麗なるイメチェン"
+      },
+      "youtubeId": "bkBam1XHsLQ",
+      "thumbnail": null,
+      "description": {
+        "en": "X attempts a spectacular makeover, but rotational symmetry makes every spin look the same.",
+        "ja": "イメチェンコンテストに出場したX。何度回転しても同じ形に見えるため、ちょっと意外な方法で審査員を驚かせます。"
+      }
+    },
+    {
+      "id": "episode-05",
+      "number": 5,
+      "title": {
+        "en": "Free Hugs",
+        "ja": "フリーハグ"
+      },
+      "youtubeId": "3EwAX5yFiH8",
+      "thumbnail": null,
+      "description": {
+        "en": "U offers free hugs to everyone, although some friends need to turn around to find the perfect fit.",
+        "ja": "みんなにハグをプレゼントするU。すんなりはまる仲間もいれば、向きを変えてぴったりフィットする仲間もいます。"
+      }
+    },
+    {
+      "id": "episode-06",
+      "number": 6,
+      "title": {
+        "en": "No Corners",
+        "ja": "角がない！"
+      },
+      "youtubeId": "J-xkRci5xoU",
+      "thumbnail": null,
+      "description": {
+        "en": "V searches for a comfortable spot in a round café and discovers an unexpected little corner.",
+        "ja": "丸い家具ばかりのカフェにやってきたV。自分の形にぴったり合う、意外な居場所を見つけます。"
+      }
+    },
+    {
+      "id": "episode-07",
+      "number": 7,
+      "title": {
+        "en": "One Step at a Time",
+        "ja": "一歩ずつ"
+      },
+      "youtubeId": "fsRjXhgbhEo",
+      "thumbnail": null,
+      "description": {
+        "en": "W patiently lays tiles, one at a time, creating a new path that connects two roads.",
+        "ja": "Wが一枚ずつ丁寧にタイルを敷き、2本の道路をつなぐ近道を作ります。"
+      }
+    }
+  ]
+}
