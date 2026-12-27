@@ -1,26 +1,26 @@
 // The secret entrances shown on selected character profiles.
 // Keep the original discovery.html URL for Uncle Center.
 export const discoveries = Object.freeze({
-  X: { title: ['Did I even turn?', '回ったのかな？'], prop: 'compass', tool: ['compass', 'コンパス'] },
+  X: { title: ['Did I even turn?', '回ったのかな？'], props: [{id:'compass', name:['compass', 'コンパス']}] },
   U: {
-    title: ['Will it fit?', 'ぴったり はいるかな？'], prop: 'glue', tool: ['glue', 'のり'],
-    intro: ["Auntie Hug has room for a little friend. Can you help them find a home?", 'ぎゅーおばさんの すきまに、ちいさなおともだちを いれてあげよう。'],
+    title: ['Will it fit?', 'ぴったり はいるかな？'], props: [{id:'ruler', name:['ruler', 'じょうぎ']}],
+    intro: ["Auntie Hug has a little gap. How wide is it? Will her friend fit?", 'ぎゅーおばさんの すきまは どれくらい？ おともだちは ぴったり はいるかな？'],
     quote_ja: '「ここ、はいっていいよ！」',
-    story: ['There is room for exactly one little square in my arms!', 'ひとマスだけ、あいているよ！'],
+    story: ["Let's use my ruler to see if the little square fits!", 'じょうぎで はかってみよう！'],
     activity: ['Find a home for the little square', 'ちいさなマスを いれてみよう']
   },
   W: {
-    title: ['Which way shall we go?', 'どっちから いこうかな？'], prop: 'notebook', tool: ['notebook', 'ノート'],
-    intro: ["Auntie Step is going to visit a little star. How many ways can she get there?", 'こつこつおばさんは、おほしさまに あいにいくよ。どんなみちが あるかな？'],
+    title: ['Which way shall we go?', 'どっちから いこうかな？'], props: [{id:'notebook', name:['notebook', 'ノート']}, {id:'pencil', name:['pencil', 'えんぴつ']}],
+    intro: ["Auntie Step wants to visit a little star. Let's draw the different ways in her notebook.", 'こつこつおばさんは、おほしさまに あいにいくよ。あるいたみちを ノートに かこう！'],
     quote_ja: '「いちだんずつで いいよ。」',
-    story: ['One step at a time. There is more than one way to get there!', 'いっぽずつ。いろんなみちを ためしてみよう！'],
+    story: ["I'll draw each step with my pencil so we can compare our routes.", 'えんぴつで あるいたみちを かいて、くらべてみよう！'],
     activity: ['Walk to the star', 'おほしさままで あるこう']
   },
   F: {
-    title: ['Find all my poses!', 'ぜんぶの ポーズを みつけよう！'], prop: 'protractor', tool: ['protractor', 'ぶんどき'],
-    intro: ["Little Fidget cannot sit still. Turn and flip to find every different pose.", 'くねくねちゃんを くるっとまわしたり、ひっくりかえしたりしてみよう。'],
+    title: ['Find all my poses!', 'ぜんぶの ポーズを みつけよう！'], props: [{id:'protractor', name:['protractor', 'ぶんどき']}],
+    intro: ["Little Fidget cannot sit still. Use the angle guide to turn 90° at a time, then try the other side.", 'くねくねちゃんを 90どずつ まわしてみよう。うらがえすと どうなるかな？'],
     quote_ja: '「こっちかな？ あ、やっぱりこっち！」',
-    story: ['Sometimes the very first pose is just right, after trying all eight.', '8つのポーズを ためして、さいしょのポーズに もどることも あるよ。'],
+    story: ['My protractor helps me measure each quarter turn.', 'ぶんどきで、どれだけ まわったか はかれるよ！'],
     activity: ['Turn, flip and collect', 'くるっと、ひっくりかえそう']
   }
 });

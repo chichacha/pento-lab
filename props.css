@@ -152,3 +152,64 @@
 @media(max-width:600px) {
   [data-discovery="W"] .collection-shelf {grid-template-columns:repeat(3,minmax(0,1fr))}
 }
+
+/* U: a one-square unit ruler, drawn to the same on-screen width on both
+   the gap and the loose tile. No physical centimetre scale is implied. */
+.fit-tools {display:flex;justify-content:center}
+.fit-tools button {min-height:44px;font-size:.93rem}
+.fit-target,.little-square {position:relative}
+.unit-ruler {
+  position:absolute;left:0;right:0;bottom:0;height:23px;display:none;justify-content:space-between;
+  align-items:end;padding:0 3px 1px;background:linear-gradient(#eedb9d,#f7edce);
+  border-block:1px solid #9c7c38;box-shadow:0 -1px 2px #6d501933;
+  color:#604918;font-size:10px;font-weight:900;pointer-events:none
+}
+.unit-ruler::before {content:"";position:absolute;left:0;right:0;top:0;height:7px;background:repeating-linear-gradient(90deg,#9c7c38 0 1px,transparent 1px 25%);border-right:1px solid #9c7c38}
+.measuring .unit-ruler {display:flex}
+.measurement-result {margin:0;text-align:center;font-weight:800;font-size:.94rem;line-height:1.5}
+.measuring .fit-face {transform:translateY(-8px)}
+/* W: the notebook grid records an actual continuous pencil line; the
+   little route thumbnails retain the same trace for easy comparison. */
+[data-discovery="W"] .play-scene {background:color-mix(in srgb,var(--discovery-color) 13%,#fffdf7)}
+.route-board,.mini-grid {position:relative}
+[data-discovery="W"] .route-board,[data-discovery="W"] .mini-grid {gap:0;background:#fffdf7;border:1px solid #a99ac7;border-radius:3px}
+[data-discovery="W"] .route-board .play-cell,[data-discovery="W"] .mini-grid .play-cell {border:0;border-right:1px solid #cbbbe88c;border-bottom:1px solid #cbbbe88c;border-radius:0;background:transparent;box-shadow:none}
+[data-discovery="W"] .route-board .play-cell.filled,[data-discovery="W"] .mini-grid .play-cell.filled {background:#cbbbe85c;border:0;border-right:1px solid #cbbbe88c;border-bottom:1px solid #cbbbe88c;box-shadow:none}
+[data-discovery="W"] .route-board .destination {background:#fff3d2;color:#8f651b}
+[data-discovery="W"] .route-board .walker {color:#49405e;background:#cbbbe85c}
+.route-marker,.route-star {display:grid;place-items:center;width:63%;aspect-ratio:1;position:relative;z-index:2;border-radius:50%;font-size:clamp(1.15rem,4vw,1.7rem);line-height:1}
+.route-marker {background:#e5dcf4;border:1px solid #9582b9}
+.route-star {background:#fff3d2;color:#8f651b}
+.destination .route-marker {background:#fff3d2;color:#8f651b;border-color:#c6a45e}
+.route-ink {position:absolute;inset:0;z-index:1;pointer-events:none}
+.ink-segment {position:absolute;background:#594968;border-radius:99px}
+.ink-right {width:calc(100% / 3 + 1px);height:4px;transform:translateY(-50%)}
+.ink-down {width:4px;height:calc(100% / 3 + 1px);transform:translateX(-50%)}
+.mini-grid .ink-right {height:2px}.mini-grid .ink-down {width:2px}
+[data-discovery="W"] .collection-slot.found .mini-grid {visibility:visible}
+/* F: a clockwise quarter-turn dial, not a physical 360° protractor.
+   The two sides each have four angle-labelled positions. */
+.fidget-instrument {display:flex;align-items:center;justify-content:center;gap:clamp(.7rem,3vw,1.8rem);width:100%}
+.fidget-instrument .fidget-board {width:min(58%,245px);flex:none}
+.angle-guide {width:min(34%,145px);display:grid;justify-items:center;gap:.2rem;color:#68505a}
+.quarter-dial {position:relative;width:100%;aspect-ratio:1;border:1px solid #b27c7e;border-radius:50%;background:radial-gradient(circle,#fffaf8 0 5%,#fffdf8a8 5% 68%,#ffc4b9 68% 100%);margin:.3rem 0}
+.dial-tick {position:absolute;z-index:2;font-size:clamp(.62rem,1.45vw,.8rem);font-weight:800;line-height:1;background:#fff9f3;padding:2px;border-radius:4px}
+.tick-0 {top:1px;left:50%;transform:translateX(-50%)}
+.tick-1 {top:50%;right:1px;transform:translateY(-50%)}
+.tick-2 {bottom:1px;left:50%;transform:translateX(-50%)}
+.tick-3 {top:50%;left:1px;transform:translateY(-50%)}
+.dial-hand {position:absolute;left:calc(50% - 2px);top:16%;width:4px;height:34%;border-radius:8px;background:#9c4c55;transform-origin:50% 100%;transition:transform .26s ease}
+.dial-hand.instant {transition:none}
+.dial-hand::before {content:"";position:absolute;top:-2px;left:-3px;width:10px;height:10px;clip-path:polygon(50% 0,100% 100%,0 100%);background:#9c4c55}
+.angle-value {font-weight:900;font-size:1.45rem;line-height:1;margin:0;font-variant-numeric:tabular-nums}
+.angle-side {font-size:.8rem;font-weight:800;margin:0;text-align:center}
+.pose-side-caption {grid-column:1/-1;font-size:.8rem;font-weight:800;color:var(--muted);margin:.12rem 0 0}
+[data-discovery="F"] .collection-slot {padding-bottom:17px;aspect-ratio:1.1}
+.pose-slot-angle {position:absolute;bottom:3px;color:#68505a;font-size:.69rem;line-height:1;font-weight:800}
+@media(max-width:440px) {
+  .unit-ruler {height:19px;font-size:9px}
+  .angle-value {font-size:1.25rem}
+  .fidget-instrument {gap:.75rem}
+  .angle-guide {width:35%}
+  .fidget-instrument .fidget-board {width:60%}
+}
