@@ -1,4 +1,17 @@
 {
+  "opening": {
+    "youtubeId": "01g8D8_1ekg",
+    "aspectRatio": [
+      16,
+      10
+    ],
+    "poster": "data/town-images/pento-island.webp",
+    "placeholder": true,
+    "title": {
+      "en": "Pento Town opening film",
+      "ja": "ペントタウン オープニング"
+    }
+  },
   "entries": [
     {
       "id": "pento-island",
@@ -18,6 +31,132 @@
         "en": "A miniature island with colorful houses, roads, gardens, canals, windmills and pentomino-shaped platforms surrounded by turquoise water.",
         "ja": "みずいろのうみにうかぶしま。カラフルな家や道、公園、すいろ、風車とペントミノの形の小さなしまがある。"
       }
+    },
+    {
+      "id": "sunset",
+      "image": null,
+      "width": 1536,
+      "height": 864,
+      "title": {
+        "en": "Sunset in Pento Town",
+        "ja": "夕暮れのペントタウン"
+      },
+      "caption": {
+        "en": "Planned render",
+        "ja": "制作予定"
+      },
+      "alt": {
+        "en": "Sunset in Pento Town",
+        "ja": "夕暮れのペントタウン"
+      }
+    },
+    {
+      "id": "evening",
+      "image": null,
+      "width": 1536,
+      "height": 864,
+      "title": {
+        "en": "After dark",
+        "ja": "夜のペントタウン"
+      },
+      "caption": {
+        "en": "Planned render",
+        "ja": "制作予定"
+      },
+      "alt": {
+        "en": "After dark",
+        "ja": "夜のペントタウン"
+      }
+    },
+    {
+      "id": "details",
+      "image": null,
+      "width": 1536,
+      "height": 864,
+      "title": {
+        "en": "Little corners of town",
+        "ja": "まちの小さな風景"
+      },
+      "caption": {
+        "en": "Planned render",
+        "ja": "制作予定"
+      },
+      "alt": {
+        "en": "Little corners of town",
+        "ja": "まちの小さな風景"
+      }
+    }
+  ],
+  "episodes": [
+    {
+      "id": "episode-01",
+      "number": 1,
+      "title": {
+        "en": "Episode 01",
+        "ja": "第1話"
+      },
+      "youtubeId": null,
+      "thumbnail": null
+    },
+    {
+      "id": "episode-02",
+      "number": 2,
+      "title": {
+        "en": "Episode 02",
+        "ja": "第2話"
+      },
+      "youtubeId": null,
+      "thumbnail": null
+    },
+    {
+      "id": "episode-03",
+      "number": 3,
+      "title": {
+        "en": "Episode 03",
+        "ja": "第3話"
+      },
+      "youtubeId": null,
+      "thumbnail": null
+    },
+    {
+      "id": "episode-04",
+      "number": 4,
+      "title": {
+        "en": "Episode 04",
+        "ja": "第4話"
+      },
+      "youtubeId": null,
+      "thumbnail": null
+    },
+    {
+      "id": "episode-05",
+      "number": 5,
+      "title": {
+        "en": "Episode 05",
+        "ja": "第5話"
+      },
+      "youtubeId": null,
+      "thumbnail": null
+    },
+    {
+      "id": "episode-06",
+      "number": 6,
+      "title": {
+        "en": "Episode 06",
+        "ja": "第6話"
+      },
+      "youtubeId": null,
+      "thumbnail": null
+    },
+    {
+      "id": "episode-07",
+      "number": 7,
+      "title": {
+        "en": "Episode 07",
+        "ja": "第7話"
+      },
+      "youtubeId": null,
+      "thumbnail": null
     }
   ]
 }

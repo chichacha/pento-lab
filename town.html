@@ -17,22 +17,55 @@
       <a class="wordmark" href="index.html">← Pento Lab</a>
       <nav aria-label="Explore Pento Lab">
         <a href="models.html">12 characters</a>
-        <a href="puzzle.html">Solution gallery</a>
+        <a href="#town-gallery-section" data-en="Gallery" data-ja="まちのギャラリー">Gallery</a>
+        <a href="#town-episodes" data-en="Episodes" data-ja="エピソード">Episodes</a>
         <div data-language-switch></div>
       </nav>
     </header>
 
-    <section class="intro town-intro">
-      <h1>Pento Town</h1>
-      <p>A little world in the making.</p>
-      <span class="town-status">In development</span>
+    <section class="town-welcome" aria-labelledby="town-title">
+      <div class="town-intro">
+        <span class="town-status">In development</span>
+        <h1 id="town-title">Pento Town</h1>
+        <p class="town-intro-lede" data-en="A little world for twelve little friends." data-ja="12人の仲間たちが暮らす、小さな世界。">A little world for twelve little friends.</p>
+        <p data-en="Our town is still taking shape. Take a peek at the island, its little corners and the stories that happen here." data-ja="まだまちづくりのとちゅう。小さな島の風景や、そこで生まれるお話をのぞいてみよう。">Our town is still taking shape. Take a peek at the island, its little corners and the stories that happen here.</p>
+        <a class="town-cta" href="#town-gallery-section" data-en="Explore the town ↓" data-ja="まちを散歩する ↓">Explore the town ↓</a>
+      </div>
+      <figure class="town-opening">
+        <div id="opening-player" class="town-opening-player">
+          <p id="opening-status" role="status" data-en="Preparing the film…" data-ja="映像を準備しています…">Preparing the film…</p>
+        </div>
+        <figcaption class="town-opening-caption">
+          <div>
+            <h2 data-en="Opening film" data-ja="オープニング">Opening film</h2>
+            <p id="opening-note" hidden data-en="Preview video · Opening film in production" data-ja="仮の映像 · オープニングは制作中">Preview video · Opening film in production</p>
+          </div>
+          <a id="opening-watch" hidden target="_blank" rel="noopener" data-en="Watch on YouTube ↗" data-ja="YouTubeで見る ↗">Watch on YouTube ↗</a>
+        </figcaption>
+      </figure>
     </section>
-
-    <section aria-label="Town gallery">
+    
+    <section id="town-gallery-section" class="town-section" aria-labelledby="gallery-heading">
+      <div class="town-section-heading">
+        <h2 id="gallery-heading" data-en="Town gallery" data-ja="まちのギャラリー">Town gallery</h2>
+        <p data-en="A few views of our little world." data-ja="ペントたちの世界を、いろんな角度から。">A few views of our little world.</p>
+      </div>
       <p id="town-status" role="status">Loading the town…</p>
       <div id="town-gallery" class="town-gallery"></div>
     </section>
 
+    <section id="town-episodes" class="town-section" aria-labelledby="episodes-heading">
+      <div class="town-section-heading">
+        <div>
+          <h2 id="episodes-heading" data-en="Stories from Pento Town" data-ja="ペントタウンのお話">Stories from Pento Town</h2>
+          <p data-en="Seven little stories set in our town." data-ja="小さなまちで繰り広げられる、7つのショートストーリー。">Seven little stories set in our town.</p>
+        </div>
+        <a class="town-channel" href="https://www.youtube.com/@pento-lab" target="_blank" rel="noopener" data-en="Pento Lab on YouTube ↗" data-ja="Pento LabのYouTube ↗">Pento Lab on YouTube ↗</a>
+      </div>
+      <p id="episodes-status" role="status" data-en="Loading episodes…" data-ja="エピソードを読み込み中…">Loading episodes…</p>
+      <div id="episode-gallery" class="town-episode-grid"></div>
+    </section>
+    
     <dialog id="town-dialog" class="town-dialog" aria-labelledby="town-dialog-title">
       <div class="town-dialog-header">
         <h2 id="town-dialog-title"></h2>
@@ -43,7 +76,16 @@
       </a>
       <p id="town-dialog-caption"></p>
     </dialog>
-
+    
+    <dialog id="episode-dialog" class="town-dialog town-video-dialog" aria-labelledby="episode-dialog-title">
+      <div class="town-dialog-header">
+        <h2 id="episode-dialog-title"></h2>
+        <button id="episode-close" type="button" autofocus>Close</button>
+      </div>
+      <div id="episode-player" class="town-episode-player"></div>
+      <a id="episode-watch" class="town-episode-watch" target="_blank" rel="noopener" data-en="Watch on YouTube Shorts ↗" data-ja="YouTube Shortsで見る ↗">Watch on YouTube Shorts ↗</a>
+    </dialog>
+    
     <footer><a href="models.html">Meet the twelve again →</a></footer>
   </main>
   <script>Pento.init();</script>

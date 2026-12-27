@@ -1,35 +1,25 @@
-// Render the gallery from town.json using Pento Lab's shared language switch.
-const gallery = document.querySelector('#town-gallery');
-const status = document.querySelector('#town-status');
-const dialog = document.querySelector('#town-dialog');
-const dialogTitle = document.querySelector('#town-dialog-title');
-const dialogImage = document.querySelector('#town-dialog-image');
-const dialogCaption = document.querySelector('#town-dialog-caption');
-const fullImage = document.querySelector('#town-full-image');
-const localize = (element, copy, attr = null) => Pento.set(element, copy.en, copy.ja, attr);
+// Pento Town: a data-driven film, image gallery and seven Short episodes.
+const $ = selector => document.querySelector(selector);
+const gallery = $('#town-gallery');
+const status = $('#town-status');
+const episodes = $('#episode-gallery');
+const episodeStatus = $('#episodes-status');
+const openingPlayer = $('#opening-player');
+const dialog = $('#town-dialog');
+const episodeDialog = $('#episode-dialog');
+const episodePlayer = $('#episode-player');
 
-function openImage(entry) {
-  localize(dialogTitle, entry.title);
-  localize(dialogCaption, entry.caption);
-  localize(dialogImage, entry.alt, 'alt');
-  dialogImage.src = entry.image;
-  fullImage.href = entry.image;
-  if (typeof dialog.showModal === 'function') {
-    dialog.showModal();
-  } else {
-    // Older browsers can still view the original image.
-    location.href = entry.image;
-  }
+const localize = (element, copy, attr = null) =>
+  Pento.set(element, copy.en, copy.ja ?? copy.en, attr);
+const pair = (en, ja) => ({ en, ja });
+const youtubeID = value => typeof value === 'string' && /^[\w-]{11}$/.test(value);
+const watchUrl = (id, short = false) =>
+  short ? 'https://www.youtube.com/shorts/' + id : 'https://www.youtube.com/watch?v=' + id;
+
+// New static copy belongs to this page rather than the shared translation dictionary.
+for (const el of document.querySelectorAll('[data-ja]')) {
+  Pento.set(el, el.dataset.en, el.dataset.ja);
 }
-
-document.querySelector('#town-close').addEventListener('click', () => dialog.close());
-dialog.addEventListener('click', event => {
-  if (event.target === dialog) {
-    const bounds = dialog.getBoundingClientRect();
-    if (event.clientX < bounds.left || event.clientX > bounds.right ||
-        event.clientY < bounds.top || event.clientY > bounds.bottom) dialog.close();
-  }
-});
 
 function element(tag, className) {
   const el = document.createElement(tag);
@@ -37,65 +27,218 @@ function element(tag, className) {
   return el;
 }
 
+function showDialog(target, fallback) {
+  if (typeof target.showModal === 'function') target.showModal();
+  else location.href = fallback;
+}
+
+function configureDialog(target, closeButton) {
+  closeButton.addEventListener('click', () => target.close());
+  target.addEventListener('click', event => {
+    if (event.target !== target) return;
+    const bounds = target.getBoundingClientRect();
+    if (event.clientX < bounds.left || event.clientX > bounds.right ||
+        event.clientY < bounds.top || event.clientY > bounds.bottom) target.close();
+  });
+}
+configureDialog(dialog, $('#town-close'));
+configureDialog(episodeDialog, $('#episode-close'));
+// Removing the iframe also stops the episode after closing the dialog.
+episodeDialog.addEventListener('close', () => episodePlayer.replaceChildren());
+
+function iframeFor(id, title, autoplay = true) {
+  const frame = element('iframe');
+  localize(frame, title, 'title');
+  frame.src = 'https://www.youtube-nocookie.com/embed/' + id +
+    '?rel=0&playsinline=1' + (autoplay ? '&autoplay=1' : '');
+  frame.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+  frame.allowFullscreen = true;
+  frame.referrerPolicy = 'strict-origin-when-cross-origin';
+  return frame;
+}
+
+function playOverlay(button) {
+  const icon = element('span', 'town-play-icon');
+  icon.setAttribute('aria-hidden', 'true');
+  button.append(icon);
+}
+
+function renderOpening(opening) {
+  if (!opening || !youtubeID(opening.youtubeId)) {
+    Pento.set($('#opening-status'), 'Opening film coming soon.', 'オープニングは制作中です。');
+    return;
+  }
+  const [w, h] = opening.aspectRatio || [16, 10];
+  if (Number.isFinite(w) && Number.isFinite(h) && w > 0 && h > 0) {
+    openingPlayer.style.aspectRatio = w + ' / ' + h;
+    if (w < h) openingPlayer.style.maxWidth = 'min(100%, 360px)';
+  }
+  const title = opening.title || pair('Pento Town opening film', 'ペントタウン オープニング');
+  const button = element('button', 'town-opening-play');
+  button.type = 'button';
+  localize(button, opening.placeholder
+    ? pair('Play the preview video', '仮の映像を再生')
+    : pair('Play opening film', 'オープニングを再生'), 'aria-label');
+  if (opening.poster) {
+    const img = element('img');
+    img.alt = ''; // The button already has a descriptive accessible label.
+    img.src = opening.poster;
+    img.fetchPriority = 'high';
+    img.addEventListener('error', () => img.remove(), { once: true });
+    button.append(img);
+  }
+  playOverlay(button);
+  button.addEventListener('click', () => {
+    const frame = iframeFor(opening.youtubeId, opening.placeholder
+      ? pair('Opening film preview video', 'オープニングの仮映像') : title);
+    openingPlayer.replaceChildren(frame);
+    frame.focus();
+  });
+  openingPlayer.replaceChildren(button);
+  const watch = $('#opening-watch');
+  watch.href = watchUrl(opening.youtubeId);
+  watch.hidden = false;
+  $('#opening-note').hidden = !opening.placeholder;
+}
+
+function openImage(entry) {
+  localize($('#town-dialog-title'), entry.title);
+  localize($('#town-dialog-caption'), entry.caption);
+  localize($('#town-dialog-image'), entry.alt, 'alt');
+  $('#town-dialog-image').src = entry.image;
+  $('#town-full-image').href = entry.image;
+  showDialog(dialog, entry.image);
+}
+
+function placeholder() {
+  const container = element('div', 'town-placeholder');
+  container.setAttribute('aria-hidden', 'true');
+  container.append(element('span', 'town-placeholder-mark'));
+  return container;
+}
+
+function mediaRatio(el, entry) {
+  const w = entry.width || 1536;
+  const h = entry.height || 864;
+  el.style.aspectRatio = w + ' / ' + h;
+}
+
 function renderEntry(entry, index) {
   const figure = element('figure', 'town-card');
   figure.id = entry.id;
-  const button = element('button', 'town-image-button');
-  button.type = 'button';
-  Pento.set(button, 'View larger: ' + entry.title.en, entry.title.ja + 'をおおきくみる', 'aria-label');
-  const img = element('img');
-  localize(img, entry.alt, 'alt');
-  img.width = entry.width;
-  img.height = entry.height;
-  img.loading = index === 0 ? 'eager' : 'lazy';
-  img.decoding = 'async';
-  if (index === 0) img.fetchPriority = 'high';
-  const label = element('span', 'town-view-label');
-  Pento.set(label, 'View larger', 'おおきくみる');
-  button.append(img, label);
-  button.addEventListener('click', () => openImage(entry));
-  img.addEventListener('error', () => {
-    const message = element('div', 'town-image-error');
-    Pento.set(message, 'This image could not be loaded.', 'えをよみこめませんでした。');
-    button.replaceWith(message);
-  }, { once: true });
-  img.src = entry.image;
-
+  if (entry.image) {
+    const button = element('button', 'town-image-button');
+    button.type = 'button';
+    mediaRatio(button, entry);
+    localize(button, pair('View larger: ' + entry.title.en, entry.title.ja + 'をおおきくみる'), 'aria-label');
+    const img = element('img');
+    localize(img, entry.alt, 'alt');
+    img.width = entry.width || 1536;
+    img.height = entry.height || 864;
+    img.loading = index === 0 ? 'eager' : 'lazy';
+    img.decoding = 'async';
+    const label = element('span', 'town-view-label');
+    Pento.set(label, 'View larger', 'おおきくみる');
+    img.addEventListener('error', () => {
+      const message = element('div', 'town-image-error');
+      mediaRatio(message, entry);
+      Pento.set(message, 'This image could not be loaded.', 'えをよみこめませんでした。');
+      button.replaceWith(message);
+    }, { once: true });
+    button.append(img, label);
+    button.addEventListener('click', () => openImage(entry));
+    img.src = entry.image;
+    figure.append(button);
+  } else {
+    const empty = placeholder();
+    mediaRatio(empty, entry);
+    figure.append(empty);
+  }
   const caption = element('figcaption');
   const heading = element('div', 'town-caption-heading');
-  const title = element('h2');
+  const title = element('h3');
   localize(title, entry.title);
-  const date = element('time');
-  date.dateTime = entry.date;
-  const timestamp = new Date(entry.date + 'T00:00:00Z');
-  const format = locale => new Intl.DateTimeFormat(locale, {
-    year: 'numeric', month: 'long', timeZone: 'UTC'
-  }).format(timestamp);
-  Pento.set(date, format('en'), format('ja'));
-  heading.append(title, date);
+  heading.append(title);
+  if (entry.date && !Number.isNaN(Date.parse(entry.date))) {
+    const date = element('time');
+    date.dateTime = entry.date;
+    const timestamp = new Date(entry.date + 'T00:00:00Z');
+    const format = locale => new Intl.DateTimeFormat(locale, {
+      year: 'numeric', month: 'long', timeZone: 'UTC'
+    }).format(timestamp);
+    Pento.set(date, format('en'), format('ja'));
+    heading.append(date);
+  }
   const description = element('p');
-  localize(description, entry.caption);
+  localize(description, entry.caption || pair('Planned render', '制作予定'));
   caption.append(heading, description);
-  figure.append(button, caption);
+  figure.append(caption);
   return figure;
+}
+
+function openEpisode(entry) {
+  localize($('#episode-dialog-title'), entry.title);
+  $('#episode-watch').href = watchUrl(entry.youtubeId, true);
+  episodePlayer.replaceChildren(iframeFor(entry.youtubeId, entry.title));
+  showDialog(episodeDialog, watchUrl(entry.youtubeId, true));
+}
+
+function renderEpisode(entry) {
+  const card = element('figure', 'town-episode-card');
+  card.id = entry.id;
+  const cover = element('div', 'town-episode-cover');
+  const available = youtubeID(entry.youtubeId);
+  if (available) {
+    const button = element('button', 'town-episode-play');
+    button.type = 'button';
+    Pento.set(button, 'Play ' + entry.title.en, entry.title.ja + 'を再生', 'aria-label');
+    const img = element('img');
+    img.alt = '';
+    img.loading = 'lazy';
+    img.src = entry.thumbnail || 'https://i.ytimg.com/vi/' + entry.youtubeId + '/hqdefault.jpg';
+    img.addEventListener('error', () => img.remove(), { once: true });
+    button.append(img);
+    playOverlay(button);
+    button.addEventListener('click', () => openEpisode(entry));
+    cover.append(button);
+  } else {
+    cover.append(placeholder());
+  }
+  const caption = element('figcaption');
+  const title = element('h3');
+  localize(title, entry.title);
+  const note = element('p');
+  localize(note, available
+    ? pair('YouTube Short', 'YouTube ショート')
+    : pair('Coming soon', '準備中'));
+  caption.append(title, note);
+  card.append(cover, caption);
+  return card;
 }
 
 async function loadTown() {
   try {
     const response = await fetch('data/town.json');
     if (!response.ok) throw new Error('Could not load town.json');
-    const { entries } = await response.json();
-    if (!Array.isArray(entries)) throw new Error('Invalid gallery');
-    if (!entries.length) {
+    const config = await response.json();
+    renderOpening(config.opening);
+    if (Array.isArray(config.entries) && config.entries.length) {
+      gallery.replaceChildren(...config.entries.map(renderEntry));
+      status.hidden = true;
+    } else {
       Pento.set(status, 'The town is still taking shape. Come back soon!', 'まだまちづくりのとちゅうだよ。またみにきてね！');
-      return;
     }
-    // Build the cards before attaching them; no partial gallery on malformed data.
-    gallery.replaceChildren(...entries.map(renderEntry));
-    status.hidden = true;
+    if (Array.isArray(config.episodes) && config.episodes.length) {
+      episodes.replaceChildren(...config.episodes.map(renderEpisode));
+      episodeStatus.hidden = true;
+    } else {
+      Pento.set(episodeStatus, 'Episodes coming soon.', 'エピソードは準備中です。');
+    }
   } catch (error) {
     console.error(error);
-    Pento.set(status, 'The town could not be loaded. Please try again later.', 'まちをよみこめませんでした。またあとでためしてね。');
+    if ($('#opening-status')) Pento.set($('#opening-status'), 'Could not load the film.', '映像を読み込めませんでした。');
+    if (!status.hidden) Pento.set(status, 'The town could not be loaded. Please try again later.', 'まちをよみこめませんでした。またあとでためしてね。');
+    if (!episodeStatus.hidden) Pento.set(episodeStatus, 'Could not load the episodes.', 'エピソードを読み込めませんでした。');
   }
 }
 
