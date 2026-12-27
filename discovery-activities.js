@@ -7,6 +7,20 @@ const normalize = cells => {
   const minY = Math.min(...cells.map(c => c[1]));
   return cells.map(([x, y]) => [x - minX, y - minY]);
 };
+// A free pentomino's identity is unchanged by translation, rotation or
+// reflection. Compare routes to the authored character cells, not to a
+// preassigned list of move sequences.
+export function freeShapeKey(cells) {
+  const variants = [];
+  for (let reflected = 0; reflected < 2; reflected++) {
+    let pose = reflected ? cells.map(([x, y]) => [-x, y]) : cells;
+    for (let i = 0; i < 4; i++) {
+      variants.push(shapeKey(normalize(pose)));
+      pose = pose.map(([x, y]) => [-y, x]);
+    }
+  }
+  return variants.sort()[0];
+}
 const dimensions = cells => [
   Math.max(...cells.map(c => c[0])) + 1,
   Math.max(...cells.map(c => c[1])) + 1
@@ -103,15 +117,23 @@ function collection(parent, total, {notebook = false, angles = false} = {}) {
       const angle = element('span', 'pose-slot-angle', card);
       angle.textContent = (i % 4 * 90) + '°';
     }
-    slots.push({card, ...miniature, draw: notebook ? routeInk(miniature.board) : null});
+    const routeLetter = notebook ? element('span', 'route-letter', card) : null;
+    if (routeLetter) routeLetter.hidden = true;
+    slots.push({card, ...miniature, routeLetter, draw: notebook ? routeInk(miniature.board) : null});
   }
   count.textContent = '0 / ' + total;
   return {
-    add(index, cells, labels) {
+    add(index, cells, labels, character = null) {
       const slot = slots[index];
       paint(slot.tiles, cells);
       slot.draw?.(cells);
       slot.card.classList.add('found');
+      if (character && slot.routeLetter) {
+        slot.card.dataset.character = character.shape;
+        slot.card.style.setProperty('--route-color', character.color);
+        slot.routeLetter.textContent = character.shape;
+        slot.routeLetter.hidden = false;
+      }
       Pento.set(slot.card, ...labels, 'aria-label');
       count.textContent = slots.filter(s => s.card.classList.contains('found')).length + ' / ' + total;
     },
@@ -120,6 +142,9 @@ function collection(parent, total, {notebook = false, angles = false} = {}) {
         paint(slot.tiles, []);
         slot.draw?.([]);
         slot.card.classList.remove('found');
+        delete slot.card.dataset.character;
+        slot.card.style.removeProperty('--route-color');
+        if (slot.routeLetter) slot.routeLetter.hidden = true;
         Pento.set(slot.card, 'Not yet found', 'まだ みつけていない', 'aria-label');
       }
       count.textContent = '0 / ' + total;
@@ -240,7 +265,7 @@ export function startU(parent, rawCells, config) {
   update();
 }
 
-export function startW(parent, rawCells, config) {
+export function startW(parent, rawCells, config, {characters = [], guests = null} = {}) {
   const cells = normalize(rawCells);
   const [cols, rows] = dimensions(cells);
   if (cols !== 3 || rows !== 3 || cells.length !== 5) throw new Error('Expected the five-square W');
@@ -261,6 +286,11 @@ export function startW(parent, rawCells, config) {
   const total = countRoutes(0, 0);
   const shelf = collection(parent, total, {notebook:true});
   const seen = new Set();
+  const shapeIndex = new Map(characters.map(character => [freeShapeKey(character.design.cells), character]));
+  const foundCounts = new Map();
+  const routeName = copy(scene, 'p', 'route-character-name', '', '');
+  routeName.id = 'route-character-name';
+  routeName.hidden = true;
   let moves = '', path = [[0, 0]], finished = false;
   function update() {
     paint(tiles, path);
@@ -290,15 +320,33 @@ export function startW(parent, rawCells, config) {
     path.push(next);
     finished = moves.length === shortest;
     if (finished) {
+      const character = shapeIndex.get(freeShapeKey(path));
+      if (character) {
+        board.style.setProperty('--route-color', character.color);
+        board.dataset.character = character.shape;
+        routeName.hidden = false;
+        routeName.style.setProperty('--route-color', character.color);
+        Pento.set(routeName, character.shape + ' · ' + character.name_en, character.shape + ' · ' + character.name_ja);
+      }
       const isNew = !seen.has(moves);
       if (isNew) {
         seen.add(moves);
         const en = [...moves].map(d => d === 'R' ? 'right' : 'down').join(', ');
         const ja = [...moves].map(d => d === 'R' ? 'みぎ' : 'した').join('、');
-        shelf.add(seen.size - 1, path, ['Route: ' + en, 'みち：' + ja]);
+        const nameEn = character ? character.name_en + ' (' + character.shape + '): ' : '';
+        const nameJa = character ? character.name_ja + '（' + character.shape + '）：' : '';
+        shelf.add(seen.size - 1, path, [nameEn + 'Route: ' + en, nameJa + 'みち：' + ja], character);
+        if (character) {
+          foundCounts.set(character.shape, (foundCounts.get(character.shape) ?? 0) + 1);
+          guests?.find(character);
+        }
       }
       if (!isNew) Pento.set(message, 'This route is already in our notebook. Can you find another?', 'このみちは ノートに あるね。ちがうみちを ためそう！');
-      else if (seen.size === total) Pento.set(message, `All ${total} routes in the notebook! Every one takes ${shortest} steps.`, `${total}つのみちを ノートに かけたね！ どれも ${shortest}ほだよ。`);
+      else if (seen.size === total) {
+        const counts = [...foundCounts].sort(([a], [b]) => a.localeCompare(b)).map(([id, n]) => id + ' × ' + n).join(' · ');
+        const summary = counts ? ' ' + counts + '.' : '';
+        Pento.set(message, `All ${total} routes!${summary} Every one takes ${shortest} steps.`, `${total}つのみちを みつけたね！ ${counts ? counts + '。' : ''}どれも ${shortest}ほだよ。`);
+      } else if (character) Pento.set(message, `Hello, ${character.name_en}! ${shortest} steps to the star.`, `${character.name_ja}、みつけたよ！ ${shortest}ほで ついたね。`);
       else Pento.set(message, `${shortest} steps! A new route for our notebook.`, `${shortest}ほで ついたよ！ ノートに かいておこう。`);
     } else Pento.set(message, 'One step at a time!', 'いっぽずつ！');
     update();
@@ -307,6 +355,9 @@ export function startW(parent, rawCells, config) {
     moves = '';
     path = [[0, 0]];
     finished = false;
+    board.style.removeProperty('--route-color');
+    delete board.dataset.character;
+    routeName.hidden = true;
     Pento.set(message, 'Ready to walk to the star?', 'おほしさままで あるこう！');
     update();
   }
@@ -315,6 +366,8 @@ export function startW(parent, rawCells, config) {
   const again = button(controls, 'route-again', 'Another route', 'もういちど', restart);
   const clear = button(controls, 'route-clear', 'Clear collection', 'はじめから', () => {
     seen.clear();
+    foundCounts.clear();
+    guests?.clear();
     shelf.clear();
     restart();
   });

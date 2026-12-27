@@ -11,7 +11,7 @@ export const discoveries = Object.freeze({
   },
   W: {
     title: ['Which way shall we go?', 'どっちから いこうかな？'], props: [{id:'notebook', name:['notebook', 'ノート']}, {id:'pencil', name:['pencil', 'えんぴつ']}],
-    intro: ["Auntie Step wants to visit a little star. Let's draw the different ways in her notebook.", 'こつこつおばさんは、おほしさまに あいにいくよ。あるいたみちを ノートに かこう！'],
+    intro: ["Auntie Step wants to visit a little star. Draw the routes in her notebook. Who might be hiding in the shapes?", 'こつこつおばさんは、おほしさまに あいにいくよ。みちを ノートに かいて、かくれている なかまを みつけよう！'],
     quote_ja: '「いちだんずつで いいよ。」',
     story: ["I'll draw each step with my pencil so we can compare our routes.", 'えんぴつで あるいたみちを かいて、くらべてみよう！'],
     activity: ['Walk to the star', 'おほしさままで あるこう']

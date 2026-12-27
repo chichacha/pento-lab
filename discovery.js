@@ -2,6 +2,7 @@
 // illustrations. All four activities use the designs in characters.json.
 import { getDiscovery, discoveryToolPath } from './discoveries.js';
 import { startU, startW, startF } from './discovery-activities.js';
+import { createRouteGuests } from './route-guests.js';
 const $ = id => document.getElementById(id);
 const route = () => {
   const id = location.hash.slice(1).toUpperCase();
@@ -123,7 +124,10 @@ async function startExperiment() {
     document.documentElement.style.setProperty('--discovery-color', host.color);
     const experiment = $('discovery-experiment');
     experiment.replaceChildren();
-    activities[characterId](experiment, cells, secret);
+    if (characterId === 'W') {
+      const guests = createRouteGuests(document.querySelector('.discovery-aside'));
+      startW(experiment, cells, secret, {characters:list, guests});
+    } else activities[characterId](experiment, cells, secret);
     return;
   }
   if (normalize(cells) !== normalize([[1,0],[0,1],[1,1],[2,1],[1,2]])) {

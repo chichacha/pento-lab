@@ -213,3 +213,27 @@
   .angle-guide {width:35%}
   .fidget-instrument .fidget-board {width:60%}
 }
+
+/* Route discovery: the pencil line stays dark while the completed route
+   and notebook sticker take the matching character's canonical color. */
+[data-discovery="W"] .route-board .play-cell.filled,
+[data-discovery="W"] .mini-grid .play-cell.filled {
+  background:color-mix(in srgb,var(--route-color,var(--discovery-color)) 52%,#fffdf7)
+}
+.route-character-name {margin:-.4rem 0 0;padding:.28rem .8rem;border-radius:99px;
+  background:color-mix(in srgb,var(--route-color,#cbbbe8) 65%,#fff);
+  font-weight:800;text-align:center;font-size:.94rem}
+[data-discovery="W"] .collection-slot {padding-bottom:17px;aspect-ratio:1.05}
+.route-letter {position:absolute;bottom:3px;color:#433743;font-weight:900;font-size:.8rem;line-height:1}
+[data-discovery="W"] .collection-slot.found {border-color:color-mix(in srgb,var(--route-color,#cbbbe8) 55%,#a1949c)}
+.route-guests {border:1px solid var(--line);background:var(--card);border-radius:22px;padding:1rem;margin-top:1rem}
+.guest-heading {margin:0 0 .7rem;font-size:1.15rem;letter-spacing:-.02em}
+.guest-shelf {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem}
+.route-guest-card {min-width:0;border:1px solid var(--line);border-radius:13px;overflow:hidden;display:grid;grid-template-columns:1fr auto;align-items:center;text-decoration:none;background:#fffdf8}
+.route-guest-card:hover {border-color:color-mix(in srgb,var(--guest-color) 40%,#766477)}
+.guest-preview.stage {grid-column:1/-1;height:clamp(120px,15vw,172px);border-radius:0;cursor:pointer;touch-action:auto;background:radial-gradient(ellipse,#fffdfb,color-mix(in srgb,var(--guest-color) 48%,#faf5ee))}
+.guest-fallback {position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(58%,86px);aspect-ratio:var(--cols) / var(--rows);display:grid;
+  grid-template-columns:repeat(var(--cols),1fr);grid-template-rows:repeat(var(--rows),1fr);gap:2px}
+.guest-tile {background:var(--guest-color);border:1px solid color-mix(in srgb,var(--guest-color) 55%,#625260);border-radius:4px}
+.guest-name {padding:.6rem .4rem .6rem .55rem;font-size:.84rem;line-height:1.4;font-weight:800;overflow-wrap:anywhere}
+.guest-arrow {padding-right:.55rem;font-weight:900;font-size:.91rem}
