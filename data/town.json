@@ -92,71 +92,99 @@
       "id": "episode-01",
       "number": 1,
       "title": {
-        "en": "Episode 01",
-        "ja": "第1話"
+        "en": "The Missing Bridge",
+        "ja": "橋がない！"
       },
-      "youtubeId": null,
-      "thumbnail": null
+      "youtubeId": "wGp63HLEHyA",
+      "thumbnail": null,
+      "description": {
+        "en": "A little red car is stranded at a canal. I becomes a bridge and helps it cross.",
+        "ja": "橋のない運河で立ち往生する赤い車。Iが自分の体を橋にして、向こう岸へ渡るのを助けます。"
+      }
     },
     {
       "id": "episode-02",
       "number": 2,
       "title": {
-        "en": "Episode 02",
-        "ja": "第2話"
+        "en": "The Perfect Line",
+        "ja": "完璧な整列"
       },
-      "youtubeId": null,
-      "thumbnail": null
+      "youtubeId": "ZAd3Q0_GnOo",
+      "thumbnail": null,
+      "description": {
+        "en": "Four friends become so absorbed in fitting together perfectly that they miss their bus.",
+        "ja": "バス停で整列する4人。パズルのようにぴったりはまることに夢中になり、バスに乗り遅れてしまいます。"
+      }
     },
     {
       "id": "episode-03",
       "number": 3,
       "title": {
-        "en": "Episode 03",
-        "ja": "第3話"
+        "en": "The Lost Balloon",
+        "ja": "迷子の風船"
       },
-      "youtubeId": null,
-      "thumbnail": null
+      "youtubeId": "f4vXVMdEIUk",
+      "thumbnail": null,
+      "description": {
+        "en": "When Y's balloon gets stuck in a tree, L offers a little lift to help retrieve it.",
+        "ja": "Yの風船が木の枝に引っかかってしまいます。Lが踏み台になり、二人で風船を取り戻します。"
+      }
     },
     {
       "id": "episode-04",
       "number": 4,
       "title": {
-        "en": "Episode 04",
-        "ja": "第4話"
+        "en": "The Amazing Makeover",
+        "ja": "華麗なるイメチェン"
       },
-      "youtubeId": null,
-      "thumbnail": null
+      "youtubeId": "bkBam1XHsLQ",
+      "thumbnail": null,
+      "description": {
+        "en": "X attempts a spectacular makeover, but rotational symmetry makes every spin look the same.",
+        "ja": "イメチェンコンテストに出場したX。何度回転しても同じ形に見えるため、ちょっと意外な方法で審査員を驚かせます。"
+      }
     },
     {
       "id": "episode-05",
       "number": 5,
       "title": {
-        "en": "Episode 05",
-        "ja": "第5話"
+        "en": "Free Hugs",
+        "ja": "フリーハグ"
       },
-      "youtubeId": null,
-      "thumbnail": null
+      "youtubeId": "3EwAX5yFiH8",
+      "thumbnail": null,
+      "description": {
+        "en": "U offers free hugs to everyone, although some friends need to turn around to find the perfect fit.",
+        "ja": "みんなにハグをプレゼントするU。すんなりはまる仲間もいれば、向きを変えてぴったりフィットする仲間もいます。"
+      }
     },
     {
       "id": "episode-06",
       "number": 6,
       "title": {
-        "en": "Episode 06",
-        "ja": "第6話"
+        "en": "No Corners",
+        "ja": "角がない！"
       },
-      "youtubeId": null,
-      "thumbnail": null
+      "youtubeId": "J-xkRci5xoU",
+      "thumbnail": null,
+      "description": {
+        "en": "V searches for a comfortable spot in a round café and discovers an unexpected little corner.",
+        "ja": "丸い家具ばかりのカフェにやってきたV。自分の形にぴったり合う、意外な居場所を見つけます。"
+      }
     },
     {
       "id": "episode-07",
       "number": 7,
       "title": {
-        "en": "Episode 07",
-        "ja": "第7話"
+        "en": "One Step at a Time",
+        "ja": "一歩ずつ"
       },
-      "youtubeId": null,
-      "thumbnail": null
+      "youtubeId": "fsRjXhgbhEo",
+      "thumbnail": null,
+      "description": {
+        "en": "W patiently lays tiles, one at a time, creating a new path that connects two roads.",
+        "ja": "Wが一枚ずつ丁寧にタイルを敷き、2本の道路をつなぐ近道を作ります。"
+      }
     }
   ]
 }
