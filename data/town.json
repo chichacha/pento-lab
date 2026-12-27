@@ -1,12 +1,12 @@
 {
   "opening": {
-    "youtubeId": "01g8D8_1ekg",
+    "youtubeId": "rgO5n8DNNPE",
     "aspectRatio": [
       16,
       10
     ],
     "poster": "data/town-images/pento-island.webp",
-    "placeholder": true,
+    "placeholder": false,
     "title": {
       "en": "Pento Town opening film",
       "ja": "ペントタウン オープニング"
