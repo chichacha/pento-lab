@@ -209,7 +209,7 @@ function renderEpisode(entry) {
   localize(title, entry.title);
   const note = element('p');
   localize(note, available
-    ? pair('YouTube Short', 'YouTube ショート')
+    ? (entry.description || pair('YouTube Short', 'YouTube ショート'))
     : pair('Coming soon', '準備中'));
   caption.append(title, note);
   card.append(cover, caption);
