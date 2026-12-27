@@ -1,33 +1,19 @@
 import { THREE, $, json, prop, displayAsset, createStage } from './scene.js';
 
 // Labels and descriptions of individual props come only from props.json.
-const categories = {
-  geometry: ['Geometry', '図形'],
-  measurement: ['Measurement', '測定'],
-  calculation: ['Calculation', '計算'],
-  probability: ['Probability', '確率'],
-  observation: ['Observation', '観察'],
-  stationery: ['Stationery', '文房具']
-};
 const buttons = new Map();
 const motionPreference = matchMedia('(prefers-reduced-motion: reduce)');
 let tools = [], current = 0, request = 0;
 let stage = null, pivot = null, drag = null;
-let yaw = 0, pitch = 0, spinning = false;
+let yaw = 0, pitch = 0;
 let mixer = null, action = null, animationRoot = null, playing = false;
 const status = $('tool-status');
-const viewButtons = ['tool-reset', 'tool-spin'];
 
 function showStatus(en, ja = en) {
   Pento.set(status, en, ja);
   status.hidden = !en;
 }
 
-function spin(value) {
-  spinning = value;
-  $('tool-spin').setAttribute('aria-pressed', String(value));
-  Pento.set($('tool-spin'), value ? 'Stop spinning' : 'Auto-spin', value ? '回転を止める' : '自動で回す');
-}
 function setPlaying(value) {
   playing = Boolean(value && action);
   if (action) action.paused = !playing;
@@ -52,7 +38,6 @@ function reset() {
   if (pivot) pivot.rotation.set(pitch, yaw, 0, 'YXZ');
 }
 function rotate(dx, dy) {
-  spin(false);
   yaw += dx;
   pitch = THREE.MathUtils.clamp(pitch + dy, -Math.PI / 2, Math.PI / 2);
   pivot.rotation.set(pitch, yaw, 0, 'YXZ');
@@ -69,7 +54,6 @@ function initStage() {
     Pento.set(canvas, '3D tool. Drag or use arrow keys to orbit.', '3Dの道具。ドラッグまたは矢印キーで視点を変えられます。', 'aria-label');
     canvas.addEventListener('pointerdown', event => {
       if (event.button !== 0 || drag) return;
-      spin(false);
       drag = {id: event.pointerId, x: event.clientX, y: event.clientY};
       canvas.setPointerCapture(event.pointerId);
     });
@@ -84,26 +68,19 @@ function initStage() {
     }
     canvas.addEventListener('keydown', event => {
       const moves = {ArrowLeft: [-.2, 0], ArrowRight: [.2, 0], ArrowUp: [0, -.2], ArrowDown: [0, .2]};
-      if (event.key === 'Home') { event.preventDefault(); spin(false); reset(); }
+      if (event.key === 'Home') { event.preventDefault(); reset(); }
       else if (moves[event.key]) { event.preventDefault(); rotate(...moves[event.key]); }
     });
-    $('tool-reset').onclick = () => { spin(false); reset(); };
-    $('tool-spin').onclick = () => spin(!spinning);
     $('tool-play').onclick = () => setPlaying(!playing);
     motionPreference.addEventListener('change', event => {
-      if (event.matches) {
-        setPlaying(false);
-        spin(false);
-      }
+      if (event.matches) setPlaying(false);
     });
     const clock = new THREE.Clock();
     // Avoid advancing through hidden-tab time when the browser suspends frames.
     document.addEventListener('visibilitychange', () => clock.getDelta());
     stage.renderer.setAnimationLoop(() => {
       const elapsed = clock.getDelta();
-      const dt = Math.min(elapsed, .05);
       if (document.hidden) return;
-      if (spinning) yaw += dt * .65;
       if (playing && mixer) mixer.update(elapsed);
       pivot.rotation.set(pitch, yaw, 0, 'YXZ');
       stage.renderer.render(stage.scene, stage.camera);
@@ -119,7 +96,6 @@ function showInfo(tool) {
   $('tool-select').value = tool.id;
   Pento.set($('tool-name'), tool.name_en, tool.name_ja);
   Pento.set($('tool-description'), tool.description_en, tool.description_ja);
-  Pento.set($('tool-category'), ...(categories[tool.category] ?? [tool.category, tool.category]));
   const list = $('tool-concepts');
   list.replaceChildren();
   for (const idea of tool.concepts) {
@@ -138,11 +114,9 @@ async function select(index) {
   history.replaceState(null, '', '#' + tool.id);
   showInfo(tool);
   if (!stage) return;
-  spin(false);
   releaseAnimation();
   pivot.clear();
   reset();
-  for (const id of viewButtons) $(id).disabled = true;
   showStatus('Loading ' + tool.name_en + '…', tool.name_ja + 'を読み込んでいます…');
   try {
     const source = await prop(tool.id);
@@ -159,10 +133,8 @@ async function select(index) {
       // Apply the first authored pose before showing the tool.
       mixer.update(0);
     }
-    // Prefer the actual Blender performance over automatic camera rotation.
-    // Auto-spin is still available as a separate opt-in control.
+    // Play the original Blender clip unless reduced motion is preferred.
     setPlaying(!motionPreference.matches);
-    for (const id of viewButtons) $(id).disabled = false;
     showStatus('');
   } catch (error) {
     if (token !== request) return;
@@ -174,39 +146,22 @@ async function select(index) {
 }
 
 function makeCabinet() {
-  const groups = new Map();
-  const optionGroups = new Map();
+  const list = $('tool-options');
   const picker = $('tool-select');
-  for (const tool of tools) {
-    if (!groups.has(tool.category)) {
-      const group = document.createElement('section');
-      group.className = 'tool-group';
-      const title = document.createElement('h3');
-      const list = document.createElement('div');
-      list.className = 'tool-options';
-      group.append(title, list);
-      $('tool-groups').append(group);
-      Pento.set(title, ...(categories[tool.category] ?? [tool.category, tool.category]));
-      groups.set(tool.category, list);
-      const options = document.createElement('optgroup');
-      picker.append(options);
-      Pento.set(options, ...(categories[tool.category] ?? [tool.category, tool.category]), 'label');
-      optionGroups.set(tool.category, options);
-    }
+  tools.forEach((tool, index) => {
     const button = document.createElement('button');
     button.type = 'button';
     button.className = 'tool-option';
     button.setAttribute('aria-pressed', 'false');
-    button.onclick = () => select(tools.indexOf(tool));
-    groups.get(tool.category).append(button);
+    button.onclick = () => select(index);
+    list.append(button);
     Pento.set(button, tool.name_en, tool.name_ja);
     buttons.set(tool.id, button);
     const option = document.createElement('option');
     option.value = tool.id;
-    optionGroups.get(tool.category).append(option);
+    picker.append(option);
     Pento.set(option, tool.name_en, tool.name_ja);
-  }
-  Pento.set($('tool-count'), tools.length + ' tools to explore', tools.length + '種類の道具');
+  });
   $('tool-prev').disabled = $('tool-next').disabled = picker.disabled = false;
   picker.onchange = () => select(tools.findIndex(t => t.id === picker.value));
 }
@@ -217,12 +172,12 @@ try {
     !t.id || t.model !== `props-models/${t.id}.glb` || !Array.isArray(t.concepts))) {
     throw new Error('Invalid prop registry');
   }
-  // Cabinet and navigation use a consistent, category-grouped order.
-  tools = Object.keys(categories).flatMap(category => registry.filter(t => t.category === category));
-  tools.push(...registry.filter(t => !Object.hasOwn(categories, t.category)));
+  // Use the same flat registry order for both desktop and mobile controls.
+  // Keep category metadata in props.json for future discoveries.
+  tools = registry;
   makeCabinet();
   initStage();
-  const start = tools.findIndex(t => t.id === location.hash.slice(1));
+  const start = tools.findIndex(t => t.id === (location.hash.slice(1) || 'compass'));
   $('tool-prev').onclick = () => select(current - 1);
   $('tool-next').onclick = () => select(current + 1);
   addEventListener('hashchange', () => {

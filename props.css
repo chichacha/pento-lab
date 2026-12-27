@@ -1,24 +1,21 @@
 /* Shared presentation for the Toolbox, Discovery and dice control. */
-.toolbox-layout{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(290px,1fr);gap:clamp(1.25rem,4vw,3rem);align-items:start}
+.toolbox-shell .intro{margin:1.5rem 0 1.15rem}
+.toolbox-layout{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(290px,1fr);gap:clamp(1rem,3vw,2rem);align-items:start}
 .toolbox-preview{min-width:0}
 .mobile-tool-picker{display:none;margin-bottom:.85rem;gap:.4rem;flex-direction:column;font-weight:700}
 .mobile-tool-picker select{font:inherit;color:var(--ink);border:1px solid var(--line);background:var(--card);border-radius:12px;padding:.7rem;width:100%}
 .mobile-tool-picker select:focus-visible{outline:3px solid #59436c;outline-offset:3px}
-.tool-stage{height:clamp(300px,43vw,465px);background:radial-gradient(ellipse at 50% 40%,#fffefb 0%,transparent 69%),#e9eee3}
-.tool-info{padding:1.1rem .25rem 0}
-.tool-info .eyebrow{margin:0}
-.tool-info .story{margin:.55rem 0 1.1rem}
-.tool-info h3{font-size:1rem;margin:0 0 .6rem}
+.tool-stage{height:clamp(300px,36vw,400px);background:radial-gradient(ellipse at 50% 40%,#fffefb 0%,transparent 69%),#e9eee3}
+.tool-info{padding:.65rem .25rem 0}
+.tool-info h2{font-size:clamp(1.5rem,2.5vw,2rem)}
+.tool-info .story{margin:.4rem 0 .75rem}
+.tool-info h3{font-size:.94rem;margin:0 0 .45rem}
 .concept-list{list-style:none;margin:0;padding:0;display:flex;gap:.5rem;flex-wrap:wrap}
 .concept-list li{font-size:.88rem;font-weight:700;padding:.35rem .75rem;border:1px solid #bdd1bd;border-radius:99px;background:#edf3e8}
 .tool-cabinet{border:1px solid var(--line);border-radius:24px;background:var(--card);padding:clamp(1rem,2.4vw,1.5rem)}
-.tool-cabinet h2{font-size:1.6rem;margin:0}
-.tool-count{color:var(--muted);font-size:.9rem;margin:.3rem 0 1.1rem}
-.tool-group{border-top:1px solid var(--line);padding:.8rem 0}
-.tool-group:last-child{padding-bottom:0}
-.tool-group h3{font-size:.9rem;color:var(--muted);font-weight:900;margin:0 0 .55rem}
+.tool-cabinet h2{font-size:1.35rem;margin:0 0 .85rem}
 .tool-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.45rem}
-.tool-option{border-radius:12px;text-align:left;padding:.55rem .7rem;overflow-wrap:anywhere;min-height:48px;font-size:.9rem}
+.tool-option{border-radius:10px;text-align:left;padding:.45rem .65rem;overflow-wrap:anywhere;min-height:42px;font-size:.9rem}
 .tool-option[aria-pressed="true"]{background:#304c3f!important;border-color:#304c3f!important}
 .tool-list-status:empty{display:none}
 .discovery-topic{font-weight:900;color:#695369!important;letter-spacing:.03em;margin-bottom:.5rem!important}
@@ -70,7 +67,7 @@
 .dice-fallback{font-size:1.8rem;line-height:1}
 @media(max-width:790px){
   .toolbox-layout,.discovery-layout{grid-template-columns:1fr;gap:1.2rem}
-  .tool-stage{height:clamp(300px,65vw,430px)}
+  .tool-stage{height:clamp(280px,65vw,380px)}
   .mobile-tool-picker{display:flex}
   .tool-cabinet{display:none}
   .host-stage{height:clamp(220px,45vw,310px)}
