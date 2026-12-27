@@ -324,7 +324,8 @@ export function startW(parent, rawCells, config) {
 export function startF(parent, rawCells, config) {
   const start = normalize(rawCells);
   const turn = cells => normalize(cells.map(([x, y]) => [-y, x]));
-  const flip = cells => normalize(cells.map(([x, y]) => [-x, y]));
+  // Turn over about the horizontal axis: keep columns, swap top/bottom rows.
+  const flip = cells => normalize(cells.map(([x, y]) => [x, -y]));
   const possible = new Set();
   for (let reflected = 0; reflected < 2; reflected++) {
     let pose = reflected ? flip(start) : start;
@@ -335,7 +336,7 @@ export function startF(parent, rawCells, config) {
   }
   if (possible.size !== 8) throw new Error('Expected eight distinct F poses');
   const {scene, controls, message} = frame(parent, config.activity,
-    ['Turn 90° at a time. Each side has its own 0° starting pose.', '90どずつ まわそう。おもても うらも、0どが はじめの ポーズだよ。']);
+    ['Turn 90° at a time, or flip top to bottom. Each side starts at 0°.', '90どずつ まわそう。うえと したを ひっくりかえすと、うらのポーズも みつかるよ。']);
   const instrument = element('div', 'fidget-instrument', scene);
   const {board, tiles} = grid(instrument, 3, 3, 'fidget-board');
   board.id = 'fidget-board';
@@ -392,16 +393,17 @@ export function startF(parent, rawCells, config) {
   const right = button(controls, 'pose-right', '90° right ↷', '90ど ↷', () => rotate(1), true);
   Pento.set(left, 'Turn left 90 degrees', 'ひだりに 90ど まわす', 'aria-label');
   Pento.set(right, 'Turn right 90 degrees', 'みぎに 90ど まわす', 'aria-label');
-  button(controls, 'pose-flip', '⇄ Flip', '⇄ ひっくりかえす', () => {
+  const flipButton = button(controls, 'pose-flip', '↕ Flip over', '↕ ひっくりかえす', () => {
     pose = flip(pose);
     reflected = !reflected;
-    // A horizontal reflection reverses the direction of the angle relative
+    // Reflection across the horizontal axis reverses the angle relative
     // to the flipped starting shape (R^q F = F R^-q).
     quarter = mod(-quarter);
     handAngle = quarter * 90;
     run = 0;
     show(false, true);
   }, true);
+  Pento.set(flipButton, 'Flip top to bottom', 'うえと したを ひっくりかえす', 'aria-label');
   const clear = button(controls, 'pose-clear', 'Clear collection', 'はじめから', () => {
     seen.clear();
     shelf.clear();
