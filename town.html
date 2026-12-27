@@ -25,10 +25,9 @@
 
     <section class="town-welcome" aria-labelledby="town-title">
       <div class="town-intro">
-        <span class="town-status">In development</span>
         <h1 id="town-title">Pento Town</h1>
         <p class="town-intro-lede" data-en="A little world for twelve little friends." data-ja="12人の仲間たちが暮らす、小さな世界。">A little world for twelve little friends.</p>
-        <p data-en="Our town is still taking shape. Take a peek at the island, its little corners and the stories that happen here." data-ja="まだまちづくりのとちゅう。小さな島の風景や、そこで生まれるお話をのぞいてみよう。">Our town is still taking shape. Take a peek at the island, its little corners and the stories that happen here.</p>
+        <p data-en="Explore the island, visit its little landmarks, and discover the stories that happen here." data-ja="小さな島を散歩しながら、まちの風景や、そこで生まれるお話をのぞいてみよう。">Explore the island, visit its little landmarks, and discover the stories that happen here.</p>
         <a class="town-cta" href="#town-gallery-section" data-en="Explore the town ↓" data-ja="まちを散歩する ↓">Explore the town ↓</a>
       </div>
       <figure class="town-opening">
@@ -47,11 +46,22 @@
     
     <section id="town-gallery-section" class="town-section" aria-labelledby="gallery-heading">
       <div class="town-section-heading">
-        <h2 id="gallery-heading" data-en="Town gallery" data-ja="まちのギャラリー">Town gallery</h2>
-        <p data-en="A few views of our little world." data-ja="ペントたちの世界を、いろんな角度から。">A few views of our little world.</p>
+        <h2 id="gallery-heading" data-en="The island" data-ja="島の風景">The island</h2>
+        <p data-en="Daylight, golden hour and after dark." data-ja="昼、夕暮れ、そして夜。">Daylight, golden hour and after dark.</p>
       </div>
       <p id="town-status" role="status">Loading the town…</p>
-      <div id="town-gallery" class="town-gallery"></div>
+      <div id="town-overview" class="town-overview" hidden>
+        <div id="town-overview-photos"></div>
+        <div id="town-overview-options" class="town-overview-options" role="group" aria-label="Choose the time of day"></div>
+      </div>
+
+      <div id="town-landmarks" class="town-landmarks" hidden>
+        <div class="town-section-heading">
+          <h2 data-en="Around town" data-ja="まちを散歩">Around town</h2>
+          <p data-en="A closer look at the places the Pentos call home." data-ja="ペントたちが暮らすまちを、もう少し近くから。">A closer look at the places the Pentos call home.</p>
+        </div>
+        <div id="town-gallery" class="town-gallery"></div>
+      </div>
     </section>
 
     <section id="town-episodes" class="town-section" aria-labelledby="episodes-heading">
@@ -68,13 +78,20 @@
     
     <dialog id="town-dialog" class="town-dialog" aria-labelledby="town-dialog-title">
       <div class="town-dialog-header">
-        <h2 id="town-dialog-title"></h2>
+        <h2 id="town-dialog-title" aria-live="polite"></h2>
         <button id="town-close" type="button" autofocus>Close</button>
       </div>
       <a id="town-full-image" target="_blank" rel="noopener" aria-label="Open full-size image">
         <img id="town-dialog-image" alt="">
       </a>
-      <p id="town-dialog-caption"></p>
+      <div class="town-lightbox-footer">
+        <p id="town-dialog-caption"></p>
+        <div class="town-lightbox-controls">
+          <button id="town-image-prev" type="button" aria-label="Previous photo">←</button>
+          <span id="town-image-count" role="status"></span>
+          <button id="town-image-next" type="button" aria-label="Next photo">→</button>
+        </div>
+      </div>
     </dialog>
     
     <dialog id="episode-dialog" class="town-dialog town-video-dialog" aria-labelledby="episode-dialog-title">

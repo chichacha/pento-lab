@@ -165,3 +165,84 @@
   .town-episode-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
   .town-opening-caption a { font-size:.8rem; }
 }
+
+/* A photographic tour of the island. Images retain their original framing. */
+.town-overview { margin: 0 0 clamp(2.8rem, 6vw, 5.2rem); }
+.town-card {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  overflow: visible;
+}
+.town-card .town-image-button {
+  border-radius: 12px;
+  background: #e1ece6;
+}
+.town-image-button img { object-fit: contain; }
+.town-card figcaption { padding: .75rem .1rem .2rem; }
+.town-card figcaption p { line-height: 1.65; }
+.town-overview-card figcaption {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .35rem 1.5rem;
+  padding: 1rem .1rem .4rem;
+}
+.town-overview-card .town-caption-heading h3 { font-size: clamp(1.25rem, 2.4vw, 1.7rem); }
+.town-overview-card figcaption p { margin: 0; max-width: 62ch; }
+.town-overview-options {
+  max-width: 740px;
+  margin: 1.3rem auto 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(.5rem, 1.7vw, 1rem);
+}
+.town-overview-option {
+  min-width: 0;
+  display: grid;
+  gap: .45rem;
+  padding: .32rem;
+  border: 2px solid transparent;
+  border-radius: 10px;
+  background: transparent;
+  font-size: .9rem;
+  text-align: center;
+  color: var(--town-ink);
+}
+.town-overview-option img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: contain; border-radius: 6px; }
+.town-overview-option span { display: block; padding: 0 .1rem .3rem; }
+.town-overview-option[aria-pressed="true"]:not(.picker button) {
+  background: #e8f0ec;
+  border-color: var(--town-ink);
+  color: #244a45;
+}
+.town-landmarks .town-section-heading { margin-bottom: 1.4rem; }
+.town-landmarks .town-gallery {
+  column-gap: clamp(1rem, 2.8vw, 2rem);
+  row-gap: clamp(1.7rem, 4vw, 3rem);
+}
+.town-card-wide { grid-column: 1 / -1; }
+.town-photo-time {
+  color: var(--muted);
+  font-size: .8rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.town-view-label { opacity: 0; transition: opacity .15s ease; }
+.town-image-button:hover .town-view-label,
+.town-image-button:focus-visible .town-view-label { opacity: 1; }
+.town-lightbox-footer { display: flex; align-items: center; justify-content: space-between; gap: .6rem 1.25rem; flex-wrap: wrap; padding-top: .25rem; }
+.town-lightbox-footer p { flex: 1 1 240px; }
+.town-lightbox-controls { display: flex; align-items: center; gap: .65rem; }
+.town-lightbox-controls button { padding: .3rem .75rem; min-width: 42px; font-size: 1.15rem; }
+.town-lightbox-controls span { min-width: 4rem; text-align: center; color: var(--muted); font-size: .9rem; font-variant-numeric: tabular-nums; }
+@media (hover: none) { .town-view-label { opacity: 1; } }
+@media (max-width: 680px) {
+  .town-card .town-image-button { border-radius: 9px; }
+  .town-overview-card figcaption { padding-top: .65rem; }
+  .town-overview-options { margin-top: .85rem; gap: .35rem; }
+  .town-overview-option { padding: .2rem; gap: .3rem; font-size: .8rem; }
+  .town-view-label { font-size: .72rem; right: .45rem; bottom: .45rem; padding: .24rem .5rem; }
+  .town-lightbox-controls { margin: 0 auto; }
+}

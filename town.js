@@ -1,6 +1,11 @@
 // Pento Town: a data-driven film, image gallery and seven Short episodes.
 const $ = selector => document.querySelector(selector);
 const gallery = $('#town-gallery');
+const overview = $('#town-overview');
+const overviewPhotos = $('#town-overview-photos');
+const overviewOptions = $('#town-overview-options');
+let galleryImages = [];
+let activeImageIndex = 0;
 const status = $('#town-status');
 const episodes = $('#episode-gallery');
 const episodeStatus = $('#episodes-status');
@@ -12,6 +17,11 @@ const episodePlayer = $('#episode-player');
 const localize = (element, copy, attr = null) =>
   Pento.set(element, copy.en, copy.ja ?? copy.en, attr);
 const pair = (en, ja) => ({ en, ja });
+const timeLabels = {
+  day: pair('Daylight', '昼'),
+  sunset: pair('Sunset', '夕暮れ'),
+  night: pair('Night', '夜')
+};
 const youtubeID = value => typeof value === 'string' && /^[\w-]{11}$/.test(value);
 const watchUrl = (id, short = false) =>
   short ? 'https://www.youtube.com/shorts/' + id : 'https://www.youtube.com/watch?v=' + id;
@@ -42,6 +52,18 @@ function configureDialog(target, closeButton) {
   });
 }
 configureDialog(dialog, $('#town-close'));
+localize(overviewOptions, pair('Choose the time of day', '時間帯を選ぶ'), 'aria-label');
+localize($('#town-image-prev'), pair('Previous photo', '前の写真'), 'aria-label');
+localize($('#town-image-next'), pair('Next photo', '次の写真'), 'aria-label');
+$('#town-image-prev').addEventListener('click', () => stepImage(-1));
+$('#town-image-next').addEventListener('click', () => stepImage(1));
+dialog.addEventListener('keydown', event => {
+  if (event.altKey || event.ctrlKey || event.metaKey) return;
+  if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+    event.preventDefault();
+    stepImage(event.key === 'ArrowLeft' ? -1 : 1);
+  }
+});
 configureDialog(episodeDialog, $('#episode-close'));
 // Removing the iframe also stops the episode after closing the dialog.
 episodeDialog.addEventListener('close', () => episodePlayer.replaceChildren());
@@ -101,13 +123,27 @@ function renderOpening(opening) {
   $('#opening-note').hidden = !opening.placeholder;
 }
 
-function openImage(entry) {
+function updateLightbox(entry) {
   localize($('#town-dialog-title'), entry.title);
   localize($('#town-dialog-caption'), entry.caption);
   localize($('#town-dialog-image'), entry.alt, 'alt');
   $('#town-dialog-image').src = entry.image;
   $('#town-full-image').href = entry.image;
+  $('#town-image-count').textContent = (activeImageIndex + 1) + ' / ' + galleryImages.length;
+  $('#town-image-prev').disabled = galleryImages.length < 2;
+  $('#town-image-next').disabled = galleryImages.length < 2;
+}
+
+function openImage(entry) {
+  activeImageIndex = Math.max(0, galleryImages.findIndex(image => image.id === entry.id));
+  updateLightbox(entry);
   showDialog(dialog, entry.image);
+}
+
+function stepImage(direction) {
+  if (!galleryImages.length) return;
+  activeImageIndex = (activeImageIndex + direction + galleryImages.length) % galleryImages.length;
+  updateLightbox(galleryImages[activeImageIndex]);
 }
 
 function placeholder() {
@@ -126,6 +162,8 @@ function mediaRatio(el, entry) {
 function renderEntry(entry, index) {
   const figure = element('figure', 'town-card');
   figure.id = entry.id;
+  if (entry.group === 'overview') figure.classList.add('town-overview-card');
+  if (entry.layout === 'wide') figure.classList.add('town-card-wide');
   if (entry.image) {
     const button = element('button', 'town-image-button');
     button.type = 'button';
@@ -138,7 +176,7 @@ function renderEntry(entry, index) {
     img.loading = index === 0 ? 'eager' : 'lazy';
     img.decoding = 'async';
     const label = element('span', 'town-view-label');
-    Pento.set(label, 'View larger', 'おおきくみる');
+    Pento.set(label, 'View larger', '拡大する');
     img.addEventListener('error', () => {
       const message = element('div', 'town-image-error');
       mediaRatio(message, entry);
@@ -159,6 +197,11 @@ function renderEntry(entry, index) {
   const title = element('h3');
   localize(title, entry.title);
   heading.append(title);
+  if (entry.group !== 'overview' && timeLabels[entry.timeOfDay]) {
+    const time = element('span', 'town-photo-time');
+    localize(time, timeLabels[entry.timeOfDay]);
+    heading.append(time);
+  }
   if (entry.date && !Number.isNaN(Date.parse(entry.date))) {
     const date = element('time');
     date.dateTime = entry.date;
@@ -174,6 +217,44 @@ function renderEntry(entry, index) {
   caption.append(heading, description);
   figure.append(caption);
   return figure;
+}
+
+function renderTownGallery(entries) {
+  galleryImages = entries.filter(entry => entry.image);
+  const islandViews = entries.filter(entry => entry.group === 'overview' && entry.image);
+  const landmarks = entries.filter(entry => !islandViews.includes(entry));
+
+  if (islandViews.length) {
+    const photos = islandViews.map(renderEntry);
+    const buttons = islandViews.map(entry => {
+      const button = element('button', 'town-overview-option');
+      button.type = 'button';
+      button.setAttribute('aria-controls', entry.id);
+      const image = element('img');
+      image.alt = '';
+      image.width = entry.width;
+      image.height = entry.height;
+      image.src = entry.image;
+      image.decoding = 'async';
+      const label = element('span');
+      localize(label, timeLabels[entry.timeOfDay] || entry.title);
+      button.append(image, label);
+      return button;
+    });
+    const selectView = index => {
+      photos.forEach((photo, i) => { photo.hidden = index !== i; });
+      buttons.forEach((button, i) => button.setAttribute('aria-pressed', String(index === i)));
+    };
+    buttons.forEach((button, i) => button.addEventListener('click', () => selectView(i)));
+    overviewPhotos.replaceChildren(...photos);
+    overviewOptions.replaceChildren(...buttons);
+    selectView(0);
+    overview.hidden = false;
+  }
+  if (landmarks.length) {
+    gallery.replaceChildren(...landmarks.map(renderEntry));
+    $('#town-landmarks').hidden = false;
+  }
 }
 
 function openEpisode(entry) {
@@ -223,7 +304,7 @@ async function loadTown() {
     const config = await response.json();
     renderOpening(config.opening);
     if (Array.isArray(config.entries) && config.entries.length) {
-      gallery.replaceChildren(...config.entries.map(renderEntry));
+      renderTownGallery(config.entries);
       status.hidden = true;
     } else {
       Pento.set(status, 'The town is still taking shape. Come back soon!', 'まだまちづくりのとちゅうだよ。またみにきてね！');
