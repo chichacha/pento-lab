@@ -5,6 +5,8 @@
 (() => {
   'use strict';
   const dictionary = {
+  "Play animation": "アニメーションを再生",
+  "Pause animation": "アニメーションを一時停止",
   "Discover": "発見する",
   "Pento Toolbox": "ペント道具箱",
   "Pento Discovery": "ペントの小さな発見",

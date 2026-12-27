@@ -22,7 +22,12 @@ const assets = new Map();
 function loadAsset(path) {
   if (!assets.has(path)) {
     assets.set(path, loader.loadAsync(new URL(path, data).href)
-      .then(gltf => gltf.scene)
+      .then(gltf => {
+        // GLTFLoader returns animation clips separately from the scene graph.
+        // Retain them without changing the existing scene-returning API.
+        gltf.scene.animations = gltf.animations;
+        return gltf.scene;
+      })
       .catch(error => { assets.delete(path); throw error; }));
   }
   return assets.get(path);
@@ -42,10 +47,28 @@ export function prop(id) {
 
 // Centre and scale a clone for display. Never modify the cached source,
 // or assume the Blender exports share an origin or scale.
-export function displayAsset(source, diameter = 3) {
+export function displayAsset(source, diameter = 3, clip = null) {
   const asset = source.clone(true);
   asset.updateMatrixWorld(true);
   const bounds = new THREE.Box3().setFromObject(asset);
+  if (clip && Number.isFinite(clip.duration) && clip.duration > 0) {
+    // Props can move well beyond their rest-pose bounds. Sample the authored
+    // animation on the private clone so the entire motion fits the stage.
+    const mixer = new THREE.AnimationMixer(asset);
+    const action = mixer.clipAction(clip);
+    action.setLoop(THREE.LoopOnce, 1);
+    action.clampWhenFinished = true;
+    action.play();
+    const samples = Math.min(240, Math.max(24, Math.ceil(clip.duration * 24)));
+    const frame = new THREE.Box3();
+    for (let i = 0; i <= samples; i++) {
+      mixer.setTime(clip.duration * i / samples);
+      bounds.union(frame.setFromObject(asset));
+    }
+    mixer.stopAllAction();
+    mixer.uncacheRoot(asset);
+    asset.updateMatrixWorld(true);
+  }
   const sphere = bounds.getBoundingSphere(new THREE.Sphere());
   if (bounds.isEmpty() || !Number.isFinite(sphere.radius) || sphere.radius <= 0) {
     throw new Error('Empty display asset');

@@ -1,4 +1,4 @@
-import { THREE, $, json, prop, displayAsset, createStage, reduced } from './scene.js';
+import { THREE, $, json, prop, displayAsset, createStage } from './scene.js';
 
 // Labels and descriptions of individual props come only from props.json.
 const categories = {
@@ -10,9 +10,11 @@ const categories = {
   stationery: ['Stationery', '文房具']
 };
 const buttons = new Map();
+const motionPreference = matchMedia('(prefers-reduced-motion: reduce)');
 let tools = [], current = 0, request = 0;
 let stage = null, pivot = null, drag = null;
 let yaw = 0, pitch = 0, spinning = false;
+let mixer = null, action = null, animationRoot = null, playing = false;
 const status = $('tool-status');
 const viewButtons = ['tool-reset', 'tool-spin'];
 
@@ -25,6 +27,24 @@ function spin(value) {
   spinning = value;
   $('tool-spin').setAttribute('aria-pressed', String(value));
   Pento.set($('tool-spin'), value ? 'Stop spinning' : 'Auto-spin', value ? '回転を止める' : '自動で回す');
+}
+function setPlaying(value) {
+  playing = Boolean(value && action);
+  if (action) action.paused = !playing;
+  const button = $('tool-play');
+  button.disabled = !action;
+  button.setAttribute('aria-pressed', String(playing));
+  Pento.set(button, playing ? 'Pause animation' : 'Play animation', playing ? 'アニメーションを一時停止' : 'アニメーションを再生');
+}
+function releaseAnimation() {
+  if (mixer && animationRoot) {
+    mixer.stopAllAction();
+    mixer.uncacheRoot(animationRoot);
+  }
+  mixer = null;
+  action = null;
+  animationRoot = null;
+  setPlaying(false);
 }
 function reset() {
   yaw = .35;
@@ -69,11 +89,22 @@ function initStage() {
     });
     $('tool-reset').onclick = () => { spin(false); reset(); };
     $('tool-spin').onclick = () => spin(!spinning);
+    $('tool-play').onclick = () => setPlaying(!playing);
+    motionPreference.addEventListener('change', event => {
+      if (event.matches) {
+        setPlaying(false);
+        spin(false);
+      }
+    });
     const clock = new THREE.Clock();
+    // Avoid advancing through hidden-tab time when the browser suspends frames.
+    document.addEventListener('visibilitychange', () => clock.getDelta());
     stage.renderer.setAnimationLoop(() => {
-      const dt = Math.min(clock.getDelta(), .05);
+      const elapsed = clock.getDelta();
+      const dt = Math.min(elapsed, .05);
       if (document.hidden) return;
       if (spinning) yaw += dt * .65;
+      if (playing && mixer) mixer.update(elapsed);
       pivot.rotation.set(pitch, yaw, 0, 'YXZ');
       stage.renderer.render(stage.scene, stage.camera);
     });
@@ -108,6 +139,7 @@ async function select(index) {
   showInfo(tool);
   if (!stage) return;
   spin(false);
+  releaseAnimation();
   pivot.clear();
   reset();
   for (const id of viewButtons) $(id).disabled = true;
@@ -115,13 +147,28 @@ async function select(index) {
   try {
     const source = await prop(tool.id);
     if (token !== request) return;
-    pivot.add(displayAsset(source));
+    const clip = source.animations?.find(clip => clip.duration > 0 && clip.tracks.length);
+    const instance = displayAsset(source, 3, clip);
+    pivot.add(instance);
+    if (clip) {
+      animationRoot = instance;
+      mixer = new THREE.AnimationMixer(animationRoot);
+      action = mixer.clipAction(clip);
+      action.setLoop(THREE.LoopRepeat, Infinity);
+      action.play();
+      // Apply the first authored pose before showing the tool.
+      mixer.update(0);
+    }
+    // Prefer the actual Blender performance over automatic camera rotation.
+    // Auto-spin is still available as a separate opt-in control.
+    setPlaying(!motionPreference.matches);
     for (const id of viewButtons) $(id).disabled = false;
     showStatus('');
-    spin(!reduced);
   } catch (error) {
     if (token !== request) return;
     console.error(error);
+    releaseAnimation();
+    pivot.clear();
     showStatus('Could not load this tool. Select it again to retry.', '道具を読み込めませんでした。もう一度選んでください。');
   }
 }
