@@ -1,0 +1,98 @@
+[
+  {
+    "id": "calculator",
+    "name_ja": "でんたく",
+    "name_en": "Calculator",
+    "model": "props-models/calculator.glb"
+  },
+  {
+    "id": "compass",
+    "name_ja": "コンパス",
+    "name_en": "Drawing compass",
+    "model": "props-models/compass.glb"
+  },
+  {
+    "id": "dice",
+    "name_ja": "サイコロ",
+    "name_en": "Dice",
+    "model": "props-models/dice.glb"
+  },
+  {
+    "id": "eraser",
+    "name_ja": "けしゴム",
+    "name_en": "Eraser",
+    "model": "props-models/eraser.glb"
+  },
+  {
+    "id": "glue",
+    "name_ja": "のり",
+    "name_en": "Glue",
+    "model": "props-models/glue.glb"
+  },
+  {
+    "id": "magnifier",
+    "name_ja": "むしめがね",
+    "name_en": "Magnifying glass",
+    "model": "props-models/magnifier.glb"
+  },
+  {
+    "id": "notebook",
+    "name_ja": "ノート",
+    "name_en": "Notebook",
+    "model": "props-models/notebook.glb"
+  },
+  {
+    "id": "paperclip",
+    "name_ja": "クリップ",
+    "name_en": "Paper clip",
+    "model": "props-models/paperclip.glb"
+  },
+  {
+    "id": "pencil",
+    "name_ja": "えんぴつ",
+    "name_en": "Pencil",
+    "model": "props-models/pencil.glb"
+  },
+  {
+    "id": "protractor",
+    "name_ja": "ぶんどき",
+    "name_en": "Protractor",
+    "model": "props-models/protractor.glb"
+  },
+  {
+    "id": "ruler",
+    "name_ja": "じょうぎ",
+    "name_en": "Ruler",
+    "model": "props-models/ruler.glb"
+  },
+  {
+    "id": "scissors",
+    "name_ja": "はさみ",
+    "name_en": "Scissors",
+    "model": "props-models/scissors.glb"
+  },
+  {
+    "id": "set_square",
+    "name_ja": "さんかくじょうぎ",
+    "name_en": "Set square",
+    "model": "props-models/set_square.glb"
+  },
+  {
+    "id": "set_square_60",
+    "name_ja": "さんかくじょうぎ（60°）",
+    "name_en": "60° set square",
+    "model": "props-models/set_square_60.glb"
+  },
+  {
+    "id": "sharpener",
+    "name_ja": "えんぴつけずり",
+    "name_en": "Pencil sharpener",
+    "model": "props-models/sharpener.glb"
+  },
+  {
+    "id": "soroban",
+    "name_ja": "そろばん",
+    "name_en": "Soroban (Japanese abacus)",
+    "model": "props-models/soroban.glb"
+  }
+]

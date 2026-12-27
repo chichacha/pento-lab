@@ -52,6 +52,8 @@ h1 { line-height: 1.12; font-size: clamp(2rem,5vw,3.9rem); font-weight:900; marg
 h2 { font-size:clamp(1.65rem,3vw,2.45rem); letter-spacing:-.045em; line-height:1.25; font-weight:900; margin:.3rem 0; }
 .quote { font-size:clamp(1.15rem,2vw,1.45rem); font-weight:900; line-height:1.6; margin:.6rem 0; }
 .story { margin:.6rem 0 1.15rem; line-height:1.9; font-size:1rem; }
+.character-discovery { margin:-.35rem 0 1.1rem; font-size:.94rem; font-weight:700; color:var(--muted); }
+.character-discovery a:hover { color:var(--ink); }
 .metadata { display:grid; grid-template-columns:repeat(3,1fr); margin:0; gap:.5rem; }
 .metadata div { padding:.5rem .6rem; border-top: 1px solid var(--line); }
 .metadata dt { font-size:.77rem; color:var(--muted); }

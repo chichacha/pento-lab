@@ -16,6 +16,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700;900&display=swap">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="props.css">
   <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
   <link rel="stylesheet" href="i18n.css">
   <script src="i18n.js"></script>
@@ -47,7 +48,10 @@
           <button id="prev" type="button" disabled>← Previous</button>
           <button id="play" type="button" aria-pressed="false" disabled>▶ Autoplay</button>
           <button id="next" type="button" disabled>Next →</button>
-          <button id="random" type="button" disabled>Shuffle</button>
+          <button id="random" class="dice-button" type="button" disabled>
+            <span class="dice-preview" id="dice-preview" aria-hidden="true"><span class="dice-fallback" id="dice-fallback">⚄</span></span>
+            <span>Roll dice · Shuffle</span>
+          </button>
           <button id="view" type="button" aria-pressed="false" disabled>Front view</button>
         </div>
         <div class="scrubber">

@@ -13,9 +13,13 @@ A pentomino is a shape made from exactly five edge-connected squares. There are 
 | Experience | Description |
 | --- | --- |
 | [Meet the twelve](models.html) | Meet the original 3D characters, read their stories, select a friend from the interactive board and orbit around the sculpture. |
-| [Solution gallery](puzzle.html) | Explore 2,339 arrangements of the twelve pieces on a 6 × 10 board. Browse, shuffle or autoplay the layouts and switch between front and angled views. |
+| [Solution gallery](puzzle.html) | Explore 2,339 arrangements of the twelve pieces on a 6 × 10 board. Browse, roll the 3D dice to shuffle, or autoplay the layouts and switch between front and angled views. |
+| [Pento Toolbox](toolbox.html) | Discover sixteen animated tools in 3D. Play or pause their original Blender animations, orbit and zoom, and see their names in English or easy-to-read Japanese. |
+| [Pento Discovery](discovery.html) | Four little secret activities: turn X, fit a square into U, collect routes with W, and discover F’s eight poses. |
 | [PentoFigure — 2D](gomasu_utility_2d.html) | Compose illustrations on a configurable grid. Rotate, flip, duplicate and arrange pieces; experiment with colour palettes and presentation settings. |
 | [PentoStack — 3D](gomasu_utility_3d.html) | Create spatial compositions by turning, tipping, rolling and stacking pieces. Orbit, zoom and capture the sculpture from different viewpoints with adjustable artwork framing or separate top-down floor plans. |
+
+The Toolbox and Discovery are quiet prototypes, not listed on the homepage or in the main navigation. Enter a discovery through the story link on [Uncle Center (X)](models.html#X), [Auntie Hug (U)](models.html#U), [Auntie Step (W)](models.html#W), or [Little Fidget (F)](models.html#F). The other eight profiles have no discovery link yet. Each activity links to its matching Toolbox tools: X has the compass, U the ruler, W the notebook and pencil, and F the protractor. The Toolbox link returns to the discovery that led there.
 
 Both creative tools include illustrated instructions and keyboard shortcuts. Each piece-tray tile shows its live usage count (e.g. F × 1): neutral for unused, green for one, and amber for repeats. Counts include pieces in the composition (including an already-placed piece being moved), not a new piece awaiting placement. Multiple copies remain allowed. PentoFigure boards support 1–40 columns and rows; PentoStack floors support 1–16 cells in width and depth, with automatic height up to 200 cells. Enter a **Project name** once, and choose the current **Step** number (starts at 1). The next PNG filename is shown before saving. **Save image** saves the current numbered PNG without changing the step; **Save step** saves the same PNG and advances the number after a successful save. **Save project** uses the unnumbered project name for its editable JSON and remembers the next step. **Open project** restores the name, numbering and layout. The latest composition also stays in browser localStorage; export JSON to keep a lasting copy. The broom icon resets the current studio to its original blank workspace after confirmation. It removes only that studio's stored workspace (not the other studio, exported files or language preference).
 
@@ -77,6 +81,15 @@ pento-lab/
 ├── puzzle.js
 ├── gomasu_utility_2d.html  # PentoFigure
 ├── gomasu_utility_3d.html  # PentoStack
+├── toolbox.html            # Hidden prop gallery
+├── toolbox.js
+├── toolbox-framing.js      # View-specific motion envelope fitting
+├── discovery.html          # Four secret discovery activities
+├── discovery.js
+├── discoveries.js          # Secret character entrances and tool links
+├── discovery-activities.js # U, W and F grid activities
+├── route-guests.js         # On-demand guest-character previews in W’s notebook
+├── props.css               # Toolbox, Discovery and dice control
 ├── scene.js                # Shared Three.js scene and asset loading
 ├── pento-placement.js      # PentoStack grid collision and placement
 ├── pento-layers.js         # PentoStack sliced floor-plan diagrams
@@ -90,6 +103,8 @@ pento-lab/
 ├── utility.css
 └── data/
     ├── characters.json     # Bilingual names and stories, colours, orientations
+    ├── props.json          # Prop IDs, bilingual names and model paths
+    ├── props-models/       # Sixteen Blender GLB exports
     └── models/
         ├── F.glb … Z.glb   # Twelve individual character models
         ├── puzzle.glb     # Clickable character board
@@ -100,7 +115,8 @@ pento-lab/
 ## Data and design
 
 - The original GLB character sculptures, props and materials were exported from Blender.
-- The solution viewer uses the actual exported layouts. Animation between layouts is a visual transition, not a solving algorithm.
+- The solution viewer uses the actual exported layouts. Animation between layouts is a visual transition, not a solving algorithm. The dice chooses another random solution; its animation does not represent the solution number.
+- The shared loader caches character and prop GLBs separately by asset path and loads them on demand. The Toolbox loads its selected prop and plays its embedded GLB animation in a loop, with play/pause and manual orbit controls. Scroll the mouse wheel or pinch to zoom; with the 3D viewer focused, use + / − to zoom and Home to restore the initial view. Each tool’s oriented mesh bounds are sampled throughout its animation. The viewer fits the projected motion envelope to the current viewing angle and viewport, so its default framing is tight without clipping the performance; visitors who prefer reduced motion can start playback manually. On entry, each Discovery loads only its host character and matching tool(s) for the optional 3D preview. All four activities use cells from characters.json and work without WebGL. U compares the one-square widths with an optional on-screen unit ruler, then supports dragging or tapping the square into the gap. W draws and records the six shortest right/down routes on a notebook grid with a pencil marker. Each route is matched against the character designs under all rotations and reflections: two paths each match V, W and Z. Finishing a route reveals its character’s name and color, and the first route matching V or Z unlocks a guest card with an on-demand 3D preview and a link to that character’s profile. Clearing the collection hides the guests again. F collects the eight distinct rotations and reflections, with a quarter-turn angle guide and a separate row for each side. Flipping F turns it over about the horizontal axis (top and bottom exchange, columns stay the same). Collections are kept for the current visit only, and can be cleared using the activity controls. The original discovery.html remains X; #U, #W, and #F select the new experiences.
 - Piece identity comes from the pentomino letter in the data rather than the position of an entry in the JSON array.
 - The illustration tools automatically load the shared kit and use stand-in pieces if the asset is unavailable. Both support browser downloads, plus writing directly to a user-selected folder on compatible browsers.
 - To edit the language copy, see `i18n.js` for static text, `Pento.set` calls for changing UI messages, and `data/characters.json` for the character profiles.

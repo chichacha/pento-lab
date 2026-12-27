@@ -1,0 +1,239 @@
+/* Shared presentation for the Toolbox, Discovery and dice control. */
+.toolbox-shell .intro{margin:1.5rem 0 1.15rem}
+.toolbox-layout{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(290px,1fr);gap:clamp(1rem,3vw,2rem);align-items:start}
+.toolbox-preview{min-width:0}
+.mobile-tool-picker{display:none;margin-bottom:.85rem;gap:.4rem;flex-direction:column;font-weight:700}
+.mobile-tool-picker select{font:inherit;color:var(--ink);border:1px solid var(--line);background:var(--card);border-radius:12px;padding:.7rem;width:100%}
+.mobile-tool-picker select:focus-visible{outline:3px solid #59436c;outline-offset:3px}
+.tool-stage{height:clamp(300px,36vw,400px);background:radial-gradient(ellipse at 50% 40%,#fffefb 0%,transparent 69%),#e9eee3}
+.tool-info{padding:.65rem .25rem 0}
+.tool-info h2{font-size:clamp(1.5rem,2.5vw,2rem)}
+.tool-cabinet{border:1px solid var(--line);border-radius:24px;background:var(--card);padding:clamp(1rem,2.4vw,1.5rem)}
+.tool-cabinet h2{font-size:1.35rem;margin:0 0 .85rem}
+.tool-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.45rem}
+.tool-option{border-radius:10px;text-align:left;padding:.45rem .65rem;overflow-wrap:anywhere;min-height:42px;font-size:.9rem}
+.tool-option[aria-pressed="true"]{background:#304c3f!important;border-color:#304c3f!important}
+.tool-list-status:empty{display:none}
+.discovery-topic{font-weight:900;color:#695369!important;letter-spacing:.03em;margin-bottom:.5rem!important}
+.discovery-layout{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(1.2rem,3vw,2.5rem);align-items:start}
+.experiment{border:1px solid var(--line);border-radius:24px;padding:clamp(.85rem,2vw,1.5rem);background:var(--card);min-width:0}
+.experiment h2,.discovery-note h2,.host-copy h2{font-size:clamp(1.35rem,2.7vw,1.8rem);margin:0 0 .8rem}
+.rotation-scene{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.3rem;background:radial-gradient(ellipse at center,#fffdf9,#f2e9ed);border-radius:18px;padding:1.1rem .4rem 1.2rem;overflow:hidden;min-height:310px}
+.angle-readout{font-size:1.65rem;font-weight:900;color:#684568;font-variant-numeric:tabular-nums;line-height:1}
+.shape-board{position:relative;width:min(64%,275px);aspect-ratio:1;isolation:isolate}
+.shape-grid,.shape-layer{position:absolute;inset:0;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr)}
+.grid-square{border:1px solid #b3a4b342;border-radius:5px;background:#fff8}
+.turn-layer{z-index:1;transition:transform .42s cubic-bezier(.3,.1,.2,1);transform-origin:center}
+.turn-layer.instant{transition:none}
+.pento-square{margin:1.5px;border:2px solid #a5639b;border-radius:7px;background:#f0b6df;position:relative;box-shadow:inset 0 2px 0 #fff8}
+.fixed-outline{z-index:2;pointer-events:none}
+.outline-square{border:1.5px dashed #75516c;border-radius:6px}
+.tracked-square::after{content:"";position:absolute;inset:15%;border-radius:50%;background:#765174;box-shadow:0 0 0 2px #fff8}
+.hide-marker .tracked-square::after{display:none}
+.rotation-legend{display:flex;justify-content:center;gap:.6rem 1rem;flex-wrap:wrap;font-size:.79rem;color:#6f5f70}
+.rotation-legend span{display:flex;align-items:center;gap:.35rem}
+.legend-outline,.legend-marker{display:inline-block;width:.9rem;height:.9rem;flex:none}
+.legend-outline{border:1.5px dashed #75516c;border-radius:3px}
+.legend-marker{background:#765174;border-radius:50%}
+.experiment-controls{margin:1rem 0;justify-content:center}
+.primary-action{background:#3b2d3c;color:white;border-color:#3b2d3c}
+.primary-action:hover:not(:disabled){background:#644c67;border-color:#644c67;color:white}
+.marker-toggle{display:flex;align-items:center;gap:.4rem;font-size:.88rem;font-weight:700;padding:.45rem}
+.marker-toggle input{accent-color:#765174;width:1.1rem;height:1.1rem}
+.experiment-result{border-top:1px solid var(--line);padding:.95rem .3rem 0;min-height:114px}
+.experiment-result .eyebrow{margin:0 0 .5rem}
+#turn-result{font-size:1.15rem;font-weight:900;margin:0 0 .4rem}
+#marker-result{color:var(--muted);margin:0;font-size:.93rem}
+.host-card,.discovery-note{background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden}
+.host-stage{height:clamp(220px,26vw,315px);border-radius:0;cursor:default;touch-action:auto;background:radial-gradient(ellipse,#fffdfb,#f6dfe9)}
+.host-copy,.discovery-note{padding:1.15rem}
+.host-copy .quote{font-size:1.05rem}
+.host-copy p,.discovery-note p{line-height:1.75}
+.host-links{display:flex;flex-wrap:wrap;gap:.5rem 1rem;font-size:.85rem;font-weight:700}
+.discovery-note{margin-top:1rem}
+.discovery-note>p{margin:.5rem 0 1rem}
+.discovery-note .hint{text-align:left;margin:.75rem 0 0}
+.discovery-facts{display:grid;grid-template-columns:1fr 1fr;gap:.75rem;margin:0}
+.discovery-facts div{padding:.6rem 0;border-top:1px solid var(--line)}
+.discovery-facts dt{font-size:.83rem;color:var(--muted)}
+.discovery-facts dd{font-size:1.65rem;font-weight:900;margin:.2rem 0 0}
+.dice-button{display:inline-flex;align-items:center;justify-content:center;gap:.25rem;padding:.2rem .8rem .2rem .25rem}
+.dice-preview{display:grid;place-items:center;position:relative;width:60px;height:48px;flex:none}
+.dice-preview canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.dice-fallback{font-size:1.8rem;line-height:1}
+@media(max-width:790px){
+  .toolbox-layout,.discovery-layout{grid-template-columns:1fr;gap:1.2rem}
+  .tool-stage{height:clamp(280px,65vw,380px)}
+  .mobile-tool-picker{display:flex}
+  .tool-cabinet{display:none}
+  .host-stage{height:clamp(220px,45vw,310px)}
+}
+@media(max-width:440px){
+  .tool-options{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .shape-board{width:min(75%,235px)}
+  .experiment-controls button{font-size:.86rem;padding:.55rem .7rem}
+  .rotation-scene{min-height:275px}
+}
+@media(prefers-reduced-motion:reduce){.turn-layer{transition:none}}
+
+/* The three new secret activities use the original character palette.
+   The grids work without 3D and every interaction also has a button. */
+[data-discovery="U"] {--discovery-color:#85d7ef}
+[data-discovery="W"] {--discovery-color:#cbbbe8}
+[data-discovery="F"] {--discovery-color:#ffada6}
+:is([data-discovery="U"],[data-discovery="W"],[data-discovery="F"]) .host-stage {
+  background:radial-gradient(ellipse,#fffdfb,color-mix(in srgb,var(--discovery-color) 38%,#faf5ee));
+}
+.play-scene {
+  --cell-ink:color-mix(in srgb,var(--discovery-color) 30%,#433743);
+  position:relative;isolation:isolate;display:flex;flex-direction:column;align-items:center;gap:1rem;
+  border-radius:18px;padding:1.05rem .65rem;background:color-mix(in srgb,var(--discovery-color) 21%,#fffdf8);
+}
+.play-instruction {font-size:.93rem;line-height:1.6;text-align:center;margin:0;max-width:34ch}
+.play-grid {
+  display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));grid-template-rows:repeat(var(--rows),minmax(0,1fr));
+  aspect-ratio:var(--cols) / var(--rows);width:min(67%,245px);gap:3px;isolation:isolate;
+}
+.play-cell {
+  display:grid;place-items:center;min-width:0;min-height:0;border:1px solid #61515c23;
+  border-radius:7px;background:#fff9;color:#453d45;font-size:clamp(1.1rem,4vw,1.8rem);font-weight:900;
+  transition:background .2s ease,border-color .2s ease;
+}
+.play-cell.filled {
+  background:var(--discovery-color);border:2px solid color-mix(in srgb,var(--discovery-color) 40%,#594b57);
+  box-shadow:inset 0 2px 0 #fff7;
+}
+.fit-board,.fit-tray {width:min(79%,306px)}
+.fit-target {
+  width:100%;height:100%;padding:0;min-width:0;border:2px dashed var(--cell-ink);border-radius:7px;
+  color:var(--cell-ink);background:#fff9;font-size:clamp(1.4rem,4vw,2.4rem);
+}
+.fit-target:hover:not(:disabled),.fit-target.over {background:#fff5be;border-color:#a87525}
+.fit-target.placed {opacity:1;background:#f7d66f;border:2px solid #a87525;color:#6e4e20;cursor:default}
+.fit-tray {display:grid;place-items:center}
+.little-square {
+  display:grid;place-items:center;width:calc((100% - 6px) / 3);aspect-ratio:1;padding:0;border-radius:9px;
+  background:#f7d66f;border:2px solid #a87525;color:#6e4e20;font-size:1.8rem;box-shadow:0 3px 0 #a8752533;
+  cursor:grab;touch-action:none;position:relative;z-index:3;
+}
+.little-square:hover:not(:disabled) {background:#ffe48f;border-color:#a87525}
+.little-square.dragging {cursor:grabbing;transition:none;box-shadow:0 6px 14px #47331a33}
+.fit-equation,.step-readout {font-size:1.45rem;font-weight:900;text-align:center;margin:0;font-variant-numeric:tabular-nums}
+.route-board .walker {background:#67577f;color:#fff;border-color:#493d60}
+.route-board .destination:not(.walker) {background:#fff3d2;color:#8f651b;border-color:#c6a45e}
+.route-board .destination.walker {color:#ffe18e}
+.play-controls {margin:.9rem 0 .6rem}
+.play-controls button {min-height:44px}
+.play-result {border-top:1px solid var(--line);padding:.7rem .2rem .1rem;min-height:66px}
+.play-message {font-size:1.03rem;line-height:1.65;font-weight:700;margin:0}
+.pose-collection {margin-top:.7rem;padding-top:.7rem;border-top:1px solid var(--line)}
+.collection-heading {display:flex;align-items:center;justify-content:space-between;gap:.5rem;margin:0 0 .55rem}
+.collection-heading h3 {font-size:1rem;margin:0;font-weight:900}
+.collection-count {font-size:1.05rem;font-weight:900;font-variant-numeric:tabular-nums}
+.collection-shelf {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.45rem}
+.collection-slot {position:relative;display:grid;place-items:center;aspect-ratio:1;border:1px dashed #bdb2b7;border-radius:12px;background:#f7f3ee}
+.collection-slot .mini-grid {width:72%;gap:1px;visibility:hidden}
+.collection-slot .play-cell {border:0;background:transparent;border-radius:3px;box-shadow:none}
+.collection-slot .play-cell.filled {background:var(--discovery-color);border:1px solid color-mix(in srgb,var(--discovery-color) 46%,#594b57)}
+.collection-slot.found {border:1px solid #d9ced2;background:#fffdf8}
+.collection-slot.found .mini-grid {visibility:visible}
+.empty-slot {position:absolute;font-size:1.25rem;font-weight:900;color:#958792}
+.collection-slot.found .empty-slot {display:none}
+@media(max-width:440px) {
+  .play-grid {width:min(75%,235px)}
+  .fit-board,.fit-tray {width:min(88%,286px)}
+  .collection-slot .mini-grid {width:76%}
+  .play-controls button {font-size:.86rem;padding:.55rem .7rem}
+}
+/* Compact sticker-sized collections on both large and small screens. */
+.collection-slot {aspect-ratio:1.35}
+.collection-slot .mini-grid {max-width:68px}
+[data-discovery="W"] .collection-shelf {grid-template-columns:repeat(6,minmax(0,1fr))}
+@media(max-width:600px) {
+  [data-discovery="W"] .collection-shelf {grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+
+/* U: a one-square unit ruler, drawn to the same on-screen width on both
+   the gap and the loose tile. No physical centimetre scale is implied. */
+.fit-tools {display:flex;justify-content:center}
+.fit-tools button {min-height:44px;font-size:.93rem}
+.fit-target,.little-square {position:relative}
+.unit-ruler {
+  position:absolute;left:0;right:0;bottom:0;height:23px;display:none;justify-content:space-between;
+  align-items:end;padding:0 3px 1px;background:linear-gradient(#eedb9d,#f7edce);
+  border-block:1px solid #9c7c38;box-shadow:0 -1px 2px #6d501933;
+  color:#604918;font-size:10px;font-weight:900;pointer-events:none
+}
+.unit-ruler::before {content:"";position:absolute;left:0;right:0;top:0;height:7px;background:repeating-linear-gradient(90deg,#9c7c38 0 1px,transparent 1px 25%);border-right:1px solid #9c7c38}
+.measuring .unit-ruler {display:flex}
+.measurement-result {margin:0;text-align:center;font-weight:800;font-size:.94rem;line-height:1.5}
+.measuring .fit-face {transform:translateY(-8px)}
+/* W: the notebook grid records an actual continuous pencil line; the
+   little route thumbnails retain the same trace for easy comparison. */
+[data-discovery="W"] .play-scene {background:color-mix(in srgb,var(--discovery-color) 13%,#fffdf7)}
+.route-board,.mini-grid {position:relative}
+[data-discovery="W"] .route-board,[data-discovery="W"] .mini-grid {gap:0;background:#fffdf7;border:1px solid #a99ac7;border-radius:3px}
+[data-discovery="W"] .route-board .play-cell,[data-discovery="W"] .mini-grid .play-cell {border:0;border-right:1px solid #cbbbe88c;border-bottom:1px solid #cbbbe88c;border-radius:0;background:transparent;box-shadow:none}
+[data-discovery="W"] .route-board .play-cell.filled,[data-discovery="W"] .mini-grid .play-cell.filled {background:#cbbbe85c;border:0;border-right:1px solid #cbbbe88c;border-bottom:1px solid #cbbbe88c;box-shadow:none}
+[data-discovery="W"] .route-board .destination {background:#fff3d2;color:#8f651b}
+[data-discovery="W"] .route-board .walker {color:#49405e;background:#cbbbe85c}
+.route-marker,.route-star {display:grid;place-items:center;width:63%;aspect-ratio:1;position:relative;z-index:2;border-radius:50%;font-size:clamp(1.15rem,4vw,1.7rem);line-height:1}
+.route-marker {background:#e5dcf4;border:1px solid #9582b9}
+.route-star {background:#fff3d2;color:#8f651b}
+.destination .route-marker {background:#fff3d2;color:#8f651b;border-color:#c6a45e}
+.route-ink {position:absolute;inset:0;z-index:1;pointer-events:none}
+.ink-segment {position:absolute;background:#594968;border-radius:99px}
+.ink-right {width:calc(100% / 3 + 1px);height:4px;transform:translateY(-50%)}
+.ink-down {width:4px;height:calc(100% / 3 + 1px);transform:translateX(-50%)}
+.mini-grid .ink-right {height:2px}.mini-grid .ink-down {width:2px}
+[data-discovery="W"] .collection-slot.found .mini-grid {visibility:visible}
+/* F: a clockwise quarter-turn dial, not a physical 360° protractor.
+   The two sides each have four angle-labelled positions. */
+.fidget-instrument {display:flex;align-items:center;justify-content:center;gap:clamp(.7rem,3vw,1.8rem);width:100%}
+.fidget-instrument .fidget-board {width:min(58%,245px);flex:none}
+.angle-guide {width:min(34%,145px);display:grid;justify-items:center;gap:.2rem;color:#68505a}
+.quarter-dial {position:relative;width:100%;aspect-ratio:1;border:1px solid #b27c7e;border-radius:50%;background:radial-gradient(circle,#fffaf8 0 5%,#fffdf8a8 5% 68%,#ffc4b9 68% 100%);margin:.3rem 0}
+.dial-tick {position:absolute;z-index:2;font-size:clamp(.62rem,1.45vw,.8rem);font-weight:800;line-height:1;background:#fff9f3;padding:2px;border-radius:4px}
+.tick-0 {top:1px;left:50%;transform:translateX(-50%)}
+.tick-1 {top:50%;right:1px;transform:translateY(-50%)}
+.tick-2 {bottom:1px;left:50%;transform:translateX(-50%)}
+.tick-3 {top:50%;left:1px;transform:translateY(-50%)}
+.dial-hand {position:absolute;left:calc(50% - 2px);top:16%;width:4px;height:34%;border-radius:8px;background:#9c4c55;transform-origin:50% 100%;transition:transform .26s ease}
+.dial-hand.instant {transition:none}
+.dial-hand::before {content:"";position:absolute;top:-2px;left:-3px;width:10px;height:10px;clip-path:polygon(50% 0,100% 100%,0 100%);background:#9c4c55}
+.angle-value {font-weight:900;font-size:1.45rem;line-height:1;margin:0;font-variant-numeric:tabular-nums}
+.angle-side {font-size:.8rem;font-weight:800;margin:0;text-align:center}
+.pose-side-caption {grid-column:1/-1;font-size:.8rem;font-weight:800;color:var(--muted);margin:.12rem 0 0}
+[data-discovery="F"] .collection-slot {padding-bottom:17px;aspect-ratio:1.1}
+.pose-slot-angle {position:absolute;bottom:3px;color:#68505a;font-size:.69rem;line-height:1;font-weight:800}
+@media(max-width:440px) {
+  .unit-ruler {height:19px;font-size:9px}
+  .angle-value {font-size:1.25rem}
+  .fidget-instrument {gap:.75rem}
+  .angle-guide {width:35%}
+  .fidget-instrument .fidget-board {width:60%}
+}
+
+/* Route discovery: the pencil line stays dark while the completed route
+   and notebook sticker take the matching character's canonical color. */
+[data-discovery="W"] .route-board .play-cell.filled,
+[data-discovery="W"] .mini-grid .play-cell.filled {
+  background:color-mix(in srgb,var(--route-color,var(--discovery-color)) 52%,#fffdf7)
+}
+.route-character-name {margin:-.4rem 0 0;padding:.28rem .8rem;border-radius:99px;
+  background:color-mix(in srgb,var(--route-color,#cbbbe8) 65%,#fff);
+  font-weight:800;text-align:center;font-size:.94rem}
+[data-discovery="W"] .collection-slot {padding-bottom:17px;aspect-ratio:1.05}
+.route-letter {position:absolute;bottom:3px;color:#433743;font-weight:900;font-size:.8rem;line-height:1}
+[data-discovery="W"] .collection-slot.found {border-color:color-mix(in srgb,var(--route-color,#cbbbe8) 55%,#a1949c)}
+.route-guests {border:1px solid var(--line);background:var(--card);border-radius:22px;padding:1rem;margin-top:1rem}
+.guest-heading {margin:0 0 .7rem;font-size:1.15rem;letter-spacing:-.02em}
+.guest-shelf {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem}
+.route-guest-card {min-width:0;border:1px solid var(--line);border-radius:13px;overflow:hidden;display:grid;grid-template-columns:1fr auto;align-items:center;text-decoration:none;background:#fffdf8}
+.route-guest-card:hover {border-color:color-mix(in srgb,var(--guest-color) 40%,#766477)}
+.guest-preview.stage {grid-column:1/-1;height:clamp(120px,15vw,172px);border-radius:0;cursor:pointer;touch-action:auto;background:radial-gradient(ellipse,#fffdfb,color-mix(in srgb,var(--guest-color) 48%,#faf5ee))}
+.guest-fallback {position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(58%,86px);aspect-ratio:var(--cols) / var(--rows);display:grid;
+  grid-template-columns:repeat(var(--cols),1fr);grid-template-rows:repeat(var(--rows),1fr);gap:2px}
+.guest-tile {background:var(--guest-color);border:1px solid color-mix(in srgb,var(--guest-color) 55%,#625260);border-radius:4px}
+.guest-name {padding:.6rem .4rem .6rem .55rem;font-size:.84rem;line-height:1.4;font-weight:800;overflow-wrap:anywhere}
+.guest-arrow {padding-right:.55rem;font-weight:900;font-size:.91rem}

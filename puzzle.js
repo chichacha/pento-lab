@@ -1,4 +1,4 @@
-import { THREE, IDS, reduced, $, json, model, createStage, makeTray } from './scene.js';
+import { THREE, IDS, reduced, $, json, model, prop, displayAsset, createStage, makeTray } from './scene.js';
 
 const stage = createStage($('stage'));
 const board = new THREE.Group();
@@ -8,6 +8,43 @@ stage.scene.add(board);
 const moving = new Map();
 let width = 10, height = 6;
 let solutions = [], current = 0, timer = null, flat = false;
+let diceStage = null, dice = null, rollStart = null;
+
+// The dice is an optional visual control, not a physical die result.
+// Shuffle remains available if its GLB or small WebGL stage fails.
+async function loadDice() {
+  try {
+    const source = await prop('dice');
+    const preview = createStage($('dice-preview'));
+    const instance = displayAsset(source, 1.7);
+    instance.rotation.set(.35, -.45, .15);
+    preview.scene.add(instance);
+    preview.fit(1.85, 1.5);
+    diceStage = preview;
+    dice = instance;
+    $('dice-fallback').hidden = true;
+  } catch (error) {
+    console.warn('Optional dice preview could not load:', error);
+  }
+}
+function shuffle() {
+  if (!solutions.length) return;
+  // Select uniformly among the other solutions, never the current one
+  // (unless there is only one). The animation does not encode the index.
+  go(current + 1 + Math.floor(Math.random() * Math.max(1, solutions.length - 1)));
+  if (dice && !reduced) rollStart = performance.now();
+}
+function drawDice(now) {
+  if (!diceStage || !dice) return;
+  if (rollStart !== null) {
+    const progress = Math.min(1, (now - rollStart) / 680);
+    const t = 1 - Math.pow(1 - progress, 3);
+    dice.rotation.set(.35 + t * Math.PI * 4, -.45 + t * Math.PI * 2, .15 + Math.sin(Math.PI * t) * .8);
+    if (progress === 1) rollStart = null;
+  }
+  diceStage.renderer.render(diceStage.scene, diceStage.camera);
+}
+
 
 function stop() {
   clearInterval(timer);
@@ -37,7 +74,7 @@ function show(index, jump = false) {
 function go(index) { stop(); show(index); }
 $('prev').onclick = () => go(current - 1);
 $('next').onclick = () => go(current + 1);
-$('random').onclick = () => go(current + 1 + Math.floor(Math.random() * Math.max(1, solutions.length - 1)));
+$('random').onclick = shuffle;
 $('slider').oninput = e => go(Number(e.target.value) - 1);
 $('number').onchange = e => go(THREE.MathUtils.clamp(Math.round(Number(e.target.value) || 1), 1, solutions.length) - 1);
 $('play').onclick = () => {
@@ -105,6 +142,8 @@ try {
   show(0, true);
   $('status').hidden = true;
   for (const id of ['prev','next','play','random','view','slider','number']) $(id).disabled = false;
+  // Do not wait for the optional prop before enabling the gallery.
+  void loadDice();
 } catch (error) {
   console.error(error);
   Pento.set($('status'), 'Could not load kit.glb or solutions.json. Check data/models/.', 'kit.glb または solutions.json を読み込めませんでした。data/models/ を確認してください。');
@@ -128,4 +167,5 @@ stage.renderer.setAnimationLoop(() => {
     }
   }
   stage.renderer.render(stage.scene, stage.camera);
+  drawDice(performance.now());
 });
