@@ -332,6 +332,7 @@
   "I thought it might be fun to give those twelve familiar pieces their own names. While I was at it, I gave them faces and personalities, too.": "そんな昔から見慣れている12種類のピースに、名前をつけてみたくなりました。せっかくなので、顔をつけて、性格まで考えてみることに。",
   "And that's how Pento Lab began: with a little bit of playfulness.": "そんなちょっとした遊び心から、Pento Lab が生まれました。",
   "Meet the twelve →": "12人に会いに行く →",
+  "Pentomino App Series ↗": "ペントミノ パズル シリーズ ↗",
   "Five squares. Twelve personalities.": "5つのマス、12の個性。",
   "The puzzle behind Pento Lab": "Pento Lab の原点",
   "My dad explores the puzzle and its mathematics. I like imagining the little characters who live inside it. Pento Lab is a creative companion to his Pentomino App Series.": "父はペントミノの解き方や数学のふしぎを探究し、私はそのピースたちのことを想像して遊んでいます。Pento Lab は父のペントミノ パズル シリーズから生まれた、もうひとつの遊び場です。",
