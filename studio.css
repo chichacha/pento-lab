@@ -59,6 +59,33 @@ body{margin:0;background-image:linear-gradient(#dbe3f499 1px,transparent 1px),li
 .collection{margin:0 0 28px}
 .collection h2{font-family:"Zen Maru Gothic",system-ui,sans-serif;display:flex;align-items:center;gap:12px;margin:0 0 12px;font-weight:900;font-size:clamp(1.3rem,2.7vw,1.65rem)}
 .collection h2 span{font-family:"Shantell Sans",system-ui,sans-serif;font-size:1.03rem;font-weight:700;color:#53618b}
+/* Pento Town is a destination of its own: a wide photographic feature. */
+.town-collection{margin-bottom:36px}
+.town-feature{
+  display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);
+  align-items:center;gap:clamp(16px,3vw,30px);
+  min-width:0;padding:13px clamp(16px,2.4vw,24px) 13px 13px;
+  border:2px solid var(--ink);border-radius:20px;box-shadow:5px 5px 0 var(--ink);
+  background:#fffdf8;color:var(--ink);text-decoration:none;
+  transition:transform .15s,box-shadow .15s,background .15s;
+}
+.town-feature:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--ink);background:#f0f8ef}
+.town-feature:focus-visible{outline:4px solid var(--coral);outline-offset:4px}
+.town-feature-art{min-width:0;overflow:hidden;border:1.5px solid var(--ink);border-radius:13px;background:#baded9}
+.town-feature-art img{display:block;width:100%;height:auto}
+.town-feature-text{min-width:0;padding:clamp(6px,1vw,12px) 0}
+.town-feature h3{
+  margin:0 0 10px;font-family:"Shantell Sans","Zen Maru Gothic",system-ui,sans-serif;
+  font-size:clamp(1.8rem,3.25vw,2.65rem);font-weight:700;line-height:1.15;letter-spacing:-.04em;
+}
+:lang(ja) .town-feature h3{font-family:"Zen Maru Gothic",system-ui,sans-serif;font-weight:900;font-size:clamp(1.65rem,3vw,2.3rem)}
+.town-feature-text p{margin:0 0 14px;line-height:1.65}
+.town-feature-text .town-feature-lede{font-weight:700;font-size:clamp(1rem,1.8vw,1.18rem);line-height:1.45;margin-bottom:8px}
+:lang(ja) .town-feature-text p{font-family:"Zen Maru Gothic",system-ui,sans-serif;line-height:1.8}
+.town-feature-cta{
+  display:inline-flex;align-items:center;min-height:44px;padding:9px 14px;margin-top:4px;
+  border:1.5px solid var(--ink);border-radius:9px;background:#a5ded4;font-weight:700;line-height:1.4;
+}
 .cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 .experience{position:relative;display:grid;grid-template-columns:minmax(96px,36%) minmax(0,1fr);gap:15px;align-items:center;min-width:0;min-height:170px;border:2px solid var(--ink);box-shadow:5px 5px 0 var(--ink);border-radius:17px;background:#fffdf8;padding:13px 34px 13px 13px;color:var(--ink);text-decoration:none;transition:transform .15s,box-shadow .15s,background .15s}
 .experience:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--ink);background:#fff8db}
@@ -96,6 +123,10 @@ body{margin:0;background-image:linear-gradient(#dbe3f499 1px,transparent 1px),li
  :lang(ja) .hero h1{max-width:100%}
  .hero-shapes{width:100%;aspect-ratio:auto;height:238px;min-height:0}
  .hero-shapes>.hero-piece{--unit:29px}
+ .town-feature{grid-template-columns:minmax(0,1fr);gap:14px;padding:10px}
+ .town-feature-text{padding:4px 8px 10px}
+ .town-feature h3{font-size:clamp(1.85rem,5.5vw,2.3rem)}
+ .town-feature-text p{margin-bottom:10px}
  .cards{grid-template-columns:1fr}
  .experience{min-height:144px}
  .art{height:112px}
@@ -107,4 +138,4 @@ body{margin:0;background-image:linear-gradient(#dbe3f499 1px,transparent 1px),li
  .experience{grid-template-columns:96px minmax(0,1fr);gap:10px;padding:10px 27px 10px 10px}
  .art{height:105px}.mini-figure{transform:scale(.8) rotate(-4deg)}.stack-illustration{transform:scale(.8) translate(0,7px)}
 }
-@media(prefers-reduced-motion:reduce){.experience,.hero-cta{transition:none}.experience:hover,.hero-cta:hover{transform:none}}
+@media(prefers-reduced-motion:reduce){.experience,.hero-cta,.town-feature{transition:none}.experience:hover,.hero-cta:hover,.town-feature:hover{transform:none}}
