@@ -61,6 +61,11 @@ body{margin:0;background-image:linear-gradient(#dbe3f499 1px,transparent 1px),li
 .collection h2 span{font-family:"Shantell Sans",system-ui,sans-serif;font-size:1.03rem;font-weight:700;color:#53618b}
 /* Pento Town is a destination of its own: a wide photographic feature. */
 .town-collection{margin-bottom:36px}
+.town-collection-heading{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:2px 16px;margin-bottom:12px}
+.town-collection-heading h2{margin:0}
+.town-shorts-link{display:inline-flex;align-items:center;min-height:44px;color:var(--ink);font-size:.9rem;font-weight:700;text-decoration-thickness:1px;text-underline-offset:.25em}
+.town-shorts-link:hover{color:#53618b}
+.town-shorts-link:focus-visible{outline:3px solid var(--coral);outline-offset:4px}
 .town-feature{
   display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);
   align-items:center;gap:clamp(16px,3vw,30px);

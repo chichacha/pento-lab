@@ -172,6 +172,7 @@
   "A little world for twelve little friends.": "12人の仲間たちが暮らす、小さな世界。",
   "Explore the island by day, at sunset and after dark, and enjoy seven little animated stories.": "昼、夕暮れ、夜の島を散歩して、7つの小さなアニメのお話を楽しもう。",
   "Visit Pento Town →": "ペントタウンへ →",
+  "Pento Lab on YouTube Shorts ↗": "YouTubeショートでPento Labを見る ↗",
   "Create": "つくる",
   "Meet the twelve": "12人の仲間たち。",
   "Character gallery": "キャラクターギャラリー",
