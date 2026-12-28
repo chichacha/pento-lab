@@ -23,8 +23,11 @@ body{margin:0;background-image:linear-gradient(#dbe3f499 1px,transparent 1px),li
 .hero-story{max-width:60ch;font-size:clamp(.98rem,1.6vw,1.08rem);line-height:1.75}
 .hero-story p{margin:0 0 12px}
 :lang(ja) .hero-story{font-family:"Zen Maru Gothic",system-ui,sans-serif;font-weight:700;line-height:1.85}
-.hero-cta{display:inline-flex;align-items:center;margin-top:7px;background:var(--mark);color:var(--ink);border:2px solid var(--ink);border-radius:10px;box-shadow:3px 3px 0 var(--ink);padding:10px 17px;font-weight:700;text-decoration:none;transition:transform .15s,box-shadow .15s}
+.hero-actions{display:flex;align-items:stretch;flex-wrap:wrap;gap:11px 12px;margin-top:7px}
+.hero-cta{display:inline-flex;align-items:center;justify-content:center;min-height:44px;background:var(--mark);color:var(--ink);border:2px solid var(--ink);border-radius:10px;box-shadow:3px 3px 0 var(--ink);padding:10px 17px;font-weight:700;text-decoration:none;line-height:1.4;text-align:center;transition:transform .15s,box-shadow .15s,background .15s}
 .hero-cta:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--ink)}
+.hero-cta-secondary{background:#fffdf8;box-shadow:none}
+.hero-cta-secondary:hover{background:#fff0ca;box-shadow:2px 2px 0 var(--ink)}
 .hero-cta:focus-visible,.origins-links a:focus-visible{outline:3px solid var(--coral);outline-offset:4px}
 .hero-shapes{position:relative;width:100%;aspect-ratio:1.13;min-height:265px;isolation:isolate;overflow:hidden;border:2px solid var(--ink);border-radius:24px;box-shadow:5px 5px 0 var(--ink);background:radial-gradient(ellipse at 45% 45%,#fffdf7 0%,#fce3c6 100%)}
 .hero-shapes>.hero-piece{position:absolute;left:50%;top:50%;display:grid;gap:3px;--unit:clamp(23px,3.1vw,38px);grid-auto-rows:var(--unit);grid-auto-columns:var(--unit);filter:drop-shadow(3px 4px 0 var(--ink))}
@@ -59,6 +62,38 @@ body{margin:0;background-image:linear-gradient(#dbe3f499 1px,transparent 1px),li
 .collection{margin:0 0 28px}
 .collection h2{font-family:"Zen Maru Gothic",system-ui,sans-serif;display:flex;align-items:center;gap:12px;margin:0 0 12px;font-weight:900;font-size:clamp(1.3rem,2.7vw,1.65rem)}
 .collection h2 span{font-family:"Shantell Sans",system-ui,sans-serif;font-size:1.03rem;font-weight:700;color:#53618b}
+/* Pento Town is a destination of its own: a wide photographic feature. */
+.town-collection{margin-bottom:36px}
+.town-collection-heading{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:2px 16px;margin-bottom:12px}
+.town-collection-heading h2{margin:0}
+.town-shorts-link{display:inline-flex;align-items:center;min-height:44px;color:var(--ink);font-size:.9rem;font-weight:700;text-decoration-thickness:1px;text-underline-offset:.25em}
+.town-shorts-link:hover{color:#53618b}
+.town-shorts-link:focus-visible{outline:3px solid var(--coral);outline-offset:4px}
+.town-feature{
+  display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);
+  align-items:center;gap:clamp(16px,3vw,30px);
+  min-width:0;padding:13px clamp(16px,2.4vw,24px) 13px 13px;
+  border:2px solid var(--ink);border-radius:20px;box-shadow:5px 5px 0 var(--ink);
+  background:#fffdf8;color:var(--ink);text-decoration:none;
+  transition:transform .15s,box-shadow .15s,background .15s;
+}
+.town-feature:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--ink);background:#f0f8ef}
+.town-feature:focus-visible{outline:4px solid var(--coral);outline-offset:4px}
+.town-feature-art{min-width:0;overflow:hidden;border:1.5px solid var(--ink);border-radius:13px;background:#baded9}
+.town-feature-art img{display:block;width:100%;height:auto}
+.town-feature-text{min-width:0;padding:clamp(6px,1vw,12px) 0}
+.town-feature h3{
+  margin:0 0 10px;font-family:"Shantell Sans","Zen Maru Gothic",system-ui,sans-serif;
+  font-size:clamp(1.8rem,3.25vw,2.65rem);font-weight:700;line-height:1.15;letter-spacing:-.04em;
+}
+:lang(ja) .town-feature h3{font-family:"Zen Maru Gothic",system-ui,sans-serif;font-weight:900;font-size:clamp(1.65rem,3vw,2.3rem)}
+.town-feature-text p{margin:0 0 14px;line-height:1.65}
+.town-feature-text .town-feature-lede{font-weight:700;font-size:clamp(1rem,1.8vw,1.18rem);line-height:1.45;margin-bottom:8px}
+:lang(ja) .town-feature-text p{font-family:"Zen Maru Gothic",system-ui,sans-serif;line-height:1.8}
+.town-feature-cta{
+  display:inline-flex;align-items:center;min-height:44px;padding:9px 14px;margin-top:4px;
+  border:1.5px solid var(--ink);border-radius:9px;background:#a5ded4;font-weight:700;line-height:1.4;
+}
 .cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 .experience{position:relative;display:grid;grid-template-columns:minmax(96px,36%) minmax(0,1fr);gap:15px;align-items:center;min-width:0;min-height:170px;border:2px solid var(--ink);box-shadow:5px 5px 0 var(--ink);border-radius:17px;background:#fffdf8;padding:13px 34px 13px 13px;color:var(--ink);text-decoration:none;transition:transform .15s,box-shadow .15s,background .15s}
 .experience:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--ink);background:#fff8db}
@@ -96,15 +131,20 @@ body{margin:0;background-image:linear-gradient(#dbe3f499 1px,transparent 1px),li
  :lang(ja) .hero h1{max-width:100%}
  .hero-shapes{width:100%;aspect-ratio:auto;height:238px;min-height:0}
  .hero-shapes>.hero-piece{--unit:29px}
+ .town-feature{grid-template-columns:minmax(0,1fr);gap:14px;padding:10px}
+ .town-feature-text{padding:4px 8px 10px}
+ .town-feature h3{font-size:clamp(1.85rem,5.5vw,2.3rem)}
+ .town-feature-text p{margin-bottom:10px}
  .cards{grid-template-columns:1fr}
  .experience{min-height:144px}
  .art{height:112px}
  .origins{grid-template-columns:1fr;margin-top:34px}
 }
 @media(max-width:400px){
+ .hero-actions{flex-direction:column;align-items:stretch}
  .hero-shapes{height:210px}
  .hero-shapes>.hero-piece{--unit:24px}
  .experience{grid-template-columns:96px minmax(0,1fr);gap:10px;padding:10px 27px 10px 10px}
  .art{height:105px}.mini-figure{transform:scale(.8) rotate(-4deg)}.stack-illustration{transform:scale(.8) translate(0,7px)}
 }
-@media(prefers-reduced-motion:reduce){.experience,.hero-cta{transition:none}.experience:hover,.hero-cta:hover{transform:none}}
+@media(prefers-reduced-motion:reduce){.experience,.hero-cta,.town-feature{transition:none}.experience:hover,.hero-cta:hover,.town-feature:hover{transform:none}}
