@@ -107,6 +107,8 @@ pento-lab/
 ├── studio.css
 ├── style.css
 ├── utility.css
+├── blender/
+│   └── scripts/            # Blender scripts behind the 3D artwork (see its README)
 └── data/
     ├── town.json           # Bilingual town gallery entries
     ├── town-images/        # Optimized town renders
@@ -122,7 +124,7 @@ pento-lab/
 
 ## Data and design
 
-- The original GLB character sculptures, props and materials were exported from Blender.
+- The original GLB character sculptures, props and materials were exported from Blender. The scripts that make them are described in the [Blender scripts guide](blender/scripts/README.md).
 - The solution viewer uses the actual exported layouts. Animation between layouts is a visual transition, not a solving algorithm. The dice chooses another random solution; its animation does not represent the solution number.
 - The shared loader caches character and prop GLBs separately by asset path and loads them on demand. The Toolbox loads its selected prop and plays its embedded GLB animation in a loop, with play/pause and manual orbit controls. Scroll the mouse wheel or pinch to zoom; with the 3D viewer focused, use + / − to zoom and Home to restore the initial view. Each tool’s oriented mesh bounds are sampled throughout its animation. The viewer fits the projected motion envelope to the current viewing angle and viewport, so its default framing is tight without clipping the performance; visitors who prefer reduced motion can start playback manually. On entry, each Discovery loads only its host character and matching tool(s) for the optional 3D preview. All four activities use cells from characters.json and work without WebGL. U compares the one-square widths with an optional on-screen unit ruler, then supports dragging or tapping the square into the gap. W draws and records the six shortest right/down routes on a notebook grid with a pencil marker. Each route is matched against the character designs under all rotations and reflections: two paths each match V, W and Z. Finishing a route reveals its character’s name and color, and the first route matching V or Z unlocks a guest card with an on-demand 3D preview and a link to that character’s profile. Clearing the collection hides the guests again. F collects the eight distinct rotations and reflections, with a quarter-turn angle guide and a separate row for each side. Flipping F turns it over about the horizontal axis (top and bottom exchange, columns stay the same). Collections are kept for the current visit only, and can be cleared using the activity controls. The original discovery.html remains X; #U, #W, and #F select the new experiences.
 - Piece identity comes from the pentomino letter in the data rather than the position of an entry in the JSON array.
