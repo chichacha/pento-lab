@@ -87,34 +87,36 @@ All internal links and runtime asset paths are relative, so the site also works 
 pento-lab/
 ├── index.html              # Entry point
 ├── models.html             # Character gallery
-├── models.js
 ├── town.html               # Pento Town image and film gallery
-├── town.js
-├── town.css
 ├── puzzle.html             # Solution gallery
-├── puzzle.js
 ├── gomasu_utility_2d.html  # PentoFigure
 ├── gomasu_utility_3d.html  # PentoStack
 ├── toolbox.html            # Prop gallery (not in the main navigation)
-├── toolbox.js
-├── toolbox-framing.js      # View-specific motion envelope fitting
 ├── discovery.html          # Four secret discovery activities
-├── discovery.js
-├── discoveries.js          # Secret character entrances and tool links
-├── discovery-activities.js # U, W and F grid activities
-├── route-guests.js         # On-demand guest-character previews in W’s notebook
-├── props.css               # Toolbox, Discovery and dice control
-├── scene.js                # Shared Three.js scene and asset loading
-├── pento-placement.js      # PentoStack grid collision and placement
-├── pento-layers.js         # PentoStack sliced floor-plan diagrams
-├── pento-framing.js        # PentoStack camera-space artwork fitting
-├── studio-tools.js         # Shared folder destination and artwork preview
-├── pento-animation.js      # PentoFigure timeline, framing and GIF encoding
-├── i18n.js                 # Bilingual UI, state and translation helpers
-├── i18n.css                # Language switch styling
-├── studio.css
-├── style.css
-├── utility.css
+├── js/
+│   ├── models.js           # Page scripts, named after their page
+│   ├── town.js
+│   ├── puzzle.js
+│   ├── toolbox.js
+│   ├── discovery.js
+│   ├── discoveries.js      # Secret character entrances and tool links
+│   ├── discovery-activities.js  # U, W and F grid activities
+│   ├── route-guests.js     # On-demand guest-character previews in W’s notebook
+│   ├── toolbox-framing.js  # View-specific motion envelope fitting
+│   ├── scene.js            # Shared Three.js scene and asset loading
+│   ├── studio-tools.js     # Shared folder destination and artwork preview
+│   ├── pento-placement.js  # PentoStack grid collision and placement
+│   ├── pento-layers.js     # PentoStack sliced floor-plan diagrams
+│   ├── pento-framing.js    # PentoStack camera-space artwork fitting
+│   ├── pento-animation.js  # PentoFigure timeline, framing and GIF encoding
+│   └── i18n.js             # Bilingual UI, state and translation helpers
+├── css/
+│   ├── studio.css          # Homepage
+│   ├── style.css           # Characters, solutions, town, Toolbox and Discovery
+│   ├── town.css            # Pento Town, and its sign on the character page
+│   ├── props.css           # Toolbox, Discovery and dice control
+│   ├── utility.css         # PentoFigure and PentoStack
+│   └── i18n.css            # Language switch styling
 ├── blender/
 │   └── scripts/            # Blender scripts behind the 3D artwork (not published; see its README)
 └── data/
@@ -137,7 +139,7 @@ pento-lab/
 - The shared loader caches character and prop GLBs separately by asset path and loads them on demand. The Toolbox loads its selected prop and plays its embedded GLB animation in a loop, with play/pause and manual orbit controls. Scroll the mouse wheel or pinch to zoom; with the 3D viewer focused, use + / − to zoom and Home to restore the initial view. Each tool’s oriented mesh bounds are sampled throughout its animation. The viewer fits the projected motion envelope to the current viewing angle and viewport, so its default framing is tight without clipping the performance; visitors who prefer reduced motion can start playback manually. On entry, each Discovery loads only its host character and matching tool(s) for the optional 3D preview. All four activities use cells from characters.json and work without WebGL. U compares the one-square widths with an optional on-screen unit ruler, then supports dragging or tapping the square into the gap. W draws and records the six shortest right/down routes on a notebook grid with a pencil marker. Each route is matched against the character designs under all rotations and reflections: two paths each match V, W and Z. Finishing a route reveals its character’s name and color, and the first route matching V or Z unlocks a guest card with an on-demand 3D preview and a link to that character’s profile. Clearing the collection hides the guests again. F collects the eight distinct rotations and reflections, with a quarter-turn angle guide and a separate row for each side. Flipping F turns it over about the horizontal axis (top and bottom exchange, columns stay the same). Collections are kept for the current visit only, and can be cleared using the activity controls. The original discovery.html remains X; #U, #W, and #F select the new experiences.
 - Piece identity comes from the pentomino letter in the data rather than the position of an entry in the JSON array.
 - The illustration tools automatically load the shared kit and use stand-in pieces if the asset is unavailable. Both support browser downloads, plus writing directly to a user-selected folder on compatible browsers.
-- To edit the language copy, see `i18n.js` for static text, `Pento.set` calls for changing UI messages, and `data/characters.json` for the character profiles.
+- To edit the language copy, see `js/i18n.js` for static text, `Pento.set` calls for changing UI messages, and `data/characters.json` for the character profiles.
 
 ## Origins
 

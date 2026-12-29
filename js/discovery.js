@@ -107,7 +107,7 @@ function update(reset = false) {
 }
 
 async function startExperiment() {
-  const response = await fetch(new URL('./data/characters.json', import.meta.url));
+  const response = await fetch(new URL('../data/characters.json', import.meta.url));
   if (!response.ok) throw new Error('Character data unavailable');
   const list = await response.json();
   const host = list.find(character => character.shape === characterId);

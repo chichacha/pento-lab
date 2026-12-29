@@ -15,11 +15,11 @@
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700;900&display=swap">
-  <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="props.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/props.css">
   <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
-  <link rel="stylesheet" href="i18n.css">
-  <script src="i18n.js"></script>
+  <link rel="stylesheet" href="css/i18n.css">
+  <script src="js/i18n.js"></script>
 </head>
 <body>
   <main class="shell puzzle-shell">
@@ -65,7 +65,7 @@
   </main>
   <script>Pento.init();</script>
   <script type="module">
-    import('./puzzle.js').catch(error => {
+    import('./js/puzzle.js').catch(error => {
       console.error(error);
       document.getElementById('status').hidden = false;
       Pento.set(document.getElementById('status'), 'Could not start the 3D viewer. Check WebGL and your internet connection.', '3D表示を開始できませんでした。WebGLとネット接続を確認してください。');

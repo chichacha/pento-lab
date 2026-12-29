@@ -6,7 +6,7 @@ export { THREE };
 export const IDS = [...'FILNPTUVWXYZ'];
 export const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 export const $ = id => document.getElementById(id);
-const data = new URL('./data/', import.meta.url);  // switching to use self-contained assets.
+const data = new URL('../data/', import.meta.url);  // switching to use self-contained assets.
 
 export async function json(path) {
   const response = await fetch(new URL(path, data));
