@@ -53,7 +53,7 @@ Existing files require confirmation before replacement. The folder handle lasts 
 - **Clear recorded steps** is available when a project contains snapshots. It requires confirmation and does not change the layout, step number or existing PNG files.
 - Animation playback and GIF export are intentionally not part of the illustration workspace for now. A future standalone animation studio can use the saved project snapshots; the reusable timeline, framing and GIF encoding module remains in the repository.
 
-Japanese is the default language. Choose **EN** in any page header to switch the entire experience to English. The language preference is remembered across pages when local browser storage is available.
+On a first visit, the site follows the browser's language: Japanese for Japanese browsers, and English otherwise. Use the language switch in any page header to change the entire experience. The language preference is remembered across pages when local browser storage is available.
 
 ## Run locally
 
@@ -69,9 +69,17 @@ Open [http://localhost:8000/](http://localhost:8000/) in a modern browser with W
 
 Three.js is loaded from jsDelivr (pinned to 0.170.0), and Google Fonts provides optional typography. An internet connection is needed for those external resources. The models and puzzle data are served from this repository.
 
-## Publish as a standalone site
+## Publish
 
-The repository root is the site root. For GitHub Pages, select **Settings → Pages**, choose **Deploy from a branch**, then select the desired branch and **/ (root)**. No generated `docs/` directory is needed. All internal links and runtime asset paths are relative, including when the site is hosted under a project URL.
+The live site is [shonan-mlab.com/prom](https://shonan-mlab.com/prom/). **Every push to `main` publishes automatically**, including merged pull requests, through [the deploy workflow](.github/workflows/deploy.yml). Work on a branch and check it locally before merging.
+
+- The repository root is the site root. There is no build step.
+- Only web files tracked by Git are uploaded: HTML, CSS, JavaScript, JSON, GLB, images, fonts (WOFF2) and MP4. File and folder names may use only letters, numbers, `-` and `_`, plus the file extension. Other files are skipped and listed as a warning in the workflow run.
+- The `blender/` folder is never published.
+- After uploading, the workflow checks that the live homepage matches this repository.
+- It needs the `SAKURA_DEPLOY_KEY` repository secret. To publish again without a new commit, run the workflow manually from the **Actions** tab.
+
+All internal links and runtime asset paths are relative, so the site also works from another folder or host. The social preview tags in each page are the exception: they use the full shonan-mlab.com address.
 
 ## Repository structure
 
@@ -80,14 +88,14 @@ pento-lab/
 ├── index.html              # Entry point
 ├── models.html             # Character gallery
 ├── models.js
-├── town.html               # Hidden concept-art gallery
+├── town.html               # Pento Town image and film gallery
 ├── town.js
 ├── town.css
 ├── puzzle.html             # Solution gallery
 ├── puzzle.js
 ├── gomasu_utility_2d.html  # PentoFigure
 ├── gomasu_utility_3d.html  # PentoStack
-├── toolbox.html            # Hidden prop gallery
+├── toolbox.html            # Prop gallery (not in the main navigation)
 ├── toolbox.js
 ├── toolbox-framing.js      # View-specific motion envelope fitting
 ├── discovery.html          # Four secret discovery activities
@@ -108,7 +116,7 @@ pento-lab/
 ├── style.css
 ├── utility.css
 ├── blender/
-│   └── scripts/            # Blender scripts behind the 3D artwork (see its README)
+│   └── scripts/            # Blender scripts behind the 3D artwork (not published; see its README)
 └── data/
     ├── town.json           # Bilingual town gallery entries
     ├── town-images/        # Optimized town renders
