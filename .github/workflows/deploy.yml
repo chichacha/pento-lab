@@ -22,7 +22,8 @@ jobs:
 
       - name: Pack the site
         run: |
-          git -c core.quotepath=off ls-files > all.txt
+          # blender/ は制作用なので公開しない (Blender sources are not part of the site)
+          git -c core.quotepath=off ls-files -- . ':!blender' > all.txt
           grep -E '^([A-Za-z0-9_-]+/)*[A-Za-z0-9_-]+\.(html|css|js|json|glb|png|jpg|webp|svg|gif|ico|woff2|mp4)$' all.txt > send.txt
           grep -vxFf send.txt all.txt | grep -vE '(^|/)(README\.md|LICENSE|\.git[a-z]*)$|^\.github/' > skipped.txt || true
           if [ -s skipped.txt ]; then
