@@ -1,0 +1,1967 @@
+{
+  "about": "Pento Town homes. Lengths are in squares. Column 0 is the left, row 0 is the top, floor 1 is the ground.",
+  "homes": [
+    {
+      "id": "F",
+      "sheet": 1,
+      "owner": {
+        "en": "Little Fidget",
+        "ja": "くねくねちゃん"
+      },
+      "remark": {
+        "en": "May look different tomorrow.",
+        "ja": "あしたは、ちがう向きかも。"
+      },
+      "dimensions": {
+        "width": 3,
+        "height": 3,
+        "depth": 1.5,
+        "outer_walls": 12
+      },
+      "counts": {
+        "rooms": 5,
+        "floors": 3,
+        "windows": 10,
+        "doors": 1,
+        "doorways": 2,
+        "ladders": 2
+      },
+      "entrance": "F5",
+      "rooms": [
+        {
+          "id": "F1",
+          "name": {
+            "en": "Wing room",
+            "ja": "はねの部屋"
+          },
+          "column": 1,
+          "row": 0,
+          "floor": 3,
+          "entrance": false,
+          "windows": 2,
+          "doorways_to": [
+            "F2"
+          ],
+          "ladders_to": [
+            "F4"
+          ],
+          "things": [
+            {
+              "en": "butterfly wings",
+              "ja": "ちょうの羽"
+            },
+            {
+              "en": "mirror",
+              "ja": "鏡"
+            }
+          ]
+        },
+        {
+          "id": "F2",
+          "name": {
+            "en": "Twirl room",
+            "ja": "くるくる室"
+          },
+          "column": 2,
+          "row": 0,
+          "floor": 3,
+          "entrance": false,
+          "windows": 2,
+          "doorways_to": [
+            "F1"
+          ],
+          "ladders_to": [],
+          "things": [
+            {
+              "en": "spinning top",
+              "ja": "こま"
+            },
+            {
+              "en": "round rug",
+              "ja": "丸いラグ"
+            }
+          ]
+        },
+        {
+          "id": "F3",
+          "name": {
+            "en": "Other way",
+            "ja": "あっち"
+          },
+          "column": 0,
+          "row": 1,
+          "floor": 2,
+          "entrance": false,
+          "windows": 2,
+          "doorways_to": [
+            "F4"
+          ],
+          "ladders_to": [],
+          "things": [
+            {
+              "en": "two-way signpost",
+              "ja": "道しるべ"
+            },
+            {
+              "en": "upside-down chair",
+              "ja": "さかさまのいす"
+            }
+          ]
+        },
+        {
+          "id": "F4",
+          "name": {
+            "en": "Thinking spot",
+            "ja": "考え中"
+          },
+          "column": 1,
+          "row": 1,
+          "floor": 2,
+          "entrance": false,
+          "windows": 2,
+          "doorways_to": [
+            "F3"
+          ],
+          "ladders_to": [
+            "F1",
+            "F5"
+          ],
+          "things": [
+            {
+              "en": "beanbag",
+              "ja": "ビーズクッション"
+            },
+            {
+              "en": "notebook",
+              "ja": "ノート"
+            }
+          ]
+        },
+        {
+          "id": "F5",
+          "name": {
+            "en": "Hall",
+            "ja": "玄関"
+          },
+          "column": 1,
+          "row": 2,
+          "floor": 1,
+          "entrance": true,
+          "windows": 2,
+          "doorways_to": [],
+          "ladders_to": [
+            "F4"
+          ],
+          "things": [
+            {
+              "en": "eight coat hooks",
+              "ja": "8つのコート掛け"
+            },
+            {
+              "en": "doormat",
+              "ja": "玄関マット"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "I",
+      "sheet": 2,
+      "owner": {
+        "en": "Uncle Straight",
+        "ja": "まっすぐおじさん"
+      },
+      "remark": {
+        "en": "Five floors. No corners.",
+        "ja": "5階建て。曲がり角なし。"
+      },
+      "dimensions": {
+        "width": 1,
+        "height": 5,
+        "depth": 1.5,
+        "outer_walls": 12
+      },
+      "counts": {
+        "rooms": 5,
+        "floors": 5,
+        "windows": 14,
+        "doors": 1,
+        "doorways": 0,
+        "ladders": 4
+      },
+      "entrance": "I5",
+      "rooms": [
+        {
+          "id": "I1",
+          "name": {
+            "en": "Lookout",
+            "ja": "展望室"
+          },
+          "column": 0,
+          "row": 0,
+          "floor": 5,
+          "entrance": false,
+          "windows": 3,
+          "doorways_to": [],
+          "ladders_to": [
+            "I2"
+          ],
+          "things": [
+            {
+              "en": "binoculars",
+              "ja": "双眼鏡"
+            },
+            {
+              "en": "stool",
+              "ja": "スツール"
+            }
+          ]
+        },
+        {
+          "id": "I2",
+          "name": {
+            "en": "Bedroom",
+            "ja": "寝室"
+          },
+          "column": 0,
+          "row": 1,
+          "floor": 4,
+          "entrance": false,
+          "windows": 3,
+          "doorways_to": [],
+          "ladders_to": [
+            "I1",
+            "I3"
+          ],
+          "things": [
+            {
+              "en": "long pillow",
+              "ja": "長いまくら"
+            },
+            {
+              "en": "straight bed",
+              "ja": "まっすぐなベッド"
+            }
+          ]
+        },
+        {
+          "id": "I3",
+          "name": {
+            "en": "Study",
+            "ja": "書斎"
+          },
+          "column": 0,
+          "row": 2,
+          "floor": 3,
+          "entrance": false,
+          "windows": 3,
+          "doorways_to": [],
+          "ladders_to": [
+            "I2",
+            "I4"
+          ],
+          "things": [
+            {
+              "en": "ruler",
+              "ja": "定規"
+            },
+            {
+              "en": "tall bookshelf",
+              "ja": "高い本棚"
+            }
+          ]
+        },
+        {
+          "id": "I4",
+          "name": {
+            "en": "Kitchen",
+            "ja": "台所"
+          },
+          "column": 0,
+          "row": 3,
+          "floor": 2,
+          "entrance": false,
+          "windows": 3,
+          "doorways_to": [],
+          "ladders_to": [
+            "I3",
+            "I5"
+          ],
+          "things": [
+            {
+              "en": "long table",
+              "ja": "長いテーブル"
+            },
+            {
+              "en": "kettle",
+              "ja": "やかん"
+            }
+          ]
+        },
+        {
+          "id": "I5",
+          "name": {
+            "en": "Hall",
+            "ja": "玄関"
+          },
+          "column": 0,
+          "row": 4,
+          "floor": 1,
+          "entrance": true,
+          "windows": 2,
+          "doorways_to": [],
+          "ladders_to": [
+            "I4"
+          ],
+          "things": [
+            {
+              "en": "umbrella stand",
+              "ja": "かさ立て"
+            },
+            {
+              "en": "long rug",
+              "ja": "長い敷物"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "L",
+      "sheet": 3,
+      "owner": {
+        "en": "Little Reach",
+        "ja": "のびのびちゃん"
+      },
+      "remark": {
+        "en": "Stretches one square further.",
+        "ja": "あと1マス、のびています。"
+      },
+      "dimensions": {
+        "width": 2,
+        "height": 4,
+        "depth": 1.5,
+        "outer_walls": 12
+      },
+      "counts": {
+        "rooms": 5,
+        "floors": 4,
+        "windows": 12,
+        "doors": 1,
+        "doorways": 1,
+        "ladders": 3
+      },
+      "entrance": "L4",
+      "rooms": [
+        {
+          "id": "L1",
+          "name": {
+            "en": "Star room",
+            "ja": "星の部屋"
+          },
+          "column": 0,
+          "row": 0,
+          "floor": 4,
+          "entrance": false,
+          "windows": 3,
+          "doorways_to": [],
+          "ladders_to": [
+            "L2"
+          ],
+          "things": [
+            {
+              "en": "paper stars",
+              "ja": "紙の星"
+            },
+            {
+              "en": "star lamp",
+              "ja": "星のランプ"
+            }
+          ]
+        },
+        {
+          "id": "L2",
+          "name": {
+            "en": "Telescope",
+            "ja": "望遠鏡"
+          },
+          "column": 0,
+          "row": 1,
+          "floor": 3,
+          "entrance": false,
+          "windows": 3,
+          "doorways_to": [],
+          "ladders_to": [
+            "L1",
+            "L3"
+          ],
+          "things": [
+            {
+              "en": "telescope",
+              "ja": "望遠鏡"
+            },
+            {
+              "en": "step stool",
+              "ja": "踏み台"
+            }
+          ]
+        },
+        {
+          "id": "L3",
+          "name": {
+            "en": "Bedroom",
+            "ja": "寝室"
+          },
+          "column": 0,
+          "row": 2,
+          "floor": 2,
+          "entrance": false,
+          "windows": 3,
+          "doorways_to": [],
+          "ladders_to": [
+            "L2",
+            "L4"
+          ],
+          "things": [
+            {
+              "en": "extra-long bed",
+              "ja": "長めのベッド"
+            },
+            {
+              "en": "blanket",
+              "ja": "毛布"
+            }
+          ]
+        },
+        {
+          "id": "L4",
+          "name": {
+            "en": "Hall",
+            "ja": "玄関"
+          },
+          "column": 0,
+          "row": 3,
+          "floor": 1,
+          "entrance": true,
+          "windows": 1,
+          "doorways_to": [
+            "L5"
+          ],
+          "ladders_to": [
+            "L3"
+          ],
+          "things": [
+            {
+              "en": "ladder",
+              "ja": "はしご"
+            },
+            {
+              "en": "rain boots",
+              "ja": "長ぐつ"
+            }
+          ]
+        },
+        {
+          "id": "L5",
+          "name": {
+            "en": "Stretch room",
+            "ja": "のびのび室"
+          },
+          "column": 1,
+          "row": 3,
+          "floor": 1,
+          "entrance": false,
+          "windows": 2,
+          "doorways_to": [
+            "L4"
+          ],
+          "ladders_to": [],
+          "things": [
+            {
+              "en": "yoga mat",
+              "ja": "ヨガマット"
+            },
+            {
+              "en": "high shelf",
+              "ja": "高い棚"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "N",
+      "sheet": 4,
+      "owner": {
+        "en": "Nudge",
+        "ja": "ずらしくん"
+      },
+      "remark": {
+        "en": "Slightly out of line, on purpose.",
+        "ja": "わざと、ちょっとずらしています。"
+      },
+      "dimensions": {
+        "width": 2,
+        "height": 4,
+        "depth": 1.5,
+        "outer_walls": 12
+      },
+      "counts": {
+        "rooms": 5,
+        "floors": 4,
+        "windows": 12,
+        "doors": 1,
+        "doorways": 1,
+        "ladders": 3
+      },
+      "entrance": "N5",
+      "rooms": [
+        {
+          "id": "N1",
+          "name": {
+            "en": "Map room",
+            "ja": "地図の部屋"
+          },
+          "column": 1,
+          "row": 0,
+          "floor": 4,
+          "entrance": false,
+          "windows": 3,
+          "doorways_to": [],
+          "ladders_to": [
+            "N2"
+          ],
+          "things": [
+            {
+              "en": "town map",
+              "ja": "町の地図"
+            },
+            {
+              "en": "pins",
+              "ja": "ピン"
+            }
+          ]
+        },
+        {
+          "id": "N2",
+          "name": {
+            "en": "Bedroom",
+            "ja": "寝室"
+          },
+          "column": 1,
+          "row": 1,
+          "floor": 3,
+          "entrance": false,
+          "windows": 3,
+          "doorways_to": [],
+          "ladders_to": [
+            "N1",
+            "N4"
+          ],
+          "things": [
+            {
+              "en": "bed",
+              "ja": "ベッド"
+            },
+            {
+              "en": "bedside lamp",
+              "ja": "ベッドランプ"
+            }
+          ]
+        },
+        {
+          "id": "N3",
+          "name": {
+            "en": "Block room",
+            "ja": "積み木室"
+          },
+          "column": 0,
+          "row": 2,
+          "floor": 2,
+          "entrance": false,
+          "windows": 2,
+          "doorways_to": [
+            "N4"
+          ],
+          "ladders_to": [
+            "N5"
+          ],
+          "things": [
+            {
+              "en": "wooden blocks",
+              "ja": "積み木"
+            },
+            {
+              "en": "toy box",
+              "ja": "おもちゃ箱"
+            }
+          ]
+        },
+        {
+          "id": "N4",
+          "name": {
+            "en": "Kitchen",
+            "ja": "台所"
+          },
+          "column": 1,
+          "row": 2,
+          "floor": 2,
+          "entrance": false,
+          "windows": 2,
+          "doorways_to": [
+            "N3"
+          ],
+          "ladders_to": [
+            "N2"
+          ],
+          "things": [
+            {
+              "en": "small table",
+              "ja": "小さなテーブル"
+            },
+            {
+              "en": "teapot",
+              "ja": "ティーポット"
+            }
+          ]
+        },
+        {
+          "id": "N5",
+          "name": {
+            "en": "Hall",
+            "ja": "玄関"
+          },
+          "column": 0,
+          "row": 3,
+          "floor": 1,
+          "entrance": true,
+          "windows": 2,
+          "doorways_to": [],
+          "ladders_to": [
+            "N3"
+          ],
+          "things": [
+            {
+              "en": "tilted picture",
+              "ja": "ちょっと傾いた絵"
+            },
+            {
+              "en": "doormat",
+              "ja": "玄関マット"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "P",
+      "sheet": 5,
+      "owner": {
+        "en": "Little Squeeze",
+        "ja": "ぎゅっとくん"
+      },
+      "remark": {
+        "en": "Cosy, with one mystery room.",
+        "ja": "ぎゅっと4部屋、なぞの部屋ひとつ。"
+      },
+      "dimensions": {
+        "width": 2,
+        "height": 3,
+        "depth": 1.5,
+        "outer_walls": 10
+      },
+      "counts": {
+        "rooms": 5,
+        "floors": 3,
+        "windows": 10,
+        "doors": 1,
+        "doorways": 2,
+        "ladders": 3
+      },
+      "entrance": "P5",
+      "rooms": [
+        {
+          "id": "P1",
+          "name": {
+            "en": "Bedroom",
+            "ja": "寝室"
+          },
+          "column": 0,
+          "row": 0,
+          "floor": 3,
+          "entrance": false,
+          "windows": 2,
+          "doorways_to": [
+            "P2"
+          ],
+          "ladders_to": [
+            "P3"
+          ],
+          "things": [
+            {
+              "en": "bunk bed",
+              "ja": "二段ベッド"
+            },
+            {
+              "en": "shared blanket",
+              "ja": "みんなの毛布"
+            }
+          ]
+        },
+        {
+          "id": "P2",
+          "name": {
+            "en": "Kitchen",
+            "ja": "台所"
+          },
+          "column": 1,
+          "row": 0,
+          "floor": 3,
+          "entrance": false,
+          "windows": 2,
+          "doorways_to": [
+            "P1"
+          ],
+          "ladders_to": [
+            "P4"
+          ],
+          "things": [
+            {
+              "en": "four mugs",
+              "ja": "4つのマグカップ"
+            },
+            {
+              "en": "big pot",
+              "ja": "大きなおなべ"
+            }
+          ]
+        },
+        {
+          "id": "P3",
+          "name": {
+            "en": "Living room",
+            "ja": "居間"
+          },
+          "column": 0,
+          "row": 1,
+          "floor": 2,
+          "entrance": false,
+          "windows": 2,
+          "doorways_to": [
+            "P4"
+          ],
+          "ladders_to": [
+            "P1",
+            "P5"
+          ],
+          "things": [
+            {
+              "en": "small sofa",
+              "ja": "小さなソファ"
+            },
+            {
+              "en": "board game",
+              "ja": "ボードゲーム"
+            }
+          ]
+        },
+        {
+          "id": "P4",
+          "name": {
+            "en": "Cushions",
+            "ja": "クッション"
+          },
+          "column": 1,
+          "row": 1,
+          "floor": 2,
+          "entrance": false,
+          "windows": 2,
+          "doorways_to": [
+            "P3"
+          ],
+          "ladders_to": [
+            "P2"
+          ],
+          "things": [
+            {
+              "en": "pile of cushions",
+              "ja": "クッションの山"
+            },
+            {
+              "en": "night light",
+              "ja": "ナイトライト"
+            }
+          ]
+        },
+        {
+          "id": "P5",
+          "name": {
+            "en": "???",
+            "ja": "？？？"
+          },
+          "column": 0,
+          "row": 2,
+          "floor": 1,
+          "entrance": true,
+          "windows": 2,
+          "doorways_to": [],
+          "ladders_to": [
+            "P3"
+          ],
+          "things": [
+            {
+              "en": "mystery gift",
+              "ja": "なぞのプレゼント"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "T",
+      "sheet": 6,
+      "owner": {
+        "en": "Auntie Tidy",
+        "ja": "しきりやおばさん"
+      },
+      "remark": {
+        "en": "Everything has its place.",
+        "ja": "どの部屋も、きちんと定位置。"
+      },
+      "dimensions": {
+        "width": 3,
+        "height": 3,
+        "depth": 1.5,
+        "outer_walls": 12
+      },
+      "counts": {
+        "rooms": 5,
+        "floors": 3,
+        "windows": 10,
+        "doors": 1,
+        "doorways": 2,
+        "ladders": 2
+      },
+      "entrance": "T5",
+      "rooms": [
+        {
+          "id": "T1",
+          "name": {
+            "en": "Left things",
+            "ja": "左のもの"
+          },
+          "column": 0,
+          "row": 0,
+          "floor": 3,
+          "entrance": false,
+          "windows": 2,
+          "doorways_to": [
+            "T2"
+          ],
+          "ladders_to": [],
+          "things": [
+            {
+              "en": "left shoes",
+              "ja": "左のくつ"
+            },
+            {
+              "en": "labelled boxes",
+              "ja": "ラベルつきの箱"
+            }
+          ]
+        },
+        {
+          "id": "T2",
+          "name": {
+            "en": "Middle things",
+            "ja": "まんなかのもの"
+          },
+          "column": 1,
+          "row": 0,
+          "floor": 3,
+          "entrance": false,
+          "windows": 1,
+          "doorways_to": [
+            "T1",
+            "T3"
+          ],
+          "ladders_to": [
+            "T4"
+          ],
+          "things": [
+            {
+              "en": "clock",
+              "ja": "時計"
+            },
+            {
+              "en": "desk",
+              "ja": "机"
+            }
+          ]
+        },
+        {
+          "id": "T3",
+          "name": {
+            "en": "Right things",
+            "ja": "右のもの"
+          },
+          "column": 2,
+          "row": 0,
+          "floor": 3,
+          "entrance": false,
+          "windows": 2,
+          "doorways_to": [
+            "T2"
+          ],
+          "ladders_to": [],
+          "things": [
+            {
+              "en": "right shoes",
+              "ja": "右のくつ"
+            },
+            {
+              "en": "folded towels",
+              "ja": "たたんだタオル"
+            }
+          ]
+        },
+        {
+          "id": "T4",
+          "name": {
+            "en": "Sorting room",
+            "ja": "しきり室"
+          },
+          "column": 1,
+          "row": 1,
+          "floor": 2,
+          "entrance": false,
+          "windows": 3,
+          "doorways_to": [],
+          "ladders_to": [
+            "T2",
+            "T5"
+          ],
+          "things": [
+            {
+              "en": "sorting trays",
+              "ja": "仕分けトレイ"
+            },
+            {
+              "en": "broom",
+              "ja": "ほうき"
+            }
+          ]
+        },
+        {
+          "id": "T5",
+          "name": {
+            "en": "Hall",
+            "ja": "玄関"
+          },
+          "column": 1,
+          "row": 2,
+          "floor": 1,
+          "entrance": true,
+          "windows": 2,
+          "doorways_to": [],
+          "ladders_to": [
+            "T4"
+          ],
+          "things": [
+            {
+              "en": "rallying flag",
+              "ja": "旗"
+            },
+            {
+              "en": "row of chairs",
+              "ja": "一列のいす"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "U",
+      "sheet": 7,
+      "owner": {
+        "en": "Auntie Hug",
+        "ja": "ぎゅーおばさん"
+      },
+      "remark": {
+        "en": "Room for exactly one more square.",
+        "ja": "まんなかに、1マスぶんの空き。"
+      },
+      "dimensions": {
+        "width": 3,
+        "height": 2,
+        "depth": 1.5,
+        "outer_walls": 12
+      },
+      "counts": {
+        "rooms": 5,
+        "floors": 2,
+        "windows": 10,
+        "doors": 1,
+        "doorways": 2,
+        "ladders": 2
+      },
+      "entrance": "U4",
+      "rooms": [
+        {
+          "id": "U1",
+          "name": {
+            "en": "Bedroom",
+            "ja": "寝室"
+          },
+          "column": 0,
+          "row": 0,
+          "floor": 2,
+          "entrance": false,
+          "windows": 3,
+          "doorways_to": [],
+          "ladders_to": [
+            "U3"
+          ],
+          "things": [
+            {
+              "en": "big quilt",
+              "ja": "大きなキルト"
+            },
+            {
+              "en": "two pillows",
+              "ja": "2つのまくら"
+            }
+          ]
+        },
+        {
+          "id": "U2",
+          "name": {
+            "en": "Guest room",
+            "ja": "お客さま室"
+          },
+          "column": 2,
+          "row": 0,
+          "floor": 2,
+          "entrance": false,
+          "windows": 3,
+          "doorways_to": [],
+          "ladders_to": [
+            "U5"
+          ],
+          "things": [
+            {
+              "en": "spare bed",
+              "ja": "お客さま用ベッド"
+            },
+            {
+              "en": "flowers",
+              "ja": "花"
+            }
+          ]
+        },
+        {
+          "id": "U3",
+          "name": {
+            "en": "Kitchen",
+            "ja": "台所"
+          },
+          "column": 0,
+          "row": 1,
+          "floor": 1,
+          "entrance": false,
+          "windows": 2,
+          "doorways_to": [
+            "U4"
+          ],
+          "ladders_to": [
+            "U1"
+          ],
+          "things": [
+            {
+              "en": "big teapot",
+              "ja": "大きなティーポット"
+            },
+            {
+              "en": "cookies",
+              "ja": "クッキー"
+            }
+          ]
+        },
+        {
+          "id": "U4",
+          "name": {
+            "en": "Hall",
+            "ja": "玄関"
+          },
+          "column": 1,
+          "row": 1,
+          "floor": 1,
+          "entrance": true,
+          "windows": 0,
+          "doorways_to": [
+            "U3",
+            "U5"
+          ],
+          "ladders_to": [],
+          "things": [
+            {
+              "en": "free hugs sign",
+              "ja": "フリーハグの看板"
+            },
+            {
+              "en": "bench",
+              "ja": "ベンチ"
+            }
+          ]
+        },
+        {
+          "id": "U5",
+          "name": {
+            "en": "Hug room",
+            "ja": "ぎゅー室"
+          },
+          "column": 2,
+          "row": 1,
+          "floor": 1,
+          "entrance": false,
+          "windows": 2,
+          "doorways_to": [
+            "U4"
+          ],
+          "ladders_to": [
+            "U2"
+          ],
+          "things": [
+            {
+              "en": "big armchair",
+              "ja": "大きなひじかけいす"
+            },
+            {
+              "en": "soft blanket",
+              "ja": "ふわふわの毛布"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "V",
+      "sheet": 8,
+      "owner": {
+        "en": "Auntie Corner",
+        "ja": "かどっこおばさん"
+      },
+      "remark": {
+        "en": "One excellent corner.",
+        "ja": "とびきりの角、ひとつあり。"
+      },
+      "dimensions": {
+        "width": 3,
+        "height": 3,
+        "depth": 1.5,
+        "outer_walls": 12
+      },
+      "counts": {
+        "rooms": 5,
+        "floors": 3,
+        "windows": 10,
+        "doors": 1,
+        "doorways": 2,
+        "ladders": 2
+      },
+      "entrance": "V4",
+      "rooms": [
+        {
+          "id": "V1",
+          "name": {
+            "en": "Cape closet",
+            "ja": "マント置き場"
+          },
+          "column": 0,
+          "row": 0,
+          "floor": 3,
+          "entrance": false,
+          "windows": 3,
+          "doorways_to": [],
+          "ladders_to": [
+            "V2"
+          ],
+          "things": [
+            {
+              "en": "red cape",
+              "ja": "赤いマント"
+            },
+            {
+              "en": "hangers",
+              "ja": "ハンガー"
+            }
+          ]
+        },
+        {
+          "id": "V2",
+          "name": {
+            "en": "Bedroom",
+            "ja": "寝室"
+          },
+          "column": 0,
+          "row": 1,
+          "floor": 2,
+          "entrance": false,
+          "windows": 3,
+          "doorways_to": [],
+          "ladders_to": [
+            "V1",
+            "V3"
+          ],
+          "things": [
+            {
+              "en": "bed",
+              "ja": "ベッド"
+            },
+            {
+              "en": "reading lamp",
+              "ja": "読書灯"
+            }
+          ]
+        },
+        {
+          "id": "V3",
+          "name": {
+            "en": "The corner",
+            "ja": "いつもの角"
+          },
+          "column": 0,
+          "row": 2,
+          "floor": 1,
+          "entrance": false,
+          "windows": 2,
+          "doorways_to": [
+            "V4"
+          ],
+          "ladders_to": [
+            "V2"
+          ],
+          "things": [
+            {
+              "en": "corner cushion",
+              "ja": "角のクッション"
+            },
+            {
+              "en": "favourite book",
+              "ja": "お気に入りの本"
+            }
+          ]
+        },
+        {
+          "id": "V4",
+          "name": {
+            "en": "Hall",
+            "ja": "玄関"
+          },
+          "column": 1,
+          "row": 2,
+          "floor": 1,
+          "entrance": true,
+          "windows": 0,
+          "doorways_to": [
+            "V3",
+            "V5"
+          ],
+          "ladders_to": [],
+          "things": [
+            {
+              "en": "corner shelf",
+              "ja": "角の棚"
+            },
+            {
+              "en": "doormat",
+              "ja": "玄関マット"
+            }
+          ]
+        },
+        {
+          "id": "V5",
+          "name": {
+            "en": "Kitchen",
+            "ja": "台所"
+          },
+          "column": 2,
+          "row": 2,
+          "floor": 1,
+          "entrance": false,
+          "windows": 2,
+          "doorways_to": [
+            "V4"
+          ],
+          "ladders_to": [],
+          "things": [
+            {
+              "en": "corner table",
+              "ja": "角のテーブル"
+            },
+            {
+              "en": "kettle",
+              "ja": "やかん"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "W",
+      "sheet": 9,
+      "owner": {
+        "en": "Auntie Step",
+        "ja": "こつこつおばさん"
+      },
+      "remark": {
+        "en": "Best taken one step at a time.",
+        "ja": "一段ずつ、どうぞ。"
+      },
+      "dimensions": {
+        "width": 3,
+        "height": 3,
+        "depth": 1.5,
+        "outer_walls": 12
+      },
+      "counts": {
+        "rooms": 5,
+        "floors": 3,
+        "windows": 10,
+        "doors": 1,
+        "doorways": 2,
+        "ladders": 2
+      },
+      "entrance": "W4",
+      "rooms": [
+        {
+          "id": "W1",
+          "name": {
+            "en": "Flower room",
+            "ja": "花の部屋"
+          },
+          "column": 0,
+          "row": 0,
+          "floor": 3,
+          "entrance": false,
+          "windows": 3,
+          "doorways_to": [],
+          "ladders_to": [
+            "W2"
+          ],
+          "things": [
+            {
+              "en": "bouquet",
+              "ja": "花束"
+            },
+            {
+              "en": "watering can",
+              "ja": "じょうろ"
+            }
+          ]
+        },
+        {
+          "id": "W2",
+          "name": {
+            "en": "Bedroom",
+            "ja": "寝室"
+          },
+          "column": 0,
+          "row": 1,
+          "floor": 2,
+          "entrance": false,
+          "windows": 2,
+          "doorways_to": [
+            "W3"
+          ],
+          "ladders_to": [
+            "W1"
+          ],
+          "things": [
+            {
+              "en": "low bed",
+              "ja": "低いベッド"
+            },
+            {
+              "en": "slippers",
+              "ja": "スリッパ"
+            }
+          ]
+        },
+        {
+          "id": "W3",
+          "name": {
+            "en": "Landing",
+            "ja": "おどり場"
+          },
+          "column": 1,
+          "row": 1,
+          "floor": 2,
+          "entrance": false,
+          "windows": 2,
+          "doorways_to": [
+            "W2"
+          ],
+          "ladders_to": [
+            "W4"
+          ],
+          "things": [
+            {
+              "en": "three steps",
+              "ja": "3段の階段"
+            },
+            {
+              "en": "window seat",
+              "ja": "窓辺のいす"
+            }
+          ]
+        },
+        {
+          "id": "W4",
+          "name": {
+            "en": "Hall",
+            "ja": "玄関"
+          },
+          "column": 1,
+          "row": 2,
+          "floor": 1,
+          "entrance": true,
+          "windows": 1,
+          "doorways_to": [
+            "W5"
+          ],
+          "ladders_to": [
+            "W3"
+          ],
+          "things": [
+            {
+              "en": "walking shoes",
+              "ja": "歩きやすいくつ"
+            },
+            {
+              "en": "umbrella",
+              "ja": "かさ"
+            }
+          ]
+        },
+        {
+          "id": "W5",
+          "name": {
+            "en": "Kitchen",
+            "ja": "台所"
+          },
+          "column": 2,
+          "row": 2,
+          "floor": 1,
+          "entrance": false,
+          "windows": 2,
+          "doorways_to": [
+            "W4"
+          ],
+          "ladders_to": [],
+          "things": [
+            {
+              "en": "stool",
+              "ja": "スツール"
+            },
+            {
+              "en": "recipe book",
+              "ja": "レシピ帳"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "X",
+      "sheet": 10,
+      "owner": {
+        "en": "Uncle Center",
+        "ja": "まんなかおじさん"
+      },
+      "remark": {
+        "en": "The same view from every arm.",
+        "ja": "どっちを向いても、同じながめ。"
+      },
+      "dimensions": {
+        "width": 3,
+        "height": 3,
+        "depth": 1.5,
+        "outer_walls": 12
+      },
+      "counts": {
+        "rooms": 5,
+        "floors": 3,
+        "windows": 10,
+        "doors": 1,
+        "doorways": 2,
+        "ladders": 2
+      },
+      "entrance": "X5",
+      "rooms": [
+        {
+          "id": "X1",
+          "name": {
+            "en": "Attic",
+            "ja": "屋根裏"
+          },
+          "column": 1,
+          "row": 0,
+          "floor": 3,
+          "entrance": false,
+          "windows": 3,
+          "doorways_to": [],
+          "ladders_to": [
+            "X3"
+          ],
+          "things": [
+            {
+              "en": "photo album",
+              "ja": "アルバム"
+            },
+            {
+              "en": "old trunk",
+              "ja": "古いトランク"
+            }
+          ]
+        },
+        {
+          "id": "X2",
+          "name": {
+            "en": "Tea room",
+            "ja": "お茶の間"
+          },
+          "column": 0,
+          "row": 1,
+          "floor": 2,
+          "entrance": false,
+          "windows": 2,
+          "doorways_to": [
+            "X3"
+          ],
+          "ladders_to": [],
+          "things": [
+            {
+              "en": "favourite mug",
+              "ja": "お気に入りのマグ"
+            },
+            {
+              "en": "teapot",
+              "ja": "ティーポット"
+            }
+          ]
+        },
+        {
+          "id": "X3",
+          "name": {
+            "en": "The middle",
+            "ja": "まんなか"
+          },
+          "column": 1,
+          "row": 1,
+          "floor": 2,
+          "entrance": false,
+          "windows": 1,
+          "doorways_to": [
+            "X2",
+            "X4"
+          ],
+          "ladders_to": [
+            "X1",
+            "X5"
+          ],
+          "things": [
+            {
+              "en": "round table",
+              "ja": "丸いテーブル"
+            },
+            {
+              "en": "round rug",
+              "ja": "丸いラグ"
+            }
+          ]
+        },
+        {
+          "id": "X4",
+          "name": {
+            "en": "Mirror room",
+            "ja": "鏡の部屋"
+          },
+          "column": 2,
+          "row": 1,
+          "floor": 2,
+          "entrance": false,
+          "windows": 2,
+          "doorways_to": [
+            "X3"
+          ],
+          "ladders_to": [],
+          "things": [
+            {
+              "en": "tall mirror",
+              "ja": "大きな鏡"
+            },
+            {
+              "en": "stool",
+              "ja": "スツール"
+            }
+          ]
+        },
+        {
+          "id": "X5",
+          "name": {
+            "en": "Hall",
+            "ja": "玄関"
+          },
+          "column": 1,
+          "row": 2,
+          "floor": 1,
+          "entrance": true,
+          "windows": 2,
+          "doorways_to": [],
+          "ladders_to": [
+            "X3"
+          ],
+          "things": [
+            {
+              "en": "compass",
+              "ja": "方位磁針"
+            },
+            {
+              "en": "coat stand",
+              "ja": "コート掛け"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Y",
+      "sheet": 11,
+      "owner": {
+        "en": "Little Detour",
+        "ja": "はみだしくん"
+      },
+      "remark": {
+        "en": "Comes with a scenic route.",
+        "ja": "寄り道つき。"
+      },
+      "dimensions": {
+        "width": 2,
+        "height": 4,
+        "depth": 1.5,
+        "outer_walls": 12
+      },
+      "counts": {
+        "rooms": 5,
+        "floors": 4,
+        "windows": 12,
+        "doors": 1,
+        "doorways": 1,
+        "ladders": 3
+      },
+      "entrance": "Y5",
+      "rooms": [
+        {
+          "id": "Y1",
+          "name": {
+            "en": "Balloon room",
+            "ja": "風船の部屋"
+          },
+          "column": 1,
+          "row": 0,
+          "floor": 4,
+          "entrance": false,
+          "windows": 3,
+          "doorways_to": [],
+          "ladders_to": [
+            "Y3"
+          ],
+          "things": [
+            {
+              "en": "balloons",
+              "ja": "風船"
+            },
+            {
+              "en": "ribbon",
+              "ja": "リボン"
+            }
+          ]
+        },
+        {
+          "id": "Y2",
+          "name": {
+            "en": "Detour",
+            "ja": "寄り道"
+          },
+          "column": 0,
+          "row": 1,
+          "floor": 3,
+          "entrance": false,
+          "windows": 2,
+          "doorways_to": [
+            "Y3"
+          ],
+          "ladders_to": [],
+          "things": [
+            {
+              "en": "comfy bench",
+              "ja": "ひと休みベンチ"
+            },
+            {
+              "en": "question mark",
+              "ja": "はてなマーク"
+            }
+          ]
+        },
+        {
+          "id": "Y3",
+          "name": {
+            "en": "Bedroom",
+            "ja": "寝室"
+          },
+          "column": 1,
+          "row": 1,
+          "floor": 3,
+          "entrance": false,
+          "windows": 2,
+          "doorways_to": [
+            "Y2"
+          ],
+          "ladders_to": [
+            "Y1",
+            "Y4"
+          ],
+          "things": [
+            {
+              "en": "bed",
+              "ja": "ベッド"
+            },
+            {
+              "en": "postcards",
+              "ja": "絵はがき"
+            }
+          ]
+        },
+        {
+          "id": "Y4",
+          "name": {
+            "en": "Kitchen",
+            "ja": "台所"
+          },
+          "column": 1,
+          "row": 2,
+          "floor": 2,
+          "entrance": false,
+          "windows": 3,
+          "doorways_to": [],
+          "ladders_to": [
+            "Y3",
+            "Y5"
+          ],
+          "things": [
+            {
+              "en": "picnic basket",
+              "ja": "ピクニックかご"
+            },
+            {
+              "en": "snacks",
+              "ja": "おやつ"
+            }
+          ]
+        },
+        {
+          "id": "Y5",
+          "name": {
+            "en": "Hall",
+            "ja": "玄関"
+          },
+          "column": 1,
+          "row": 3,
+          "floor": 1,
+          "entrance": true,
+          "windows": 2,
+          "doorways_to": [],
+          "ladders_to": [
+            "Y4"
+          ],
+          "things": [
+            {
+              "en": "walking stick",
+              "ja": "つえ"
+            },
+            {
+              "en": "scenic route map",
+              "ja": "寄り道マップ"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Z",
+      "sheet": 12,
+      "owner": {
+        "en": "Auntie Link",
+        "ja": "つなぎおばさん"
+      },
+      "remark": {
+        "en": "Joins this side to that one.",
+        "ja": "こっちとあっちを、つなぐ家。"
+      },
+      "dimensions": {
+        "width": 3,
+        "height": 3,
+        "depth": 1.5,
+        "outer_walls": 12
+      },
+      "counts": {
+        "rooms": 5,
+        "floors": 3,
+        "windows": 10,
+        "doors": 1,
+        "doorways": 2,
+        "ladders": 2
+      },
+      "entrance": "Z4",
+      "rooms": [
+        {
+          "id": "Z1",
+          "name": {
+            "en": "Bedroom",
+            "ja": "寝室"
+          },
+          "column": 0,
+          "row": 0,
+          "floor": 3,
+          "entrance": false,
+          "windows": 2,
+          "doorways_to": [
+            "Z2"
+          ],
+          "ladders_to": [],
+          "things": [
+            {
+              "en": "sleepy pillow",
+              "ja": "ねむたいまくら"
+            },
+            {
+              "en": "night light",
+              "ja": "ナイトライト"
+            }
+          ]
+        },
+        {
+          "id": "Z2",
+          "name": {
+            "en": "Yarn room",
+            "ja": "毛糸の部屋"
+          },
+          "column": 1,
+          "row": 0,
+          "floor": 3,
+          "entrance": false,
+          "windows": 2,
+          "doorways_to": [
+            "Z1"
+          ],
+          "ladders_to": [
+            "Z3"
+          ],
+          "things": [
+            {
+              "en": "yarn",
+              "ja": "毛糸"
+            },
+            {
+              "en": "knitting needles",
+              "ja": "編み針"
+            }
+          ]
+        },
+        {
+          "id": "Z3",
+          "name": {
+            "en": "Stairs",
+            "ja": "階段"
+          },
+          "column": 1,
+          "row": 1,
+          "floor": 2,
+          "entrance": false,
+          "windows": 3,
+          "doorways_to": [],
+          "ladders_to": [
+            "Z2",
+            "Z4"
+          ],
+          "things": [
+            {
+              "en": "rope handrail",
+              "ja": "ロープの手すり"
+            },
+            {
+              "en": "string of flags",
+              "ja": "つなぎ旗"
+            }
+          ]
+        },
+        {
+          "id": "Z4",
+          "name": {
+            "en": "Hall",
+            "ja": "玄関"
+          },
+          "column": 1,
+          "row": 2,
+          "floor": 1,
+          "entrance": true,
+          "windows": 1,
+          "doorways_to": [
+            "Z5"
+          ],
+          "ladders_to": [
+            "Z3"
+          ],
+          "things": [
+            {
+              "en": "telephone",
+              "ja": "電話"
+            },
+            {
+              "en": "doormat",
+              "ja": "玄関マット"
+            }
+          ]
+        },
+        {
+          "id": "Z5",
+          "name": {
+            "en": "Kitchen",
+            "ja": "台所"
+          },
+          "column": 2,
+          "row": 2,
+          "floor": 1,
+          "entrance": false,
+          "windows": 2,
+          "doorways_to": [
+            "Z4"
+          ],
+          "ladders_to": [],
+          "things": [
+            {
+              "en": "table for two",
+              "ja": "ふたり用テーブル"
+            },
+            {
+              "en": "paper chain",
+              "ja": "紙の輪かざり"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
