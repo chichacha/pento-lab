@@ -22,10 +22,10 @@
   <meta name="twitter:image" content="https://shonan-mlab.com/prom/images/og-puzzle.jpg">
   <meta name="twitter:image:alt" content="Colourful pentomino characters in a rectangular puzzle board, with the pink X-shaped character in front.">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700;900&display=swap">
-  <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="props.css">
-  <link rel="stylesheet" href="i18n.css">
-  <script src="i18n.js"></script>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/props.css">
+  <link rel="stylesheet" href="css/i18n.css">
+  <script src="js/i18n.js"></script>
   <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
 </head>
 <body>
@@ -101,7 +101,7 @@
   </main>
   <script>Pento.init();</script>
   <script type="module">
-    import('./discovery.js').catch(error => {
+    import('./js/discovery.js').catch(error => {
       console.error(error);
       let status = document.getElementById('shape-status');
       if (!status) {
