@@ -113,7 +113,7 @@
 .town-card:nth-child(3) { --placeholder:#e5e1ef; }
 .town-card:nth-child(4) { --placeholder:#e1eae0; }
 .town-image-error { padding:2rem 1rem; color:var(--muted); text-align:center; }
-.town-episode-grid { display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:clamp(.65rem,1.6vw,1rem); }
+.town-episode-grid { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:clamp(.65rem,1.6vw,1rem); }
 .town-episode-card { min-width:0; margin:0; }
 .town-episode-cover { aspect-ratio:9/16; border-radius:13px; overflow:hidden; border:1px solid #b7c7ba; background:var(--episode-color,#e0ebdb); display:grid; place-items:center; }
 .town-episode-card:nth-child(7n+2) { --episode-color:#f1dce7; }
@@ -130,6 +130,7 @@
 .town-episode-play .town-play-icon { width:44px; }
 .town-episode-play .town-play-icon::before { border-top-width:8px; border-bottom-width:8px; border-left-width:12px; margin-left:3px; }
 .town-episode-card figcaption { padding:.55rem .1rem 0; }
+.town-episode-meta { font-size:.72rem; line-height:1.4; color:var(--muted); font-weight:700; margin-bottom:.2rem; font-variant-numeric:tabular-nums; }
 .town-episode-card h3 { font-size:.97rem; line-height:1.4; margin:0; font-weight:900; overflow-wrap:anywhere; }
 .town-episode-card p { font-size:.8rem; color:var(--muted); margin:.2rem 0 0; }
 .town-dialog {
