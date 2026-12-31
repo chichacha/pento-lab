@@ -1,0 +1,247 @@
+{
+  "series": "Pento Town",
+  "studio": "Pento Lab",
+  "tagline": "Five squares. Endless possibilities.",
+  "episodes": [
+    {
+      "id": "ep01",
+      "episode": 1,
+      "slug": "the-missing-bridge",
+      "title": {
+        "en": "The Missing Bridge",
+        "ja": "橋がない！"
+      },
+      "description": {
+        "en": "A little red car is stranded at a canal. I becomes a bridge and helps it cross.",
+        "ja": "橋のない運河で立ち往生する赤い車。Iが自分の体を橋にして、向こう岸へ渡るのを助けます。"
+      },
+      "duration_seconds": 18,
+      "source_filename": "PentoTown-EP01-The-Missing-Bridge-FINAL-v2.mp4",
+      "video_url": "https://www.youtube.com/shorts/wGp63HLEHyA",
+      "youtube": {
+        "title": "Pento Town | EP01 – The Missing Bridge 🌉 #pentomino",
+        "description": "A little red car. A missing bridge. An unexpectedly clever solution!\n\nMeet I, one of the twelve pentomino characters living in Pento Town, where a little geometry and imagination can solve everyday problems.\n\nA delightful, dialogue-free 3D animated short from the world of Pento Lab.\n\nFive squares. Endless possibilities.\n\n#PentoTown #PentoLab #Pentomino #3DAnimation"
+      }
+    },
+    {
+      "id": "ep02",
+      "episode": 2,
+      "slug": "the-perfect-line",
+      "title": {
+        "en": "The Perfect Line",
+        "ja": "完璧な整列"
+      },
+      "description": {
+        "en": "Four friends become so absorbed in fitting together perfectly that they miss their bus.",
+        "ja": "バス停で整列する4人。パズルのようにぴったりはまることに夢中になり、バスに乗り遅れてしまいます。"
+      },
+      "duration_seconds": 20,
+      "source_filename": "PentoTown-EP02-The-Perfect-Line-FINAL.mp4",
+      "video_url": "https://www.youtube.com/shorts/ZAd3Q0_GnOo",
+      "youtube": {
+        "title": "Pento Town | EP02 – The Perfect Line 🚌 #pentomino",
+        "description": "Four pentomino friends. One bus stop. An obsession with fitting together perfectly.\n\nWhen lining up turns into a geometric puzzle, catching the bus becomes surprisingly difficult!\n\nA playful, dialogue-free 3D animated short from the world of Pento Lab, where even everyday situations can turn into mathematical adventures.\n\nFive squares. Endless possibilities.\n\n#PentoTown #PentoLab #Pentomino #3DAnimation"
+      }
+    },
+    {
+      "id": "ep03",
+      "episode": 3,
+      "slug": "the-lost-balloon",
+      "title": {
+        "en": "The Lost Balloon",
+        "ja": "迷子の風船"
+      },
+      "description": {
+        "en": "When Y's balloon gets stuck in a tree, L offers a little lift to help retrieve it.",
+        "ja": "Yの風船が木の枝に引っかかってしまいます。Lが踏み台になり、二人で風船を取り戻します。"
+      },
+      "duration_seconds": 19,
+      "source_filename": "PentoTown-EP03-The-Lost-Balloon-FINAL.mp4",
+      "video_url": "https://www.youtube.com/shorts/f4vXVMdEIUk",
+      "youtube": {
+        "title": "Pento Town | EP03 – The Lost Balloon 🎈 #pentomino",
+        "description": "A runaway balloon. A tree that's just a little too tall. A friend with the perfect shape to help.\n\nWhen Y's balloon gets stuck in a tree, L comes to the rescue. Sometimes, all it takes is a little teamwork and creative geometry.\n\nA heartwarming, dialogue-free 3D animated short from the world of Pento Lab.\n\nFive squares. Endless possibilities.\n\n#PentoTown #PentoLab #Pentomino #3DAnimation"
+      }
+    },
+    {
+      "id": "ep04",
+      "episode": 4,
+      "slug": "the-amazing-makeover",
+      "title": {
+        "en": "The Amazing Makeover",
+        "ja": "華麗なるイメチェン"
+      },
+      "description": {
+        "en": "X attempts a spectacular makeover, but rotational symmetry makes every spin look the same.",
+        "ja": "イメチェンコンテストに出場したX。何度回転しても同じ形に見えるため、ちょっと意外な方法で審査員を驚かせます。"
+      },
+      "duration_seconds": 28,
+      "source_filename": "PentoTown-EP04-The-Amazing-Makeover-FINAL.mp4",
+      "video_url": "https://www.youtube.com/shorts/bkBam1XHsLQ",
+      "youtube": {
+        "title": "Pento Town | EP04 – The Amazing Makeover 🥸 #pentomino",
+        "description": "One contestant. Three judges. A rather inconvenient case of rotational symmetry.\n\nX enters a makeover contest, ready to dazzle the judges with a spectacular transformation. But when every rotation looks exactly the same, it's time to get a little more creative!\n\nA playful, dialogue-free 3D animated short exploring rotational symmetry with a twist of humour.\n\nFive squares. Endless possibilities.\n\n#PentoTown #PentoLab #Pentomino #RotationalSymmetry #MathArt #3DAnimation"
+      }
+    },
+    {
+      "id": "ep05",
+      "episode": 5,
+      "slug": "free-hugs",
+      "title": {
+        "en": "Free Hugs",
+        "ja": "フリーハグ"
+      },
+      "description": {
+        "en": "U offers free hugs to everyone, although some friends need to turn around to find the perfect fit.",
+        "ja": "みんなにハグをプレゼントするU。すんなりはまる仲間もいれば、向きを変えてぴったりフィットする仲間もいます。"
+      },
+      "duration_seconds": 27,
+      "source_filename": "PentoTown-EP05-Free-Hugs-FINAL.mp4",
+      "video_url": "https://www.youtube.com/shorts/3EwAX5yFiH8",
+      "youtube": {
+        "title": "Pento Town | EP05 – Free Hugs 💙 #pentomino",
+        "description": "Open arms. Happy hearts. A few geometric complications.\n\nU is giving out free hugs, and everyone in Pento Town wants one! Some fit perfectly, while others need a little change of perspective.\n\nBecause sometimes, finding the perfect fit is just a matter of turning things around.\n\nA heartwarming, dialogue-free 3D animated short celebrating geometry, friendship and connection.\n\nFive squares. Endless possibilities.\n\n#PentoTown #PentoLab #Pentomino #FreeHugs #MathArt #3DAnimation"
+      }
+    },
+    {
+      "id": "ep06",
+      "episode": 6,
+      "slug": "no-corners",
+      "title": {
+        "en": "No Corners",
+        "ja": "角がない！"
+      },
+      "description": {
+        "en": "V searches for a comfortable spot in a round café and discovers an unexpected little corner.",
+        "ja": "丸い家具ばかりのカフェにやってきたV。自分の形にぴったり合う、意外な居場所を見つけます。"
+      },
+      "duration_seconds": 28,
+      "source_filename": "PentoTown-EP06-No-Corners-FINAL.mp4",
+      "video_url": "https://www.youtube.com/shorts/J-xkRci5xoU",
+      "youtube": {
+        "title": "Pento Town | EP06 – No Corners ☕ #pentomino",
+        "description": "One angular customer. A beautifully round café. Not a single corner in sight.\n\nV visits Circle Coffee, only to discover that finding a comfortable spot is harder than expected. But perhaps the perfect corner is hiding somewhere unexpected…\n\nA playful, dialogue-free 3D animated short about geometry, individuality and finding where you belong.\n\nFive squares. Endless possibilities.\n\n#PentoTown #PentoLab #Pentomino #Geometry #MathArt #3DAnimation"
+      }
+    },
+    {
+      "id": "ep07",
+      "episode": 7,
+      "slug": "one-step-at-a-time",
+      "title": {
+        "en": "One Step at a Time",
+        "ja": "一歩ずつ"
+      },
+      "description": {
+        "en": "W patiently lays tiles, one at a time, creating a new path that connects two roads.",
+        "ja": "Wが一枚ずつ丁寧にタイルを敷き、2本の道路をつなぐ近道を作ります。"
+      },
+      "duration_seconds": 35,
+      "source_filename": "PentoTown-EP07-One-Step-at-a-Time-FINAL.mp4",
+      "video_url": "https://www.youtube.com/shorts/fsRjXhgbhEo",
+      "youtube": {
+        "title": "Pento Town | EP07 – One Step at a Time 🧱 #pentomino",
+        "description": "One tile at a time. One quiet ambition. A little path that makes a big difference.\n\nWhile others wonder what W is doing, W patiently continues building something that will bring the neighbourhood a little closer together.\n\nA heartwarming, dialogue-free 3D animated short about perseverance, quiet creativity and making a difference in your own unique way.\n\nGreat things begin with small steps.\n\nFive squares. Endless possibilities.\n\n#PentoTown #PentoLab #Pentomino #3DAnimation"
+      }
+    },
+    {
+      "id": "ep08",
+      "episode": 8,
+      "slug": "which-way-today",
+      "title": {
+        "en": "Which Way Today",
+        "ja": "今日はどっち向き？"
+      },
+      "description": {
+        "en": "F tries different orientations and accessories before heading out in a familiar favourite style.",
+        "ja": "鏡の前で向きを変えながら、さまざまな小物を試すF。最後はいつものお気に入りのスタイルで出かけます。"
+      },
+      "duration_seconds": 20,
+      "source_filename": "PentoTown-EP08-Which-Way-Today-FINAL.mp4",
+      "video_url": "https://www.youtube.com/shorts/KjKuOdWJx9Q",
+      "youtube": {
+        "title": "Pento Town | EP08 – Which Way Today 🪞 #pentomino",
+        "description": "One mirror. So many looks. One very big decision.\n\nF is getting ready to go out, trying on hats, accessories and even different orientations. With a little rotation and reflection, the possibilities seem endless!\n\nA playful, dialogue-free 3D animated short about geometry, fashion and finding your own style.\n\nFive squares. Endless possibilities.\n\n#PentoTown #PentoLab #Pentomino #Rotation #Reflection #MathArt #3DAnimation"
+      }
+    },
+    {
+      "id": "ep09",
+      "episode": 9,
+      "slug": "just-one-square",
+      "title": {
+        "en": "Just One Square",
+        "ja": "あと1マス！"
+      },
+      "description": {
+        "en": "Six friends try to take a group photo, but getting everyone into the picture takes a little more than moving one square.",
+        "ja": "6人で集合写真を撮ることに。全員の顔が写るように、あと1マスずれてみますが、なかなかうまくいきません。"
+      },
+      "duration_seconds": 24,
+      "source_filename": "PentoTown-EP09-Just-One-Square-FINAL.mp4",
+      "video_url": "https://www.youtube.com/shorts/0RhJfqKpTP0",
+      "youtube": {
+        "title": "Pento Town | EP09 – Just One Square 📸 #pentomino",
+        "description": "Six friends. One camera. One mysteriously missing face.\n\nWhen T tries to arrange the perfect group photo, a tiny positioning problem turns into a geometric comedy. Can everyone find their place before the shutter clicks?\n\nA playful, dialogue-free 3D animated short about spatial reasoning, friendship and making room for everyone.\n\nFive squares. Endless possibilities.\n\n#PentoTown #PentoLab #Pentomino #3DAnimation"
+      }
+    },
+    {
+      "id": "ep10",
+      "episode": 10,
+      "slug": "pack-it-tight",
+      "title": {
+        "en": "Pack It Tight",
+        "ja": "ぴったり荷造り"
+      },
+      "description": {
+        "en": "P packs a picnic trunk so efficiently that it becomes too heavy to move, then finds a much simpler way to enjoy the picnic.",
+        "ja": "ピクニックの荷物を隙間なく詰め込んだP。でも、トランクが重すぎて運べません。そこで、もっと身軽に楽しむ方法を見つけます。"
+      },
+      "duration_seconds": 20,
+      "source_filename": "PentoTown-EP10-Pack-It-Tight-FINAL.mp4",
+      "video_url": "https://www.youtube.com/shorts/2uc6qx3OAMw",
+      "youtube": {
+        "title": "Pento Town | EP10 – Pack It Tight 🧺 #pentomino",
+        "description": "A big trunk. A brilliant packing job. One small problem.\n\nP is a master at fitting things together, but packing everything perfectly doesn't necessarily make it easier to carry! Perhaps a great picnic needs a little less.\n\nA playful, dialogue-free 3D animated short about spatial efficiency, practical thinking and enjoying time with friends.\n\nFive squares. Endless possibilities.\n\n#PentoTown #PentoLab #Pentomino #3DAnimation"
+      }
+    },
+    {
+      "id": "ep11",
+      "episode": 11,
+      "slug": "a-little-detour",
+      "title": {
+        "en": "A Little Detour",
+        "ja": "ちょっとした寄り道"
+      },
+      "description": {
+        "en": "Y takes a different path at a fork in the road, discovers a delicious surprise and brings the other friends along.",
+        "ja": "Y字路で仲間とは違う道を選んだY。おいしいごちそうが並ぶ広場を見つけ、仲間たちも誘いに戻ります。"
+      },
+      "duration_seconds": 25,
+      "source_filename": "PentoTown-EP11-A-Little-Detour-FINAL.mp4",
+      "video_url": "https://www.youtube.com/shorts/PPtay7opPXM",
+      "youtube": {
+        "title": "Pento Town | EP11 – A Little Detour 🛤️ #pentomino",
+        "description": "Five friends. A fork in the road. A very tempting detour.\n\nWhile everyone else follows the same route, Y's curiosity leads somewhere unexpected. Sometimes, the best discoveries happen when you take a different path!\n\nA heartwarming, dialogue-free 3D animated short celebrating curiosity, friendship and the joy of exploring.\n\nFive squares. Endless possibilities.\n\n#PentoTown #PentoLab #Pentomino #3DAnimation"
+      }
+    },
+    {
+      "id": "ep12",
+      "episode": 12,
+      "slug": "better-together",
+      "title": {
+        "en": "Better Together",
+        "ja": "みんなで囲もう"
+      },
+      "description": {
+        "en": "Z brings five separate square tables together into one large table so everyone can share a meal.",
+        "ja": "離れていた5つの正方形のテーブルを、Zのアイデアでひとつにつなげ、みんなで食事を楽しみます。"
+      },
+      "duration_seconds": 29,
+      "source_filename": "PentoTown-EP12-Better-Together-FINAL.mp4",
+      "video_url": "https://www.youtube.com/shorts/HS3Jc4VrBEc",
+      "youtube": {
+        "title": "Pento Town | EP12 – Better Together 🍽️ #pentomino",
+        "description": "Five little tables. One big idea. A place for everyone.\n\nWith a little help from Z, five separate tables slide together to create something special. Look closely from above — you might recognise the shape!\n\nA heartwarming, dialogue-free 3D animated short celebrating geometric creativity, sharing and togetherness.\n\nFive squares. Endless possibilities.\n\n#PentoTown #PentoLab #Pentomino #3DAnimation"
+      }
+    }
+  ]
+}

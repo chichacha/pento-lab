@@ -1,4 +1,4 @@
-// Pento Town: a data-driven film, image gallery and seven Short episodes.
+// Pento Town: a data-driven film, image gallery and Short episodes.
 const $ = selector => document.querySelector(selector);
 const gallery = $('#town-gallery');
 const overview = $('#town-overview');
@@ -292,7 +292,15 @@ function renderEpisode(entry) {
   localize(note, available
     ? (entry.description || pair('YouTube Short', 'YouTube ショート'))
     : pair('Coming soon', '準備中'));
-  caption.append(title, note);
+  const meta = element('div', 'town-episode-meta');
+  const number = 'EP' + String(entry.number).padStart(2, '0');
+  const duration = entry.durationSeconds;
+  if (Number.isFinite(duration) && duration > 0) {
+    Pento.set(meta, number + ' · ' + duration + 's', number + ' · ' + duration + '秒');
+  } else {
+    meta.textContent = number;
+  }
+  caption.append(meta, title, note);
   card.append(cover, caption);
   return card;
 }

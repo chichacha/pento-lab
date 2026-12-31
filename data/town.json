@@ -228,7 +228,8 @@
       "description": {
         "en": "A little red car is stranded at a canal. I becomes a bridge and helps it cross.",
         "ja": "橋のない運河で立ち往生する赤い車。Iが自分の体を橋にして、向こう岸へ渡るのを助けます。"
-      }
+      },
+      "durationSeconds": 18
     },
     {
       "id": "episode-02",
@@ -242,7 +243,8 @@
       "description": {
         "en": "Four friends become so absorbed in fitting together perfectly that they miss their bus.",
         "ja": "バス停で整列する4人。パズルのようにぴったりはまることに夢中になり、バスに乗り遅れてしまいます。"
-      }
+      },
+      "durationSeconds": 20
     },
     {
       "id": "episode-03",
@@ -256,7 +258,8 @@
       "description": {
         "en": "When Y's balloon gets stuck in a tree, L offers a little lift to help retrieve it.",
         "ja": "Yの風船が木の枝に引っかかってしまいます。Lが踏み台になり、二人で風船を取り戻します。"
-      }
+      },
+      "durationSeconds": 19
     },
     {
       "id": "episode-04",
@@ -270,7 +273,8 @@
       "description": {
         "en": "X attempts a spectacular makeover, but rotational symmetry makes every spin look the same.",
         "ja": "イメチェンコンテストに出場したX。何度回転しても同じ形に見えるため、ちょっと意外な方法で審査員を驚かせます。"
-      }
+      },
+      "durationSeconds": 28
     },
     {
       "id": "episode-05",
@@ -284,7 +288,8 @@
       "description": {
         "en": "U offers free hugs to everyone, although some friends need to turn around to find the perfect fit.",
         "ja": "みんなにハグをプレゼントするU。すんなりはまる仲間もいれば、向きを変えてぴったりフィットする仲間もいます。"
-      }
+      },
+      "durationSeconds": 27
     },
     {
       "id": "episode-06",
@@ -298,7 +303,8 @@
       "description": {
         "en": "V searches for a comfortable spot in a round café and discovers an unexpected little corner.",
         "ja": "丸い家具ばかりのカフェにやってきたV。自分の形にぴったり合う、意外な居場所を見つけます。"
-      }
+      },
+      "durationSeconds": 28
     },
     {
       "id": "episode-07",
@@ -312,7 +318,83 @@
       "description": {
         "en": "W patiently lays tiles, one at a time, creating a new path that connects two roads.",
         "ja": "Wが一枚ずつ丁寧にタイルを敷き、2本の道路をつなぐ近道を作ります。"
-      }
+      },
+      "durationSeconds": 35
+    },
+    {
+      "id": "episode-08",
+      "number": 8,
+      "title": {
+        "en": "Which Way Today",
+        "ja": "今日はどっち向き？"
+      },
+      "youtubeId": "KjKuOdWJx9Q",
+      "thumbnail": null,
+      "description": {
+        "en": "F tries different orientations and accessories before heading out in a familiar favourite style.",
+        "ja": "鏡の前で向きを変えながら、さまざまな小物を試すF。最後はいつものお気に入りのスタイルで出かけます。"
+      },
+      "durationSeconds": 20
+    },
+    {
+      "id": "episode-09",
+      "number": 9,
+      "title": {
+        "en": "Just One Square",
+        "ja": "あと1マス！"
+      },
+      "youtubeId": "0RhJfqKpTP0",
+      "thumbnail": null,
+      "description": {
+        "en": "Six friends try to take a group photo, but getting everyone into the picture takes a little more than moving one square.",
+        "ja": "6人で集合写真を撮ることに。全員の顔が写るように、あと1マスずれてみますが、なかなかうまくいきません。"
+      },
+      "durationSeconds": 24
+    },
+    {
+      "id": "episode-10",
+      "number": 10,
+      "title": {
+        "en": "Pack It Tight",
+        "ja": "ぴったり荷造り"
+      },
+      "youtubeId": "2uc6qx3OAMw",
+      "thumbnail": null,
+      "description": {
+        "en": "P packs a picnic trunk so efficiently that it becomes too heavy to move, then finds a much simpler way to enjoy the picnic.",
+        "ja": "ピクニックの荷物を隙間なく詰め込んだP。でも、トランクが重すぎて運べません。そこで、もっと身軽に楽しむ方法を見つけます。"
+      },
+      "durationSeconds": 20
+    },
+    {
+      "id": "episode-11",
+      "number": 11,
+      "title": {
+        "en": "A Little Detour",
+        "ja": "ちょっとした寄り道"
+      },
+      "youtubeId": "PPtay7opPXM",
+      "thumbnail": null,
+      "description": {
+        "en": "Y takes a different path at a fork in the road, discovers a delicious surprise and brings the other friends along.",
+        "ja": "Y字路で仲間とは違う道を選んだY。おいしいごちそうが並ぶ広場を見つけ、仲間たちも誘いに戻ります。"
+      },
+      "durationSeconds": 25
+    },
+    {
+      "id": "episode-12",
+      "number": 12,
+      "title": {
+        "en": "Better Together",
+        "ja": "みんなで囲もう"
+      },
+      "youtubeId": "HS3Jc4VrBEc",
+      "thumbnail": null,
+      "description": {
+        "en": "Z brings five separate square tables together into one large table so everyone can share a meal.",
+        "ja": "離れていた5つの正方形のテーブルを、Zのアイデアでひとつにつなげ、みんなで食事を楽しみます。"
+      },
+      "durationSeconds": 29
     }
   ]
 }
