@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pento Castles | Pento Lab</title>
+  <meta name="description" content="Twelve clay castles built from pentominoes. Guess the pieces, find the friends from Oz, then try the puzzle yourself.">
+  <!-- LINE・Facebook のリンクの絵 / Social sharing preview -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Pento Lab">
+  <meta property="og:url" content="https://shonan-mlab.com/prom/castles.html">
+  <meta property="og:title" content="Pento Castles — ペントのお城">
+  <meta property="og:description" content="ペントミノでできた12のねんどのお城。ピースは何個？ / Twelve clay castles built from pentominoes. How many pieces can you count?">
+  <meta property="og:image" content="https://shonan-mlab.com/prom/images/og-castles.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Four clay castle covers: Who’s up there? Find the P’s. Where’s Dorothy? How many crows?">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap">
+  <link rel="stylesheet" href="css/i18n.css">
+  <link rel="stylesheet" href="css/castles.css">
+  <script src="js/i18n.js"></script>
+</head>
+<body>
+<header><a href="index.html">← Pento Lab</a><nav><div data-language-switch></div></nav></header>
+
+<main>
+<section class="band hero"><div class="in">
+  <div>
+    <h1 data-en="How many pieces built this castle?" data-ja="このお城、ピースは何個？">How many pieces built this castle?</h1>
+    <div id="ask">
+      <p data-en="Some are hidden inside. Take a guess, then see every piece." data-ja="見えないところにも隠れています。まずは予想してみてね。">Some are hidden inside. Take a guess, then see every piece.</p>
+      <div class="picks"><button type="button" id="g80">80</button><button type="button" id="g140">140</button><button type="button" id="g200">200</button></div>
+    </div>
+    <div id="answer" hidden aria-live="polite">
+      <b>140</b>
+      <p id="verdict"></p>
+      <a class="btn" href="#castles" data-en="Try the other castles" data-ja="ほかのお城も見る">Try the other castles</a>
+    </div>
+  </div>
+  <div class="frame" id="frame"><img src="data/castle-images/castle-01.webp" width="1080" height="1290" alt="A clay castle made of green, red, orange and yellow blocks" data-alt-ja="緑、赤、オレンジ、黄色のねんどのブロックでできたお城"></div>
+</div></section>
+
+<section class="band what"><div class="in">
+  <div>
+    <h2 data-en="Five squares make a pentomino" data-ja="5つの四角で、ペントミノ">Five squares make a pentomino</h2>
+    <p data-en="Join five squares edge to edge and you get one of exactly twelve shapes. Each one goes by a letter." data-ja="正方形を5つ、辺と辺でつなげた形です。つなげ方は全部で12種類。それぞれアルファベットの名前で呼ばれます。">Join five squares edge to edge and you get one of exactly twelve shapes. Each one goes by a letter.</p>
+    <div id="shapes"></div>
+    <a class="btn" href="models.html" data-en="Meet their Pento Lab cousins" data-ja="Pento Labの12人に会う">Meet their Pento Lab cousins</a>
+  </div>
+  <img src="data/castle-images/sorted.webp" width="890" height="955" loading="lazy" alt="Clay pentomino pieces from a castle sorted into neat rows" data-alt-ja="お城のペントミノを形ごとにきれいに並べたところ">
+</div></section>
+
+<section class="band oz"><div class="in">
+  <h2 data-en="Friends from Oz are playing hide-and-seek" data-ja="オズの仲間が、かくれんぼ中">Friends from Oz are playing hide-and-seek</h2>
+  <p data-en="Every castle hides a different few. Keep your eyes on the gate when it opens." data-ja="お城ごとに、かくれている仲間も場所もちがいます。門が開いたら、よく見てね。">Every castle hides a different few. Keep your eyes on the gate when it opens.</p>
+  <div class="cast">
+    <figure><img src="data/castle-images/lion-and-scarecrow.webp" width="648" height="864" loading="lazy" alt="The Scarecrow sitting on the castle wall above the Lion, who peeks out of the open gate" data-alt-ja="お城の壁に座るかかしと、開いた門から顔を出すライオン"><figcaption><b data-en="Lion and Scarecrow" data-ja="ライオンとかかし">Lion and Scarecrow</b><span data-en="Behind the gate, and up on the wall" data-ja="門のうしろと、壁の上">Behind the gate, and up on the wall</span></figcaption></figure>
+    <figure><img src="data/castle-images/tin-man.webp" width="510" height="510" loading="lazy" alt="The Tin Man waving from a tower" data-alt-ja="塔の上で手をふるブリキの木こり"><figcaption><b data-en="Tin Man" data-ja="ブリキの木こり">Tin Man</b><span data-en="Waving from a tower" data-ja="塔の上で手をふっています">Waving from a tower</span></figcaption></figure>
+    <figure><img src="data/castle-images/dorothy.webp" width="640" height="640" loading="lazy" alt="Dorothy in her blue dress in the open gate" data-alt-ja="開いた門に立つ、青いドレスのドロシー"><figcaption><b data-en="Dorothy" data-ja="ドロシー">Dorothy</b><span data-en="Says hello when the gate opens" data-ja="門が開くと、こんにちは">Says hello when the gate opens</span></figcaption></figure>
+    <figure><img src="data/castle-images/toto.webp" width="480" height="480" loading="lazy" alt="Toto, a small black dog, beside the castle gate" data-alt-ja="お城の門のそばに座る黒い小犬のトト"><figcaption><b data-en="Toto" data-ja="トト">Toto</b><span data-en="Guarding the front door" data-ja="門のそばでおるすばん">Guarding the front door</span></figcaption></figure>
+    <figure class="say" data-en="And watch out for the crows. How many can you find?" data-ja="カラスもいるよ。何羽見つかるかな？">And watch out for the crows. How many can you find?</figure>
+  </div>
+</div></section>
+
+<section class="band play" id="castles"><div class="in">
+  <h2 data-en="Twelve castles, twelve challenges" data-ja="12のお城で、さがしてみよう">Twelve castles, twelve challenges</h2>
+  <p data-en="Pick a castle, look closely, then check your answer." data-ja="お城を選んで、よく見て、答え合わせ。">Pick a castle, look closely, then check your answer.</p>
+  <p id="castles-status" role="status" data-en="Building the castles…" data-ja="お城を組み立てています…">Building the castles…</p>
+  <div id="grid"></div>
+</div></section>
+
+<section class="band turn"><div class="in">
+  <div class="board" id="board" role="img" aria-label="All twelve pentominoes filling a 6 by 10 box"></div>
+  <div>
+    <h2 data-en="Now it’s your turn" data-ja="今度は、あなたの番">Now it’s your turn</h2>
+    <p data-en="These castles use up to 140 pieces. Can you fit just twelve into one box? For the 6 × 10 box there are 2,339 ways to do it." data-ja="お城には最大140個。では、たった12個を1つの箱にぴったり入れられますか？ 6×10の箱なら、答えは2,339通りあります。">These castles use up to 140 pieces. Can you fit just twelve into one box? For the 6 × 10 box there are 2,339 ways to do it.</p>
+    <a class="btn" id="go" href="https://shonan-mlab.com/info/?lang=en" data-en="Play the puzzle" data-ja="パズルに挑戦する">Play the puzzle</a>
+    <p data-en="For iPhone, iPad, Android and Amazon Fire. The Fire versions are free." data-ja="iPhone・iPad・Android・Amazon Fire対応。Fire版は無料です。">For iPhone, iPad, Android and Amazon Fire. The Fire versions are free.</p>
+    <p id="sale" data-en="Holiday sale on the App Store and Google Play, until January 8 (Japan time)" data-ja="年末年始セール開催中。1月8日まで（日本時間）">Holiday sale on the App Store and Google Play, until January 8 (Japan time)</p>
+  </div>
+</div></section>
+</main>
+<footer><a href="town.html" data-en="Pento Town" data-ja="ペントタウン">Pento Town</a><a href="https://www.youtube.com/@pento-lab/shorts" data-en="YouTube Shorts" data-ja="YouTubeショート">YouTube Shorts</a><a href="https://shonan-mlab.com/info/" data-en="Pentomino apps" data-ja="ペントミノ アプリ">Pentomino apps</a></footer>
+
+<dialog id="dlg" aria-labelledby="dq"><div class="pop"><div id="media"></div><div>
+  <h3 id="dq"></h3><p id="dnote"></p>
+  <button type="button" class="btn" id="show" data-en="Show the answer" data-ja="答えを見る">Show the answer</button>
+  <p id="dans" aria-live="polite" hidden></p>
+  <button type="button" id="shut" data-en="Close" data-ja="とじる">Close</button>
+</div></div></dialog>
+
+<script src="js/castles.js"></script>
+<script>Pento.init();</script>
+</body>
+</html>

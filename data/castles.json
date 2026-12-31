@@ -1,0 +1,169 @@
+{
+  "castles": [
+    {
+      "number": 1,
+      "youtube": "https://youtube.com/shorts/Rnt5GADcZtE",
+      "pieces": 140,
+      "cover": "Find the L’s",
+      "question": {
+        "en": "How many L pieces can you find?",
+        "ja": "Lのピースは何個ある？"
+      },
+      "answer": {
+        "en": "32. It is the piece this castle uses most.",
+        "ja": "32個。このお城でいちばん多いピースです。"
+      }
+    },
+    {
+      "number": 2,
+      "youtube": "https://youtube.com/shorts/5nK7Vzw58JA",
+      "pieces": 55,
+      "cover": "Who’s up there?",
+      "question": {
+        "en": "Which four shapes are missing?",
+        "ja": "使われていない4つの形はどれ？"
+      },
+      "answer": {
+        "en": "F, T, W and X. And that’s the Tin Man up there, waving.",
+        "ja": "F・T・W・X。上で手をふっているのはブリキの木こりです。"
+      }
+    },
+    {
+      "number": 3,
+      "youtube": null,
+      "pieces": 52,
+      "cover": "No W? No X?",
+      "question": {
+        "en": "Which piece is used most?",
+        "ja": "いちばん多いピースはどれ？"
+      },
+      "answer": {
+        "en": "P, 16 times.",
+        "ja": "Pが16個。"
+      }
+    },
+    {
+      "number": 4,
+      "youtube": null,
+      "pieces": 90,
+      "cover": "Find the P’s",
+      "question": {
+        "en": "How many P pieces can you find?",
+        "ja": "Pのピースは何個ある？"
+      },
+      "answer": {
+        "en": "25. It is the piece this castle uses most.",
+        "ja": "25個。このお城でいちばん多いピースです。"
+      }
+    },
+    {
+      "number": 5,
+      "youtube": null,
+      "pieces": 112,
+      "cover": "Can you see me?",
+      "question": {
+        "en": "Which piece is used most?",
+        "ja": "いちばん多いピースはどれ？"
+      },
+      "answer": {
+        "en": "P, 28 times.",
+        "ja": "Pが28個。"
+      }
+    },
+    {
+      "number": 6,
+      "youtube": null,
+      "pieces": 57,
+      "cover": "Who’s inside?",
+      "question": {
+        "en": "Who is waiting behind the gate?",
+        "ja": "門のうしろにいるのは、だれ？"
+      },
+      "answer": {
+        "en": "The Lion!",
+        "ja": "ライオン！"
+      }
+    },
+    {
+      "number": 7,
+      "youtube": null,
+      "pieces": 66,
+      "cover": "Anybody home?",
+      "question": {
+        "en": "How many Oz friends are hiding?",
+        "ja": "オズの仲間は何人かくれている？"
+      },
+      "answer": {
+        "en": "4: the Tin Man, the Scarecrow, Dorothy and Toto.",
+        "ja": "4人。ブリキの木こり、かかし、ドロシー、トトです。"
+      }
+    },
+    {
+      "number": 8,
+      "youtube": null,
+      "pieces": 42,
+      "cover": "Where’s Dorothy?",
+      "question": {
+        "en": "Where is Dorothy hiding?",
+        "ja": "ドロシーはどこにいる？"
+      },
+      "answer": {
+        "en": "In the courtyard, behind the wall. The Lion opens the gate!",
+        "ja": "壁の向こうの中庭です。門から出てくるのはライオン！"
+      }
+    },
+    {
+      "number": 9,
+      "youtube": null,
+      "pieces": 98,
+      "cover": "Knock, knock!",
+      "question": {
+        "en": "Who opens the gate?",
+        "ja": "門をあけてくれるのは、だれ？"
+      },
+      "answer": {
+        "en": "Dorothy!",
+        "ja": "ドロシー！"
+      }
+    },
+    {
+      "number": 10,
+      "youtube": null,
+      "pieces": 71,
+      "cover": "Find the I’s",
+      "question": {
+        "en": "How many I pieces can you find?",
+        "ja": "Iのピースは何個ある？"
+      },
+      "answer": {
+        "en": "17. It is the piece this castle uses most.",
+        "ja": "17個。このお城でいちばん多いピースです。"
+      }
+    },
+    {
+      "number": 11,
+      "youtube": null,
+      "pieces": 93,
+      "cover": "How many pieces?",
+      "question": {
+        "en": "How many pieces built this castle?",
+        "ja": "このお城、ピースは何個？"
+      },
+      "answer": null
+    },
+    {
+      "number": 12,
+      "youtube": null,
+      "pieces": 85,
+      "cover": "How many crows?",
+      "question": {
+        "en": "How many crows can you spot?",
+        "ja": "カラスは何羽いる？"
+      },
+      "answer": {
+        "en": "5 crows.",
+        "ja": "5羽。"
+      }
+    }
+  ]
+}
