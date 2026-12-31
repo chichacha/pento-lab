@@ -1,0 +1,84 @@
+/* Pento Castles: a special campaign page. Bold clay colours on purpose, not Pento Lab's pastels. */
+:root{color-scheme:light;--clay:#fbeed7;--ink:#432a20;--green:#1d6654;--deep:#134a3d;--red:#cf4327;--leaf:#a9cc74;--sun:#f6dc7c;--soft:#6d5143}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--clay);color:var(--ink);font:500 17px/1.65 "Zen Maru Gothic","Hiragino Maru Gothic ProN",sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}
+h1,h2{font-weight:900;line-height:1.1;letter-spacing:-.03em;text-wrap:balance}
+h1{font-size:clamp(36px,5.2vw,60px)}
+h2{font-size:clamp(30px,4vw,46px)}
+:lang(ja) h1,:lang(ja) h2,:lang(ja) h3{line-height:1.25;word-break:auto-phrase}
+:lang(ja) h1{font-size:clamp(32px,4.4vw,50px)}
+img,video{display:block;max-width:100%}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;padding:0}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+[hidden]{display:none!important}
+.band{padding:clamp(40px,6vw,84px) max(5vw,16px)}
+.in{max-width:1160px;margin:auto}
+header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px 20px;padding:12px max(5vw,16px);font-weight:700}
+header nav{display:flex;align-items:center;gap:4px 20px}
+header .language-switch button{min-height:40px;min-width:44px}
+header a{text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
+.hero{padding-top:clamp(12px,2vw,28px)}
+.hero .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.86fr);gap:clamp(24px,5vw,72px);align-items:center}
+.hero p{margin-top:16px;max-width:32em}
+.picks{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.picks button{flex:1 1 90px;max-width:150px;min-height:84px;border-radius:20px;background:var(--green);color:#fff;font-size:34px;font-weight:900;box-shadow:0 6px 0 var(--deep)}
+.picks button:nth-child(2){background:var(--red);box-shadow:0 6px 0 #96301b}
+.picks button:nth-child(3){background:var(--sun);color:var(--ink);box-shadow:0 6px 0 #d0ae43}
+.picks button:active{transform:translateY(4px);box-shadow:none}
+.frame{border-radius:28px;overflow:hidden;aspect-ratio:1080/1290}
+.frame.on{aspect-ratio:3/4}
+.frame>*{width:100%;height:100%;object-fit:contain}
+#answer{margin-top:24px}
+#answer b{display:block;font-size:clamp(72px,11vw,128px);line-height:1;font-weight:900;color:var(--red)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:10px 24px;border-radius:99px;font-weight:900;text-decoration:none;background:var(--ink);color:#fff;margin-top:20px}
+.what{background:#fffaf0}
+.what .in{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.8fr);gap:clamp(28px,5vw,72px);align-items:center}
+.what .in>img{border-radius:24px;width:100%;height:auto}
+.what p{margin-top:14px;max-width:36em}
+#shapes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px 12px;margin-top:30px;text-align:center;font-size:14px;line-height:1.35;font-weight:700}
+#shapes div{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;font-size:18px;font-weight:900}#shapes img{width:auto;height:auto;max-width:100%;margin-bottom:8px}
+.oz{background:var(--red);color:#fff}
+.oz p{margin-top:12px;max-width:40em}
+.cast{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) minmax(0,1fr);gap:18px;margin-top:32px}
+.cast figure{margin:0;border-radius:24px;overflow:hidden;background:#fbeed7;color:var(--ink);display:flex;flex-direction:column}
+.cast img{width:100%;flex:1;object-fit:cover;min-height:0}
+.cast figure:first-child{grid-row:span 2}
+.cast figure:not(:first-child) img{aspect-ratio:1}
+.cast figcaption{padding:12px 16px 14px;font-size:15px;line-height:1.4}
+.cast b{display:block;font-size:20px;font-weight:900}
+.cast .say{background:var(--sun);padding:22px;justify-content:center;font-weight:900;font-size:clamp(19px,2.1vw,26px);line-height:1.3}
+.play{background:var(--leaf)}
+.play p{margin-top:12px;max-width:40em}
+#grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px 18px;margin-top:32px}
+#grid button{text-align:start;font-weight:700;line-height:1.4;font-size:16px;display:flex;flex-direction:column}
+#grid img{border-radius:18px;width:100%;height:auto;margin-bottom:10px}
+#grid button:hover img{outline:4px solid var(--ink)}
+#grid small{font-size:14px;color:#33431a}
+.turn{background:var(--green);color:#fff}
+.turn .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.turn p{margin-top:16px;max-width:34em}
+.turn .btn{background:var(--sun);color:var(--ink);font-size:20px;min-height:64px;padding:12px 32px}
+.board{display:grid;grid-template-columns:repeat(10,1fr);grid-auto-rows:1fr;aspect-ratio:10/6;background:var(--deep);padding:14px;border-radius:22px}
+#sale{background:var(--red);border-radius:16px;padding:12px 18px;font-weight:700}
+footer{background:var(--deep);color:#fff;padding:22px max(5vw,16px);display:flex;flex-wrap:wrap;gap:4px 28px}
+footer a{min-height:44px;display:inline-flex;align-items:center}
+dialog{border:0;border-radius:26px;padding:0;width:min(780px,calc(100vw - 24px));max-height:calc(100dvh - 24px);background:#fffaf0;color:var(--ink);overflow:auto}
+dialog::backdrop{background:#2b1a12b8}
+.pop{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1fr);gap:26px;padding:22px;align-items:center}
+.pop img{width:100%;height:auto;border-radius:16px;max-height:76dvh;object-fit:contain}
+.pop iframe,.frame iframe{display:block;width:100%;border:0}
+.pop iframe{aspect-ratio:3/4;border-radius:16px}
+.pop h3{font-size:27px;line-height:1.25;font-weight:900}
+.pop p{margin-top:12px}
+#dans{font-weight:900;font-size:21px;color:var(--red)}
+#shut{display:block;margin:18px 0 0;min-height:44px;font-weight:700;text-decoration:underline}
+@media(max-width:760px){
+.what .in,.turn .in{grid-template-columns:minmax(0,1fr)}
+#grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){
+.hero .in{grid-template-columns:minmax(0,1fr)}
+.hero .frame{order:-1;aspect-ratio:1/.86}.hero .frame img{object-fit:cover}.hero .frame.on{aspect-ratio:3/4}
+.cast{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.cast figure:first-child{grid-column:span 2;grid-row:auto}
+.pop{grid-template-columns:minmax(0,1fr)}.pop img{max-height:50dvh}.pop iframe{height:52dvh;aspect-ratio:auto}}
