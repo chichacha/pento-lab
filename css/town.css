@@ -48,11 +48,20 @@
   display: inline-block; padding: .24rem .65rem; background: #e9eee6; border: 1px solid #d1ddce;
   border-radius: 99px; color: #46634e; font-size: .78rem; font-weight: 700;
 }
-.town-cta {
-  display: inline-flex; padding: .65rem 1rem; margin-top: .4rem;
-  border-radius: 99px; background: var(--town-ink); color: white; text-decoration: none; font-weight: 700;
+.town-intro-actions {
+  display: flex; flex-wrap: wrap; align-items: center; gap: .6rem;
+  margin-top: 1.2rem;
 }
-.town-cta:hover { background: #224842; }
+.town-cta {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 44px; max-width: 100%; padding: .65rem 1rem;
+  border: 1px solid var(--town-ink); border-radius: 99px;
+  background: var(--town-ink); color: #fff; text-decoration: none;
+  font-weight: 700; line-height: 1.45; text-align: center;
+}
+.town-cta:hover { background: #224842; border-color: #224842; color: #fff; }
+.town-cta-secondary { background: transparent; color: var(--town-ink); }
+.town-cta-secondary:hover { background: #e8f0ec; border-color: var(--town-ink); color: var(--town-ink); }
 .town-opening {
   min-width: 0; margin: 0; padding: .65rem; background: var(--card);
   border: 1px solid var(--line); border-radius: 24px; box-shadow: 0 8px 30px #315b5612;
@@ -133,6 +142,29 @@
 .town-episode-meta { font-size:.72rem; line-height:1.4; color:var(--muted); font-weight:700; margin-bottom:.2rem; font-variant-numeric:tabular-nums; }
 .town-episode-card h3 { font-size:.97rem; line-height:1.4; margin:0; font-weight:900; overflow-wrap:anywhere; }
 .town-episode-card p { font-size:.8rem; color:var(--muted); margin:.2rem 0 0; }
+.town-puzzle-invitation {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: clamp(1.1rem, 3vw, 2rem);
+  padding: clamp(1.2rem, 4vw, 2.5rem); margin: 0 0 1rem;
+  border: 1px solid #c9d9cb; border-radius: 20px;
+  background: #e8f0e7; color: var(--town-ink);
+}
+.town-puzzle-copy { flex: 1 1 27rem; min-width: 0; }
+.town-puzzle-squares { display: flex; gap: 5px; margin-bottom: .8rem; }
+.town-puzzle-squares span { width: 20px; aspect-ratio: 1; border-radius: 3px; background: #df919c; }
+.town-puzzle-squares span:nth-child(2) { background: #ebc66f; }
+.town-puzzle-squares span:nth-child(3) { background: #83b9ad; }
+.town-puzzle-squares span:nth-child(4) { background: #8eb0d8; }
+.town-puzzle-squares span:nth-child(5) { background: #b1a0cd; }
+.town-puzzle-invitation h2 { margin: 0 0 .55rem; font-size: clamp(1.6rem, 3.2vw, 2.4rem); line-height: 1.25; }
+.town-puzzle-invitation p { margin: 0; line-height: 1.7; max-width: 62ch; color: #344f42; }
+.town-puzzle-invitation .town-puzzle-detail { margin: .5rem 0 0; font-size: .9rem; }
+.town-puzzle-action { flex: 0 1 auto; white-space: normal; }
+@media (max-width: 680px) {
+  .town-puzzle-invitation { align-items: flex-start; border-radius: 15px; }
+  .town-intro-actions { gap: .5rem; }
+  .town-puzzle-action { width: 100%; }
+}
 .town-dialog {
   width:min(1100px,calc(100% - 1.5rem)); max-width:none; max-height:calc(100% - 1.5rem);
   overflow:auto; padding:clamp(.65rem,2vw,1rem); background:var(--card); color:var(--ink); border:1px solid var(--line); border-radius:18px;
