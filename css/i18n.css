@@ -34,7 +34,6 @@
 .language-switch button[aria-pressed="true"]:focus-visible {
   outline-color:var(--ink,#302a31);
 }
-.studio .wordmark {color:inherit;text-decoration:none}
 :lang(ja) .title-copy p {letter-spacing:0}
 :lang(ja) #app, :lang(ja) #guide {
   font-family:"Zen Maru Gothic","Atkinson Hyperlegible",system-ui,sans-serif;

@@ -130,6 +130,7 @@ pento-lab/
 │   ├── town.css            # Pento Town, and its sign on the character page
 │   ├── props.css           # Toolbox, Discovery and dice control
 │   ├── utility.css         # PentoFigure and PentoStack
+│   ├── menu.css            # The menu at the top of every page
 │   └── i18n.css            # Language switch styling
 ├── docs/
 │   └── pento-town-stories.md # Editorial episode guide and YouTube copy
@@ -159,6 +160,7 @@ pento-lab/
 - The shared loader caches character and prop GLBs separately by asset path and loads them on demand. The Toolbox loads its selected prop and plays its embedded GLB animation in a loop, with play/pause and manual orbit controls. Scroll the mouse wheel or pinch to zoom; with the 3D viewer focused, use + / − to zoom and Home to restore the initial view. Each tool’s oriented mesh bounds are sampled throughout its animation. The viewer fits the projected motion envelope to the current viewing angle and viewport, so its default framing is tight without clipping the performance; visitors who prefer reduced motion can start playback manually. On entry, each Discovery loads only its host character and matching tool(s) for the optional 3D preview. All four activities use cells from characters.json and work without WebGL. U compares the one-square widths with an optional on-screen unit ruler, then supports dragging or tapping the square into the gap. W draws and records the six shortest right/down routes on a notebook grid with a pencil marker. Each route is matched against the character designs under all rotations and reflections: two paths each match V, W and Z. Finishing a route reveals its character’s name and color, and the first route matching V or Z unlocks a guest card with an on-demand 3D preview and a link to that character’s profile. Clearing the collection hides the guests again. F collects the eight distinct rotations and reflections, with a quarter-turn angle guide and a separate row for each side. Flipping F turns it over about the horizontal axis (top and bottom exchange, columns stay the same). Collections are kept for the current visit only, and can be cleared using the activity controls. The original discovery.html remains X; #U, #W, and #F select the new experiences.
 - Piece identity comes from the pentomino letter in the data rather than the position of an entry in the JSON array.
 - The illustration tools automatically load the shared kit and use stand-in pieces if the asset is unavailable. Both support browser downloads, plus writing directly to a user-selected folder on compatible browsers.
+- The menu on every page comes from the list at the top of `js/menu.js`. Add, rename or reorder pages there, in both languages.
 - To edit the language copy, see `js/i18n.js` for static text, `Pento.set` calls for changing UI messages, and `data/characters.json` for the character profiles. The homepage repeats the twelve names and quotes in `index.html`, so change them there too.
 
 ## Origins

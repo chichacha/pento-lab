@@ -30,7 +30,6 @@
 
 /* The town is a quiet, image-led gallery, separate from the character viewer. */
 .town-shell { max-width: 1240px; --town-ink: #315b56; }
-.town-shell .masthead nav a:hover { color: var(--town-ink); }
 .town-welcome {
   display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.65fr);
   align-items: center; gap: clamp(1.4rem, 4vw, 3.5rem);
