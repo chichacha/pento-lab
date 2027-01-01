@@ -67,7 +67,15 @@ footer { margin-top:2rem; border-top:1px solid var(--line); padding:1rem 0; text
 .solution-header h2 { font-size:clamp(1.6rem,3vw,2.1rem); font-variant-numeric:tabular-nums; margin:.15rem 0; }
 .level { background:#f1e9e1; padding:.4rem .8rem; border-radius:99px; font-weight:700; white-space:nowrap; }
 .puzzle-stage { aspect-ratio: 10 / 6.6; background:radial-gradient(ellipse,#fffdf8,#eee5dd); border-radius:20px; }
+.hint-stage { aspect-ratio: 21 / 9.8; }
+@media (max-width:700px) { .hint-stage { aspect-ratio: 12 / 14.3; } }
 .solution-controls { padding:.8rem .25rem .25rem; }
+.hint-status { margin:.55rem 0 0; text-align:center; color:var(--muted); font-size:.85rem; }
+.hint-status:empty { display:none; }
+.hint-app { border-top:1px solid var(--line); margin-top:.9rem; padding:.9rem .25rem .25rem; text-align:center; }
+.hint-app p { margin:0 0 .55rem; font-weight:700; }
+.hint-app-cta { display:inline-block; padding:.7rem 1.15rem; border-radius:100px; background:var(--ink); color:white; font-weight:700; text-decoration:none; }
+.hint-app-cta:hover { background:#59436c; }
 .solution-controls .controls { justify-content:center; }
 .scrubber { display:flex; gap:1rem; align-items:center; margin-top:.9rem; }
 .scrubber input[type="range"] { flex:1; min-width:0; accent-color:#59436c; cursor:pointer; }
