@@ -162,8 +162,8 @@ const diceGame = createDiceGame({
   onClose: () => setPlaying(!motionPreference.matches)
 });
 
-// Scissors and glue lead to the paper boxes.
-Pento.set($('box-go'), 'Make a paper box →', 'かみの はこを つくる →');
+// Scissors and glue lead to the paper kits.
+Pento.set($('box-go'), 'Make a puzzle and boxes with paper →', 'かみで パズルと はこを つくる →');
 
 function showInfo(tool) {
   diceGame.toolChanged(tool.id);

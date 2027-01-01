@@ -14,7 +14,7 @@ A pentomino is a shape made from exactly five edge-connected squares. There are 
 | --- | --- |
 | [Meet the twelve](models.html) | Meet the original 3D characters, read their stories, select a friend from the interactive board and orbit around the sculpture. |
 | [Hint Gallery](puzzle.html) | Watch the complete Pento Town Season 2 film, finish a half-complete 6 × 10 board by dragging, turning and flipping the six loose friends, roll the 3D dice for a different hint, and follow the link to play the Pentomino App Series. |
-| [Paper boxes](box.html) | Print, cut, fold and glue: eight friends become a box without a lid, numbered like a die with one number missing. Colour and colouring-in PDFs for A4 and US Letter, plus an SVG for each friend. Opened from the scissors or the glue in the Toolbox. |
+| [Make it with paper](box.html) | Two kits to print. The pentomino puzzle has twelve pieces, a 6 × 10 board and a starter board. The box kit folds eight friends into boxes without a lid, numbered like a die with one number missing. Colour and colouring-in PDFs for A4 and US Letter, plus an SVG of each page. Opened from the scissors or the glue in the Toolbox. |
 | [Pento Toolbox](toolbox.html) | Discover sixteen animated tools in 3D. Play or pause their original Blender animations, orbit and zoom, and see their names in English or easy-to-read Japanese. |
 | [Pento Town](town.html) | Watch the twelve animated short stories, all in one film or one by one, then take the opening flight over the island and see it by day, at sunset and at night. |
 | [Pento Castles](castles.html) | Special campaign page: guess how many pieces built a clay castle, find the friends from Oz, try twelve castle challenges, then play the puzzle. Linked from the homepage’s Explore section. |
@@ -106,7 +106,7 @@ pento-lab/
 ├── puzzle.html             # Hint Gallery
 ├── gomasu_utility_2d.html  # PentoFigure
 ├── gomasu_utility_3d.html  # PentoStack
-├── box.html                # Paper boxes to print (not in the main navigation)
+├── box.html                # Paper puzzle and boxes to print (not in the main navigation)
 ├── toolbox.html            # Prop gallery (not in the main navigation)
 ├── discovery.html          # Four secret discovery activities
 ├── js/
@@ -178,11 +178,12 @@ The site is an independent creative companion to my dad's [Pentomino App Series 
 
 The earlier web experiment lived in the [original project repository](https://github.com/chichacha/psychic-pento-guacamole) under the internal codename Gomasu.
 
-## Paper boxes
+## Paper kits
 
-`data/box-kit/` holds the printable kit. Two scripts make it, so don't edit the files by hand:
+`data/box-kit/` holds the printable kits. Three scripts make them, so don't edit the files by hand:
 
 1. `scripts/trace-box-faces.py` traces the faces from the character models and pictures the scissors and glue. It runs in Blender, and is only needed again if the characters change.
 2. `python3 scripts/make-box-kit.py` works out the glue tabs and the numbers, then saves the SVGs and PDFs. The PDFs need Google Chrome. `SQUARE` and `TAB` near the top are sizes in millimetres.
+3. `python3 scripts/make-puzzle-kit.py` draws the pentomino puzzle with the same tools. It checks that every starter set can be solved and that no pieces touch. Keep the pieces spread out: packing them into a rectangle would give away a solution.
 
 To show the film on `box.html`, put its YouTube ID in `data/box-film.json`. Until then the page shows `images/box-film.jpg` with “Film coming soon!”. That picture and the sharing picture `images/og-box.jpg` both come from the film’s thumbnail.

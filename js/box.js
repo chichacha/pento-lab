@@ -1,4 +1,4 @@
-// Paper boxes to print. The words work without 3D; scissors and glue are a bonus.
+// A pentomino puzzle and paper boxes to print. The words work without 3D; scissors and glue are a bonus.
 const $ = id => document.getElementById(id);
 
 for (const el of document.querySelectorAll('[data-ja]')) Pento.set(el, el.textContent, el.dataset.ja);
@@ -7,8 +7,9 @@ Pento.set($('box-stage'), 'Scissors and glue', 'はさみと のり', 'aria-labe
 
 // A4 almost everywhere, US Letter in North America.
 function choosePaper(paper) {
-  $('box-colour').href = `data/box-kit/pento-boxes-${paper}.pdf`;
-  $('box-colouring').href = `data/box-kit/pento-boxes-${paper}-colouring.pdf`;
+  for (const link of document.querySelectorAll('[data-kit]')) {
+    link.href = `data/box-kit/${link.dataset.kit}-${paper}${link.dataset.kind || ''}.pdf`;
+  }
 }
 const papers = document.querySelectorAll('input[name="paper"]');
 for (const input of papers) {
@@ -23,12 +24,16 @@ const friends = [
   ['Z', 'Auntie Link', 'つなぎおばさん'], ['N', 'Nudge', 'ずらしくん'],
   ['F', 'Little Fidget', 'くねくねちゃん'], ['Y', 'Little Detour', 'はみだしくん']
 ];
-for (const [letter, en, ja] of friends) {
+const puzzlePages = [
+  ['pieces-1', 'Friends, page 1', 'なかまたち ①'], ['pieces-2', 'Friends, page 2', 'なかまたち ②'],
+  ['starter', 'Starter board', 'はじめての ボード'], ['board', '6 × 10 board', '6 × 10の ボード']
+];
+function showPage(list, file, en, ja) {
   const item = document.createElement('li');
   const link = document.createElement('a');
   const image = document.createElement('img');
   const name = document.createElement('span');
-  link.href = image.src = `data/box-kit/box-${letter}.svg`;
+  link.href = image.src = `data/box-kit/${file}.svg`;
   link.target = '_blank';
   image.width = 190;
   image.height = 256;
@@ -37,8 +42,10 @@ for (const [letter, en, ja] of friends) {
   Pento.set(name, en, ja);
   link.append(image, name);
   item.append(link);
-  $('box-friends').append(item);
+  list.append(item);
 }
+for (const [page, en, ja] of puzzlePages) showPage($('puzzle-pages'), `puzzle-${page}`, en, ja);
+for (const [letter, en, ja] of friends) showPage($('box-friends'), `box-${letter}`, en, ja);
 
 // A picture says "coming soon" until data/box-film.json has the YouTube ID.
 async function showFilm() {

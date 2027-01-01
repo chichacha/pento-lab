@@ -135,7 +135,7 @@ footer { margin-top:2rem; border-top:1px solid var(--line); padding:1rem 0; text
 .hint-film-player iframe { display:block; border:0; width:100%; height:100%; position:absolute; inset:0; }
 .hint-film [hidden] { display:none !important; }
 .hint-film-caption { display:flex; gap:1rem; align-items:center; justify-content:space-between; padding:clamp(.9rem,2.5vw,1.4rem); flex-wrap:wrap; }
-.hint-film-caption h2 { margin:0 0 .2rem; font-size:clamp(1.25rem,3vw,1.65rem); }
+.hint-film-caption :is(h2,h3) { margin:0 0 .2rem; font-size:clamp(1.25rem,3vw,1.65rem); }
 .hint-film-caption p { margin:.2rem 0; color:var(--muted); line-height:1.55; }
 .hint-film-caption .hint-film-tagline { font-weight:700; color:var(--ink); }
 .hint-film-watch { font-weight:700; white-space:nowrap; }

@@ -3,22 +3,22 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title data-ja="かみの はこを つくろう | Pento Lab">Make a paper box | Pento Lab</title>
-  <meta name="description" content="Print, cut, fold and glue: eight pentomino friends become a box. / 印刷して、切って、折って、はる。8人の仲間が箱になります。">
+  <title data-ja="かみで つくろう | Pento Lab">Make it with paper | Pento Lab</title>
+  <meta name="description" content="Free printables: a pentomino puzzle with twelve friends, and boxes that open up into a pentomino. / 無料の印刷キット。12人の仲間のペントミノパズルと、ひらくとペントミノになる箱。">
   <!-- LINE・Facebook のリンクの絵 / Social sharing preview -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Pento Lab">
   <meta property="og:url" content="https://shonan-mlab.com/prom/box.html">
-  <meta property="og:title" content="かみの はこを つくろう — Make a paper box">
-  <meta property="og:description" content="印刷して、切って、折って、はる。8人の仲間が箱になります。 / Print, cut, fold and glue: eight pentomino friends become a box.">
+  <meta property="og:title" content="かみで つくろう — Make it with paper">
+  <meta property="og:description" content="無料の印刷キット。12人の仲間のペントミノパズルと、ひらくとペントミノになる箱。 / Free printables: a pentomino puzzle, and boxes that open up into a pentomino.">
   <meta property="og:image" content="https://shonan-mlab.com/prom/images/og-box.jpg">
   <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700;900&display=swap">
-  <link rel="stylesheet" href="css/style.css?v=6">
-  <link rel="stylesheet" href="css/props.css?v=4">
+  <link rel="stylesheet" href="css/style.css?v=7">
+  <link rel="stylesheet" href="css/props.css?v=5">
   <link rel="stylesheet" href="css/i18n.css?v=2">
   <link rel="stylesheet" href="css/menu.css">
   <script src="js/i18n.js?v=3"></script>
@@ -27,27 +27,67 @@
 <body>
 <script src="js/menu.js"></script>
   <main class="shell box-shell">
-    <section class="intro">
-      <h1 data-ja="かみの はこを つくろう！">Make a paper box!</h1>
-      <p data-ja="ふたの ない はこを ひらくと、ペントミノに なるよ。なかまの 8人は、はこに なれるんだ。">Open up a box without a lid and you get a pentomino. Eight of our friends can be a box.</p>
-    </section>
-    <div class="box-layout">
-      <section class="box-card">
-        <h2 data-ja="いんさつする">Print the kit</h2>
-        <fieldset class="box-paper">
-          <legend data-ja="かみの おおきさ">Paper size</legend>
-          <label><input type="radio" name="paper" value="a4" checked> A4</label>
-          <label><input type="radio" name="paper" value="letter"> <span data-ja="USレター">US Letter</span></label>
-        </fieldset>
-        <div class="box-downloads">
-          <a class="dice-go" id="box-colour" href="data/box-kit/pento-boxes-a4.pdf" target="_blank" data-ja="カラー (PDF)">Colour (PDF)</a>
-          <a class="dice-go is-plain" id="box-colouring" href="data/box-kit/pento-boxes-a4-colouring.pdf" target="_blank" data-ja="ぬりえ (PDF)">Colouring-in (PDF)</a>
-        </div>
-        <p data-ja="9ページ。1ページに 1人ずつ。さいごの ページは、はこに なれない 4人の じっけんです。">Nine pages, one friend on each. The last page is an experiment with the four who can’t be a box.</p>
-        <p class="hint" style="text-align:left" data-ja="おうちの かたへ：すこし あつめの かみが おすすめです。はさみは いっしょに つかってください。">Grown-ups: slightly thicker paper works best. Please help with the scissors.</p>
+    <div class="box-hello">
+      <section class="intro">
+        <h1 data-ja="かみで つくろう！">Make it with paper!</h1>
+        <p data-ja="いんさつして、きって、はるだけ。じぶんの ペントミノパズルと、ひらくと だれかに なる はこを つくろう。">Print, cut and glue your own pentomino puzzle, and boxes that open up into friends.</p>
       </section>
       <div class="stage box-stage" id="box-stage" role="img" aria-label="Scissors and glue"></div>
     </div>
+    <fieldset class="box-paper">
+      <legend data-ja="かみの おおきさ">Paper size</legend>
+      <label><input type="radio" name="paper" value="a4" checked> A4</label>
+      <label><input type="radio" name="paper" value="letter"> <span data-ja="USレター">US Letter</span></label>
+    </fieldset>
+    <div class="box-kits">
+      <section class="box-card box-kit" aria-labelledby="kit-puzzle">
+        <img src="data/box-kit/cover-puzzle.svg" width="320" height="200" alt="">
+        <h2 id="kit-puzzle" data-ja="ペントミノパズル">Pentomino puzzle</h2>
+        <p data-ja="12人の なかまと、ならべる ボード。4ページ。">Twelve friends and the boards to fit them on. Four pages.</p>
+        <div class="box-downloads">
+          <a class="dice-go" data-kit="pento-puzzle" href="data/box-kit/pento-puzzle-a4.pdf" target="_blank" data-ja="カラー (PDF)">Colour (PDF)</a>
+          <a class="dice-go is-plain" data-kit="pento-puzzle" data-kind="-colouring" href="data/box-kit/pento-puzzle-a4-colouring.pdf" target="_blank" data-ja="ぬりえ (PDF)">Colouring-in (PDF)</a>
+        </div>
+        <p><a href="#make-puzzle" data-ja="つくりかたを みる ↓">How to make it ↓</a></p>
+      </section>
+      <section class="box-card box-kit" aria-labelledby="kit-boxes">
+        <img src="data/box-kit/cover-boxes.svg" width="320" height="200" alt="">
+        <h2 id="kit-boxes" data-ja="ひらくと だあれ？の はこ">Boxes with a secret</h2>
+        <p data-ja="はこに なれる 8人と、なれない 4人の じっけん。9ページ。">Eight friends who fold into a box, and an experiment with the four who can’t. Nine pages.</p>
+        <div class="box-downloads">
+          <a class="dice-go" data-kit="pento-boxes" href="data/box-kit/pento-boxes-a4.pdf" target="_blank" data-ja="カラー (PDF)">Colour (PDF)</a>
+          <a class="dice-go is-plain" data-kit="pento-boxes" data-kind="-colouring" href="data/box-kit/pento-boxes-a4-colouring.pdf" target="_blank" data-ja="ぬりえ (PDF)">Colouring-in (PDF)</a>
+        </div>
+        <p><a href="#make-boxes" data-ja="つくりかたを みる ↓">How to make them ↓</a></p>
+      </section>
+    </div>
+    <p class="box-note" data-ja="おうちの かたへ：おなじ キットは、ぜんぶ おなじ おおきさ（100%）で いんさつしてください。はさみは いっしょに つかってください。">Grown-ups: print every page of a kit at the same size (100%), and please help with the scissors.</p>
+
+    <section class="box-part" id="make-puzzle">
+      <h2 data-ja="ペントミノパズルを つくる">Make the puzzle</h2>
+      <ol class="box-steps">
+        <li><strong data-ja="はる">Glue</strong><span data-ja="なかまの ページを、おかしの はこなどの あつがみに はろう。">Glue the two pages of friends onto cardboard, like an empty cereal box.</span></li>
+        <li><strong data-ja="きる">Cut</strong><span data-ja="かわいたら、そとがわの せんを きるよ。">When it is dry, cut around each friend.</span></li>
+        <li><strong data-ja="かく">Draw</strong><span data-ja="うらに すきな えを かこう。うらがえしても つかえるよ。">Draw on the backs. You can turn the pieces over to play.</span></li>
+        <li><strong data-ja="あそぶ">Play!</strong><span data-ja="すきまも かさなりも ないように、ボードを うめよう！">Fill the board with no gaps and no overlaps!</span></li>
+      </ol>
+      <ul class="box-levels">
+        <li><b>3 × 5</b><span data-ja="3人で">3 friends</span></li>
+        <li><b>4 × 5</b><span data-ja="4人で">4 friends</span></li>
+        <li><b>5 × 5</b><span data-ja="5人で">5 friends</span></li>
+        <li><b>6 × 10</b><span data-ja="12人 みんなで！">All twelve!</span></li>
+      </ul>
+      <p data-ja="はじめは、小さな ボードから。6 × 10の こたえは 2339とおりも あるけれど、1つ みつけるのも たいへん！">Start small. The 6 × 10 board has 2,339 answers, and finding even one is a real challenge!</p>
+      <p><a href="puzzle.html" data-ja="こまったら、ヒントギャラリーへ →">Stuck? Visit the Hint Gallery →</a></p>
+      <div class="box-friends">
+        <h3 data-ja="1ページだけ いんさつする">Print just one page</h3>
+        <ul id="puzzle-pages"></ul>
+      </div>
+    </section>
+
+    <section class="box-part" id="make-boxes">
+      <h2 data-ja="はこを つくる">Make the boxes</h2>
+      <p data-ja="ふたの ない はこを ひらくと、ペントミノに なるよ。なかまの 8人は、はこに なれるんだ。">Open up a box without a lid and you get a pentomino. Eight of our friends can be a box.</p>
     <ol class="box-steps">
       <li><strong data-ja="いんさつ">Print</strong><span data-ja="すきな なかまを えらぼう。">Pick a friend.</span></li>
       <li><strong data-ja="きる">Cut</strong><span data-ja="ふつうの せんを はさみで きるよ。のりしろは きりおとさないでね。">Cut along the solid lines. Keep the glue tabs!</span></li>
@@ -61,24 +101,25 @@
       </div>
       <div class="hint-film-caption">
         <div>
-          <h2 id="box-film-title" data-ja="この はこ、ひらくと だあれ？">Who will this box become?</h2>
+          <h3 id="box-film-title" data-ja="この はこ、ひらくと だあれ？">Who will this box become?</h3>
           <p data-ja="サイコロの マイクと いっしょに、はこの なかみを あてよう！">Guess who is in each box with Mike the die!</p>
         </div>
       </div>
     </section>
     <section class="box-friends">
-      <h2 data-ja="1人だけ つくる">Just one friend</h2>
+      <h3 data-ja="1人だけ いんさつする">Print just one friend</h3>
       <ul id="box-friends"></ul>
     </section>
     <section class="box-card box-puzzle">
-      <h2 data-ja="ない かずは、いくつ？">Which number is missing?</h2>
+      <h3 data-ja="ない かずは、いくつ？">Which number is missing?</h3>
       <p data-ja="はこには、サイコロみたいに かずが あるよ。かおの ところは 5。でも、はこの めんは 5つだけ。だから、かずが ひとつ たりないんだ。">Each box is numbered like a die, and the face is where 5 would be. But a die has six sides and our box has five, so one number is missing.</p>
       <p data-ja="ヒント：サイコロの むかいあう めんを たすと、いつも 7。あいている ところの むかいを みてみよう！">Hint: opposite sides of a die always add up to 7. Look at the side across from the open one!</p>
       <p><a href="toolbox.html#dice" data-ja="サイコロの マイクと あそぶ →">Play with Mike the die →</a></p>
     </section>
+    </section>
     <footer><a href="toolbox.html#scissors" data-ja="どうぐばこに もどる →">Back to the Toolbox →</a></footer>
   </main>
   <script>Pento.init();</script>
-  <script type="module" src="js/box.js?v=2"></script>
+  <script type="module" src="js/box.js?v=3"></script>
 </body>
 </html>

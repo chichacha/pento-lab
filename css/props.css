@@ -264,12 +264,26 @@ a.dice-go{display:inline-block;border:1px solid #d9ab14;border-radius:100px;font
 .dice-say,.dice-more,.dice-go,.dice-game-top h2{word-break:keep-all;overflow-wrap:anywhere;text-wrap:balance}
 
 /* Paper boxes to print (box.html). */
-.box-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(1rem,3vw,2rem);align-items:stretch}
+.box-hello{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(1rem,3vw,2rem);align-items:center;margin:1.2rem 0 1rem}
+.box-kits{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(1rem,3vw,2rem)}
+.box-kit{display:flex;flex-direction:column}
+.box-kit img{display:block;width:100%;height:auto;border-radius:16px;margin-bottom:1rem}
+.box-kit .box-downloads{margin-top:auto;padding-top:.5rem}
+.box-note{color:var(--muted);line-height:1.7;margin:1rem 0 0}
+.box-part{margin-top:clamp(2rem,6vw,3.5rem);padding-top:clamp(1.5rem,4vw,2.2rem);border-top:1px solid var(--line);scroll-margin-top:1rem}
+.box-part>h2{font-size:clamp(1.6rem,3.6vw,2.2rem);margin:0 0 .6rem}
+.box-part>p{line-height:1.75}
+.box-levels{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.6rem;list-style:none;margin:0 0 1rem;padding:0}
+.box-levels li{border-radius:16px;padding:.8rem;text-align:center;color:#302b32;background:#fff3c9}
+.box-levels li:nth-child(2){background:#fbd9e6}
+.box-levels li:nth-child(3){background:#d3e9f8}
+.box-levels li:nth-child(4){background:#d5ecd9}
+.box-levels b{display:block;font-size:1.35rem;font-weight:900}
 .box-card{border:1px solid var(--line);border-radius:24px;background:var(--card);padding:clamp(1rem,2.6vw,1.7rem)}
-.box-card h2,.box-friends h2{font-size:clamp(1.35rem,2.7vw,1.8rem);margin:0 0 .7rem}
+.box-card :is(h2,h3),.box-friends h3{font-size:clamp(1.35rem,2.7vw,1.8rem);margin:0 0 .7rem}
 .box-card p{line-height:1.75;margin:.5rem 0}
-.box-stage{height:auto;min-height:clamp(240px,30vw,360px);cursor:default;touch-action:auto}
-.box-paper{display:flex;flex-wrap:wrap;gap:.5rem 1.2rem;border:0;padding:0;margin:0 0 1rem;font-weight:700}
+.box-stage{height:auto;min-height:clamp(180px,20vw,230px);cursor:default;touch-action:auto}
+.box-paper{display:flex;flex-wrap:wrap;gap:.5rem 1.2rem;border:0;padding:0;margin:0 0 .6rem;font-weight:700}
 .box-paper legend{padding:0;margin-bottom:.35rem;color:var(--muted);font-size:.9rem}
 .box-paper label{display:flex;align-items:center;gap:.4rem;min-height:42px}
 .box-paper input{width:1.15rem;height:1.15rem;accent-color:#59436c}
@@ -285,5 +299,5 @@ a.dice-go{display:inline-block;border:1px solid #d9ab14;border-radius:100px;font
 .box-friends a:hover{border-color:var(--ink)}
 .box-friends img{display:block;width:100%;height:auto;aspect-ratio:190/256}
 .box-puzzle{margin-top:clamp(1rem,3vw,2rem)}
-.box-shell :is(h1,h2,p,li,a,strong){word-break:auto-phrase}
-@media(max-width:790px){.box-layout{grid-template-columns:1fr}.box-steps,.box-friends ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.box-shell :is(h1,h2,h3,p,li,a,strong){word-break:auto-phrase}
+@media(max-width:790px){.box-hello,.box-kits{grid-template-columns:1fr}.box-steps,.box-friends ul,.box-levels{grid-template-columns:repeat(2,minmax(0,1fr))}}

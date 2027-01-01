@@ -271,6 +271,18 @@ def save_pdf(html, path):
     raise SystemExit(f"Chrome could not make {path}:\n{run.stderr[-800:]}")
 
 
+def save_kit(pages, kind, name, title):
+    """Every page as an SVG, and all of them together as a PDF for each paper size."""
+    for page_name, drawing in pages:
+        with open(os.path.join(OUT, f"{page_name}.svg"), "w", encoding="utf-8") as file:
+            file.write(drawing)
+    for paper, (w, h) in PAPERS.items():
+        html = (f'<!doctype html><meta charset="utf-8"><title>{title}</title><style>@page{{size:{w}mm {h}mm;margin:0}}'
+                f'body{{margin:0}}div{{width:{w}mm;height:{h - .2:g}mm;display:grid;place-items:center;break-after:page;overflow:hidden}}'
+                'div:last-child{break-after:auto}</style>' + "".join(f"<div>{d}</div>" for _, d in pages))
+        save_pdf(html, os.path.join(OUT, f"{name}-{paper}{kind}.pdf"))
+
+
 def main():
     os.makedirs(OUT, exist_ok=True)
     for colouring in (False, True):
@@ -282,14 +294,7 @@ def main():
             if not colouring:
                 print(facts)
         pages.append((f"box-not{kind}", cannot_page(colouring)))
-        for name, drawing in pages:
-            with open(os.path.join(OUT, f"{name}.svg"), "w", encoding="utf-8") as file:
-                file.write(drawing)
-        for paper, (w, h) in PAPERS.items():
-            html = (f'<!doctype html><meta charset="utf-8"><title>Pento Lab paper boxes</title><style>@page{{size:{w}mm {h}mm;margin:0}}'
-                    f'body{{margin:0}}div{{width:{w}mm;height:{h - .2:g}mm;display:grid;place-items:center;break-after:page;overflow:hidden}}'
-                    'div:last-child{break-after:auto}</style>' + "".join(f"<div>{d}</div>" for _, d in pages))
-            save_pdf(html, os.path.join(OUT, f"pento-boxes-{paper}{kind}.pdf"))
+        save_kit(pages, kind, "pento-boxes", "Pento Lab paper boxes")
     print("Saved in", OUT)
 
 
