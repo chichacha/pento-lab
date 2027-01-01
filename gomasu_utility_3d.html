@@ -16,15 +16,17 @@
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Shantell+Sans:wght@500;700&family=Zen+Maru+Gothic:wght@500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/utility.css">
+<link rel="stylesheet" href="css/utility.css?v=2">
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
-  <link rel="stylesheet" href="css/i18n.css">
+  <link rel="stylesheet" href="css/i18n.css?v=2">
+  <link rel="stylesheet" href="css/menu.css">
   <script src="js/i18n.js"></script>
 </head>
 <body>
+<script src="js/menu.js"></script>
 <div id="app">
 <header>
-  <div class="title"><div class="title-copy"><h1>PentoStack</h1><p>3D illustration</p></div><nav aria-label="Explore Pento Lab"><a href="index.html">← Pento Lab</a><a href="gomasu_utility_2d.html">PentoFigure</a><a class="guide-link" href="#guide">How to use</a><div data-language-switch></div></nav></div>
+  <div class="title"><div class="title-copy"><h1>PentoStack</h1><p>3D illustration</p></div><a class="guide-link" href="#guide">How to use</a></div>
   <fieldset><legend>Floor</legend><label>Width <input type="number" id="width" min="1" max="16" value="8"></label><label>Depth <input type="number" id="depth" min="1" max="16" value="6"></label><label title="Height is calculated from the stacked pieces.">Height <output id="stackHeight" aria-label="Stack height">0</output></label><label title="C = column, R = row. Direct placement highlights the selected coordinates."><input id="coordinateGuides" type="checkbox" checked> Coordinate guides</label></fieldset>
   <fieldset><legend>Piece</legend><button id="bTurn" title="R">Turn</button><button id="bTip" title="T">Tip</button><button id="bRoll" title="E">Roll</button><button id="bCancel" title="Delete">Remove</button><button id="bUndo" title="Ctrl+Z">Undo</button><button id="bRedo" title="Ctrl+Y">Redo</button><button id="bClear">Clear</button></fieldset>
   <fieldset class="placement-controls"><legend>Placement</legend><select id="placementMode" aria-label="Placement mode" title="Drop from above, or position a piece directly at a chosen floor."><option value="drop">Drop from above</option><option value="direct">Direct placement</option></select><div id="directControls" class="direct-controls" hidden><label title="Column of the leftmost cube of the held piece.">Column <input id="placeCol" type="number" min="1" max="8" value="1" step="1"></label><label title="Row of the front-to-back footprint anchor.">Row <input id="placeRow" type="number" min="1" max="6" value="1" step="1"></label><label title="Lowest floor occupied by the held piece; 1F touches the floor.">Base floor <input id="placeFloor" type="number" min="1" max="200" value="1" step="1"></label><button id="bPlaceDirect" class="main" type="button" disabled title="Place at the selected coordinates if the cells are free.">Place piece</button><div id="directStatusSlot" class="direct-status-slot"><span id="directStatus" role="status"></span></div></div></fieldset>
