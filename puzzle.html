@@ -4,19 +4,19 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Hint Gallery | Pento Lab</title>
-  <meta name="description" content="Six pieces in, six to go. Roll the dice for a new pentomino hint, then play the puzzle in the app.">
+  <meta name="description" content="Watch Pento Town Season 2, try a halfway puzzle hint, then play the full puzzle in the app.">
   <!-- LINE・Facebook のリンクの絵 -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Pento Lab">
   <meta property="og:url" content="https://shonan-mlab.com/prom/puzzle.html">
   <meta property="og:title" content="ヒントギャラリー｜Pento Lab">
-  <meta property="og:description" content="6個のピースが入った盤面から、残り6個の置き方を考えよう。 / Six pieces in, six to go. Try a hint and play the puzzle in the app.">
+  <meta property="og:description" content="ペントタウン シーズン2のお話を見て、残り6個のピースに挑戦。 / Watch Season 2, try a pentomino hint and play the puzzle in the app.">
   <meta property="og:image" content="https://shonan-mlab.com/prom/images/og-home.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700;900&display=swap">
-  <link rel="stylesheet" href="css/style.css?v=3">
+  <link rel="stylesheet" href="css/style.css?v=4">
   <link rel="stylesheet" href="css/props.css">
   <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
   <link rel="stylesheet" href="css/i18n.css?v=2">
@@ -28,9 +28,31 @@
   <main class="shell puzzle-shell">
     <section class="intro">
       <h1>Hint Gallery</h1>
+      <p>Watch the twelve friends find their places. Then see if you can work out where the pieces fit.</p>
+    </section>
+    <section class="hint-film" aria-labelledby="season-two-title">
+      <div class="hint-film-player" id="season-two-player">
+        <img id="season-two-poster" class="hint-film-poster hint-film-screenshot" src="data/home-images/season-2-preview.png" alt="Pento Town friends gathered around a partly filled puzzle board" width="1137" height="714" fetchpriority="high" decoding="async">
+        <span id="season-two-status" class="hint-film-status" role="status">Film coming soon</span>
+        <button id="season-two-play" class="hint-film-play" type="button" aria-label="Play Pento Town Season 2" hidden>
+          <span class="hint-film-play-icon" aria-hidden="true">▶</span>
+          <span>Play film</span>
+        </button>
+      </div>
+      <div class="hint-film-caption">
+        <div>
+          <h2 id="season-two-title">Pento Town · Season 2</h2>
+          <p class="hint-film-tagline">Five squares. Twelve personalities.</p>
+          <p>Twelve friends come together to complete one puzzle, one piece at a time. · 2 min 35 s</p>
+        </div>
+        <a id="season-two-watch" class="hint-film-watch" target="_blank" rel="noopener" hidden>Watch on YouTube ↗</a>
+      </div>
+    </section>
+    <section class="intro hint-intro" aria-labelledby="hint-title">
+      <h2 id="hint-title">Your turn!</h2>
       <p>Six pieces in, six to go. Can you work out where the remaining pieces fit?</p>
     </section>
-    <section class="puzzle-exhibit">
+    <section class="puzzle-exhibit" aria-labelledby="hint-title">
       <div id="stage" class="puzzle-stage hint-stage" aria-label="Pentomino hint: six pieces placed and six outside">
         <p id="status" class="stage-status" role="status">Loading hints and 3D models…</p>
       </div>
@@ -51,6 +73,7 @@
     <footer><a href="models.html">← Meet the characters one by one</a></footer>
   </main>
   <script>Pento.init();</script>
+  <script type="module" src="js/hint-film.js"></script>
   <script type="module">
     import('./js/puzzle.js?v=hint1').catch(error => {
       console.error(error);
