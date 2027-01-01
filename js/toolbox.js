@@ -162,8 +162,12 @@ const diceGame = createDiceGame({
   onClose: () => setPlaying(!motionPreference.matches)
 });
 
+// Scissors and glue lead to the paper boxes.
+Pento.set($('box-go'), 'Make a paper box →', 'かみの はこを つくる →');
+
 function showInfo(tool) {
   diceGame.toolChanged(tool.id);
+  $('box-invite').hidden = !['scissors', 'glue'].includes(tool.id);
   $('tool-select').value = tool.id;
   Pento.set($('tool-name'), tool.name_en, tool.name_ja);
   for (const [id, button] of buttons) button.setAttribute('aria-pressed', String(id === tool.id));

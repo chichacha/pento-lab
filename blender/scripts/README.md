@@ -12,6 +12,7 @@ Each script is a single file that adds its own tab to Blender's sidebar. There i
 | Sixteen maths and stationery props, still or animated | [`math_props.py`](math_props.py) | Pento Props |
 | Link-preview (Open Graph) images for the website | [`pento_og.py`](pento_og.py) | Pento OGP |
 | Vertical videos for YouTube Shorts and Instagram Reels | [`pento_reels.py`](pento_reels.py) | Pento Reels |
+| The widescreen film "Who will this box become?" for YouTube and the website | [`pento_box_film.py`](pento_box_film.py) | Pento Box |
 | Pento Town: maps, stills and single town pieces | [`pento_town_merger.py`](pento_town_merger.py) | Pento Town |
 | The drone-flight opening movie over the town | [`pento_town_intro.py`](pento_town_intro.py) | Pento Intro |
 | Architect's blueprints of the twelve homes, or of any object | [`blueprint_me.py`](blueprint_me.py) | Pento Blueprint |
@@ -47,6 +48,7 @@ solutions CSV ──► pento_char.py ──► data/models/*.glb, solutions.jso
                                            │
                                            ├──► pento_og.py
                                            ├──► pento_reels.py
+                                           ├──► pento_box_film.py
                                            ├──► line_stickers.py
                                            ├──► fridge_magnet.py
                                            └──► pento_town_merger.py ──► pento_town_intro.py
@@ -97,6 +99,19 @@ Makes 1080 × 1920 animations:
 - Solutions shuffle
 
 **Render frames** saves numbered images in `reels/<reel>/`, not a finished video. Join them in Blender's Video Editor or another video editor. **Skip frames already saved** lets you continue an interrupted render, but turn it off after changing a scene or the old frames will stay.
+
+### Box film: `pento_box_film.py`
+
+Makes a 1920 × 1080 film of about two minutes. A box without a lid is five squares, so it opens flat into a pentomino. Mike the die hosts: eight of the twelve friends can be a box (F, L, N, T, W, X, Y, Z), and Uncle Straight shows why the others can't. Before each box opens there is time to guess, then a 3-2-1: `THINK` near the top of the script sets how long.
+
+1. **Build the film** makes a scene called "Box film". Press Space to watch it.
+2. **Test pictures** saves 12 small pictures in `box_film/test/`.
+3. **Render the film** saves every frame in `box_film/frames/`. Press Esc to stop and press it again to continue. After changing the film, turn off **Skip pictures already saved**.
+4. **Make the video** joins them into `box_film/who-will-this-box-become.mp4`, with music if you chose a file.
+
+5. **Build the thumbnail** makes a separate scene, "Box thumbnail", for YouTube's cover picture. Move things as you like, then **Render the thumbnail** saves `box_film/thumbnail.jpg` with Cycles.
+
+Words can be Japanese, English, both or none. They are in `WORDS` and `NAMES` near the top of the script.
 
 ### Pento Town
 

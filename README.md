@@ -14,6 +14,7 @@ A pentomino is a shape made from exactly five edge-connected squares. There are 
 | --- | --- |
 | [Meet the twelve](models.html) | Meet the original 3D characters, read their stories, select a friend from the interactive board and orbit around the sculpture. |
 | [Hint Gallery](puzzle.html) | Watch the complete Pento Town Season 2 film, finish a half-complete 6 × 10 board by dragging, turning and flipping the six loose friends, roll the 3D dice for a different hint, and follow the link to play the Pentomino App Series. |
+| [Paper boxes](box.html) | Print, cut, fold and glue: eight friends become a box without a lid, numbered like a die with one number missing. Colour and colouring-in PDFs for A4 and US Letter, plus an SVG for each friend. Opened from the scissors or the glue in the Toolbox. |
 | [Pento Toolbox](toolbox.html) | Discover sixteen animated tools in 3D. Play or pause their original Blender animations, orbit and zoom, and see their names in English or easy-to-read Japanese. |
 | [Pento Town](town.html) | Watch the twelve animated short stories, all in one film or one by one, then take the opening flight over the island and see it by day, at sunset and at night. |
 | [Pento Castles](castles.html) | Special campaign page: guess how many pieces built a clay castle, find the friends from Oz, try twelve castle challenges, then play the puzzle. Linked from the homepage’s Explore section. |
@@ -87,7 +88,7 @@ Three.js is loaded from jsDelivr (pinned to 0.170.0), and Google Fonts provides 
 The live site is [shonan-mlab.com/prom](https://shonan-mlab.com/prom/). **Every push to `main` publishes automatically**, including merged pull requests, through [the deploy workflow](.github/workflows/deploy.yml). Work on a branch and check it locally before merging.
 
 - The repository root is the site root. There is no build step.
-- Only web files tracked by Git are uploaded: HTML, CSS, JavaScript, JSON, GLB, images, fonts (WOFF2) and MP4. File and folder names may use only letters, numbers, `-` and `_`, plus the file extension. Other files are skipped and listed as a warning in the workflow run.
+- Only web files tracked by Git are uploaded: HTML, CSS, JavaScript, JSON, GLB, images, fonts (WOFF2), MP4 and PDF. File and folder names may use only letters, numbers, `-` and `_`, plus the file extension. Other files are skipped and listed as a warning in the workflow run.
 - The `blender/` folder is never published.
 - After uploading, the workflow checks that the live homepage matches this repository.
 - It needs the `SAKURA_DEPLOY_KEY` repository secret. To publish again without a new commit, run the workflow manually from the **Actions** tab.
@@ -105,6 +106,7 @@ pento-lab/
 ├── puzzle.html             # Hint Gallery
 ├── gomasu_utility_2d.html  # PentoFigure
 ├── gomasu_utility_3d.html  # PentoStack
+├── box.html                # Paper boxes to print (not in the main navigation)
 ├── toolbox.html            # Prop gallery (not in the main navigation)
 ├── discovery.html          # Four secret discovery activities
 ├── js/
@@ -176,3 +178,11 @@ The site is an independent creative companion to my dad's [Pentomino App Series 
 
 The earlier web experiment lived in the [original project repository](https://github.com/chichacha/psychic-pento-guacamole) under the internal codename Gomasu.
 
+## Paper boxes
+
+`data/box-kit/` holds the printable kit. Two scripts make it, so don't edit the files by hand:
+
+1. `scripts/trace-box-faces.py` traces the faces from the character models and pictures the scissors and glue. It runs in Blender, and is only needed again if the characters change.
+2. `python3 scripts/make-box-kit.py` works out the glue tabs and the numbers, then saves the SVGs and PDFs. The PDFs need Google Chrome. `SQUARE` and `TAB` near the top are sizes in millimetres.
+
+To show the film on `box.html`, put its YouTube ID in `data/box-film.json`. Until then the page shows `images/box-film.jpg` with “Film coming soon!”. That picture and the sharing picture `images/og-box.jpg` both come from the film’s thumbnail.
