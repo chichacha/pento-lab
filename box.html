@@ -11,8 +11,8 @@
   <meta property="og:url" content="https://shonan-mlab.com/prom/box.html">
   <meta property="og:title" content="かみの はこを つくろう — Make a paper box">
   <meta property="og:description" content="印刷して、切って、折って、はる。8人の仲間が箱になります。 / Print, cut, fold and glue: eight pentomino friends become a box.">
-  <meta property="og:image" content="https://shonan-mlab.com/prom/images/og_image.png">
-  <meta property="og:image:type" content="image/png">
+  <meta property="og:image" content="https://shonan-mlab.com/prom/images/og-box.jpg">
+  <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
@@ -30,9 +30,6 @@
     <section class="intro">
       <h1 data-ja="かみの はこを つくろう！">Make a paper box!</h1>
       <p data-ja="ふたの ない はこを ひらくと、ペントミノに なるよ。なかまの 8人は、はこに なれるんだ。">Open up a box without a lid and you get a pentomino. Eight of our friends can be a box.</p>
-    </section>
-    <section class="hint-film" id="box-film" hidden>
-      <div class="hint-film-player" id="box-player"></div>
     </section>
     <div class="box-layout">
       <section class="box-card">
@@ -57,6 +54,18 @@
       <li><strong data-ja="おる">Fold</strong><span data-ja="てんせんを おるよ。えが そとがわ。">Fold the dashed lines, with the picture outside.</span></li>
       <li><strong data-ja="はる">Glue</strong><span data-ja="のりしろに のりを つけて、うちがわに はろう。">Put glue on the tabs and tuck them inside.</span></li>
     </ol>
+    <section class="hint-film" aria-labelledby="box-film-title">
+      <div class="hint-film-player" id="box-player">
+        <img class="hint-film-poster" id="box-poster" src="images/box-film.jpg" width="1280" height="720" alt="" loading="lazy">
+        <span class="hint-film-status" style="left:72.5%" data-ja="どうが、もうすぐ！">Film coming soon!</span>
+      </div>
+      <div class="hint-film-caption">
+        <div>
+          <h2 id="box-film-title" data-ja="この はこ、ひらくと だあれ？">Who will this box become?</h2>
+          <p data-ja="サイコロの マイクと いっしょに、はこの なかみを あてよう！">Guess who is in each box with Mike the die!</p>
+        </div>
+      </div>
+    </section>
     <section class="box-friends">
       <h2 data-ja="1人だけ つくる">Just one friend</h2>
       <ul id="box-friends"></ul>
@@ -70,6 +79,6 @@
     <footer><a href="toolbox.html#scissors" data-ja="どうぐばこに もどる →">Back to the Toolbox →</a></footer>
   </main>
   <script>Pento.init();</script>
-  <script type="module" src="js/box.js"></script>
+  <script type="module" src="js/box.js?v=2"></script>
 </body>
 </html>

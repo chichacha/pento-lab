@@ -185,4 +185,4 @@ The earlier web experiment lived in the [original project repository](https://gi
 1. `scripts/trace-box-faces.py` traces the faces from the character models and pictures the scissors and glue. It runs in Blender, and is only needed again if the characters change.
 2. `python3 scripts/make-box-kit.py` works out the glue tabs and the numbers, then saves the SVGs and PDFs. The PDFs need Google Chrome. `SQUARE` and `TAB` near the top are sizes in millimetres.
 
-To show the film on `box.html`, put its YouTube ID in `data/box-film.json`. Until then the page leaves the film out.
+To show the film on `box.html`, put its YouTube ID in `data/box-film.json`. Until then the page shows `images/box-film.jpg` with “Film coming soon!”. That picture and the sharing picture `images/og-box.jpg` both come from the film’s thumbnail.
