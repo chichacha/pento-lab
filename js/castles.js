@@ -12,8 +12,6 @@ Pento.set(document.querySelector('meta[name="description"]'),
   'Twelve clay castles built from pentominoes. Guess the pieces, find the friends from Oz, then try the puzzle yourself.',
   'ペントミノでできた12のねんどのお城。ピースの数を予想して、オズの仲間をさがして、パズルにも挑戦しよう。', 'content');
 Pento.set(document.querySelector('title'), 'Pento Castles | Pento Lab', 'ペントのお城 | Pento Lab');
-// The puzzle pages open in the language chosen here.
-Pento.set($('go'), 'https://shonan-mlab.com/info/?lang=en', 'https://shonan-mlab.com/info/?lang=ja', 'href');
 $('sale').hidden = Date.now() >= Date.parse('2027-01-09T00:00:00+09:00');
 
 // Any YouTube link works: youtu.be/ID, /shorts/ID, watch?v=ID, or the ID alone.

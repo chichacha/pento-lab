@@ -5,6 +5,7 @@
   'use strict';
   const pages = [
     // file, English, Japanese
+    ['apps.html', 'Apps', 'アプリ'],
     ['models.html', 'The twelve', '12人の仲間'],
     ['town.html', 'Pento Town', 'ペントタウン'],
     ['castles.html', 'Castles', 'お城'],

@@ -12,6 +12,7 @@ A pentomino is a shape made from exactly five edge-connected squares. There are 
 
 | Experience | Description |
 | --- | --- |
+| [Apps](apps.html) | The four Pentomino Puzzle Series apps, with the right store for each device and the current sale. Apps, links and sale dates come from `/info/apps.json` on the live site; `data/apps.json` adds colours and facts and is the local fallback. |
 | [Meet the twelve](models.html) | Meet the original 3D characters, read their stories, select a friend from the interactive board and orbit around the sculpture. |
 | [Hint Gallery](puzzle.html) | Watch the complete Pento Town Season 2 film, finish a half-complete 6 × 10 board by dragging, turning and flipping the six loose friends, roll the 3D dice for a different hint, and follow the link to play the Pentomino App Series. |
 | [Make it with paper](box.html) | Two kits to print. The pentomino puzzle has twelve pieces, a 6 × 10 board and a starter board. The box kit folds eight friends into boxes without a lid, numbered like a die with one number missing. Colour and colouring-in PDFs for A4 and US Letter, plus an SVG of each page. Opened from the scissors or the glue in the Toolbox. |
@@ -102,6 +103,7 @@ pento-lab/
 ├── index.html              # Entry point
 ├── models.html             # Character gallery
 ├── town.html               # Pento Town image and film gallery
+├── apps.html               # Pentomino Puzzle Series apps
 ├── castles.html            # Pento Castles campaign page
 ├── puzzle.html             # Hint Gallery
 ├── gomasu_utility_2d.html  # PentoFigure
