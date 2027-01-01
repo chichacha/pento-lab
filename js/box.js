@@ -2,6 +2,7 @@
 const $ = id => document.getElementById(id);
 
 for (const el of document.querySelectorAll('[data-ja]')) Pento.set(el, el.textContent, el.dataset.ja);
+Pento.set($('box-poster'), 'Little Reach pops out of a box, next to Mike the die', 'はこから とびだす のびのびちゃんと、サイコロの マイク', 'alt');
 Pento.set($('box-stage'), 'Scissors and glue', 'はさみと のり', 'aria-label');
 
 // A4 almost everywhere, US Letter in North America.
@@ -39,7 +40,7 @@ for (const [letter, en, ja] of friends) {
   $('box-friends').append(item);
 }
 
-// The film appears once data/box-film.json has its YouTube ID.
+// A picture says "coming soon" until data/box-film.json has the YouTube ID.
 async function showFilm() {
   const response = await fetch('data/box-film.json');
   const id = response.ok ? (await response.json()).youtubeId : '';
@@ -50,8 +51,7 @@ async function showFilm() {
   frame.allowFullscreen = true;
   frame.referrerPolicy = 'strict-origin-when-cross-origin';
   Pento.set(frame, 'Who will this box become?', 'この はこ、ひらくと だあれ？', 'title');
-  $('box-player').append(frame);
-  $('box-film').hidden = false;
+  $('box-player').replaceChildren(frame);
 }
 
 async function showTools() {
