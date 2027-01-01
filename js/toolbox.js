@@ -1,5 +1,6 @@
 import { THREE, $, json, prop, displayAsset, createStage } from './scene.js';
 import { motionEnvelope, projectedEnvelope } from './toolbox-framing.js';
+import { createDiceGame } from './dice-game.js?v=3';
 import { getDiscovery, discoveryPath } from './discoveries.js';
 
 const from = new URLSearchParams(location.search).get('from');
@@ -155,7 +156,14 @@ function initStage() {
   }
 }
 
+// The dice have a game of their own. Their animation waits while it is open.
+const diceGame = createDiceGame({
+  onOpen: () => setPlaying(false),
+  onClose: () => setPlaying(!motionPreference.matches)
+});
+
 function showInfo(tool) {
+  diceGame.toolChanged(tool.id);
   $('tool-select').value = tool.id;
   Pento.set($('tool-name'), tool.name_en, tool.name_ja);
   for (const [id, button] of buttons) button.setAttribute('aria-pressed', String(id === tool.id));
