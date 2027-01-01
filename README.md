@@ -16,7 +16,7 @@ A pentomino is a shape made from exactly five edge-connected squares. There are 
 | [Solution gallery](puzzle.html) | Explore 2,339 arrangements of the twelve pieces on a 6 × 10 board. Browse, roll the 3D dice to shuffle, or autoplay the layouts and switch between front and angled views. |
 | [Pento Toolbox](toolbox.html) | Discover sixteen animated tools in 3D. Play or pause their original Blender animations, orbit and zoom, and see their names in English or easy-to-read Japanese. |
 | [Pento Town](town.html) | Explore the island by day, at sunset and at night, visit its landmarks, and watch the opening film and twelve animated short stories. |
-| [Pento Castles](castles.html) | Special campaign page: guess how many pieces built a clay castle, find the friends from Oz, try twelve castle challenges, then play the puzzle. Not linked from the homepage yet. |
+| [Pento Castles](castles.html) | Special campaign page: guess how many pieces built a clay castle, find the friends from Oz, try twelve castle challenges, then play the puzzle. Linked from the homepage’s Explore section. |
 | [Pento Discovery](discovery.html) | Four little secret activities: turn X, fit a square into U, collect routes with W, and discover F’s eight poses. |
 | [PentoFigure — 2D](gomasu_utility_2d.html) | Compose illustrations on a configurable grid. Rotate, flip, duplicate and arrange pieces; experiment with colour palettes and presentation settings. |
 | [PentoStack — 3D](gomasu_utility_3d.html) | Create spatial compositions by turning, tipping, rolling and stacking pieces. Orbit, zoom and capture the sculpture from different viewpoints with adjustable artwork framing or separate top-down floor plans. |
@@ -141,6 +141,7 @@ pento-lab/
     ├── town.json           # Town gallery and generated episode entries
     ├── short-story.json    # Bilingual story catalogue and YouTube copy
     ├── town-images/        # Optimized town renders
+    ├── home-images/        # Homepage card pictures, and the twelve characters
     ├── characters.json     # Bilingual names and stories, colours, orientations
     ├── props.json          # Prop IDs, bilingual names and model paths
     ├── props-models/       # Sixteen Blender GLB exports
@@ -158,7 +159,7 @@ pento-lab/
 - The shared loader caches character and prop GLBs separately by asset path and loads them on demand. The Toolbox loads its selected prop and plays its embedded GLB animation in a loop, with play/pause and manual orbit controls. Scroll the mouse wheel or pinch to zoom; with the 3D viewer focused, use + / − to zoom and Home to restore the initial view. Each tool’s oriented mesh bounds are sampled throughout its animation. The viewer fits the projected motion envelope to the current viewing angle and viewport, so its default framing is tight without clipping the performance; visitors who prefer reduced motion can start playback manually. On entry, each Discovery loads only its host character and matching tool(s) for the optional 3D preview. All four activities use cells from characters.json and work without WebGL. U compares the one-square widths with an optional on-screen unit ruler, then supports dragging or tapping the square into the gap. W draws and records the six shortest right/down routes on a notebook grid with a pencil marker. Each route is matched against the character designs under all rotations and reflections: two paths each match V, W and Z. Finishing a route reveals its character’s name and color, and the first route matching V or Z unlocks a guest card with an on-demand 3D preview and a link to that character’s profile. Clearing the collection hides the guests again. F collects the eight distinct rotations and reflections, with a quarter-turn angle guide and a separate row for each side. Flipping F turns it over about the horizontal axis (top and bottom exchange, columns stay the same). Collections are kept for the current visit only, and can be cleared using the activity controls. The original discovery.html remains X; #U, #W, and #F select the new experiences.
 - Piece identity comes from the pentomino letter in the data rather than the position of an entry in the JSON array.
 - The illustration tools automatically load the shared kit and use stand-in pieces if the asset is unavailable. Both support browser downloads, plus writing directly to a user-selected folder on compatible browsers.
-- To edit the language copy, see `js/i18n.js` for static text, `Pento.set` calls for changing UI messages, and `data/characters.json` for the character profiles.
+- To edit the language copy, see `js/i18n.js` for static text, `Pento.set` calls for changing UI messages, and `data/characters.json` for the character profiles. The homepage repeats the twelve names and quotes in `index.html`, so change them there too.
 
 ## Origins
 
