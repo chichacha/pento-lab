@@ -96,6 +96,10 @@ The live site is [shonan-mlab.com/prom](https://shonan-mlab.com/prom/). **Every 
 
 All internal links and runtime asset paths are relative, so the site also works from another folder or host. The social preview tags in each page are the exception: they use the full shonan-mlab.com address.
 
+## Visitor statistics
+
+Page visits and store-button taps on the Apps page are counted with [GoatCounter](https://pentolab.goatcounter.com), without cookies. The code is at the end of `js/menu.js`, so every page with the menu is counted. Only shonan-mlab.com is counted, not local previews. To leave out your own visits, open <https://shonan-mlab.com/prom/#toggle-goatcounter> once in each browser; opening it again turns counting back on.
+
 ## Repository structure
 
 ```text

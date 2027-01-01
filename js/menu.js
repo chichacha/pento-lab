@@ -46,3 +46,18 @@
   menu.append(row);
   document.currentScript.before(menu);
 })();
+
+/* Visitor statistics, without cookies: https://pentolab.goatcounter.com
+ * Only the live site is counted. To leave out your own visits, open any page with #toggle-goatcounter.
+ */
+(() => {
+  'use strict';
+  if (!/^(www\.)?shonan-mlab\.com$/.test(location.hostname)) return;
+  // Count /prom/ and /prom/index.html as one page, and ignore ?lang= and the like.
+  window.goatcounter = {path: (path) => path.split('?')[0].replace(/index\.html$/, '')};
+  const script = document.createElement('script');
+  script.async = true;
+  script.src = 'https://gc.zgo.at/count.js';
+  script.dataset.goatcounter = 'https://pentolab.goatcounter.com/count';
+  document.head.append(script);
+})();

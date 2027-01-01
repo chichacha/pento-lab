@@ -142,6 +142,8 @@
     const a = make('a', main ? 'store store-main' : 'store');
     a.target = '_blank';
     a.rel = 'noopener';
+    // Taps are counted by store and app, in one language. See the end of js/menu.js.
+    a.dataset.goatcounterClick = a.dataset.goatcounterTitle = `${names[0]}: ${app.name_e}`;
     Pento.set(a, en, ja, 'href');
     a.append(make('span', '', names[main ? 2 : 0], names[main ? 3 : 1]));
     if (!main && store === 'fire') a.append(make('b', '', 'Free', '無料'));
@@ -230,6 +232,7 @@
     showWayIn();
     showSale(sale);
     showApps(apps);
+    window.goatcounter?.bind_events?.(); // If it loaded before the buttons did.
     if (device === 'pc' || device === 'fire') {
       Pento.set($('fire-note'), site.fire_free_e, site.fire_free_j);
       $('fire-note').hidden = false;
