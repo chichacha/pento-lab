@@ -1,4 +1,16 @@
 {
+  "season": {
+    "youtubeId": "c0xE4JQ5o-8",
+    "aspectRatio": [
+      16,
+      9
+    ],
+    "poster": "data/town-images/season-1.webp",
+    "title": {
+      "en": "Season 1: all 12 episodes",
+      "ja": "シーズン1 全12話"
+    }
+  },
   "opening": {
     "youtubeId": "rgO5n8DNNPE",
     "aspectRatio": [
@@ -6,7 +18,6 @@
       10
     ],
     "poster": "data/town-images/pento-island.webp",
-    "placeholder": false,
     "title": {
       "en": "Pento Town opening film",
       "ja": "ペントタウン オープニング"
@@ -226,8 +237,8 @@
       "youtubeId": "wGp63HLEHyA",
       "thumbnail": null,
       "description": {
-        "en": "A little red car is stranded at a canal. I becomes a bridge and helps it cross.",
-        "ja": "橋のない運河で立ち往生する赤い車。Iが自分の体を橋にして、向こう岸へ渡るのを助けます。"
+        "en": "A little red car is stranded at a canal. Uncle Straight becomes a bridge and helps it cross.",
+        "ja": "橋のない運河で立ち往生する赤い車。まっすぐおじさんが自分の体を橋にして、向こう岸へ渡るのを助けます。"
       },
       "durationSeconds": 18
     },
@@ -256,8 +267,8 @@
       "youtubeId": "f4vXVMdEIUk",
       "thumbnail": null,
       "description": {
-        "en": "When Y's balloon gets stuck in a tree, L offers a little lift to help retrieve it.",
-        "ja": "Yの風船が木の枝に引っかかってしまいます。Lが踏み台になり、二人で風船を取り戻します。"
+        "en": "When Little Detour's balloon gets stuck in a tree, Little Reach offers a lift to help get it back.",
+        "ja": "はみだしくんの風船が木の枝に引っかかってしまいます。のびのびちゃんが踏み台になり、二人で風船を取り戻します。"
       },
       "durationSeconds": 19
     },
@@ -271,8 +282,8 @@
       "youtubeId": "bkBam1XHsLQ",
       "thumbnail": null,
       "description": {
-        "en": "X attempts a spectacular makeover, but rotational symmetry makes every spin look the same.",
-        "ja": "イメチェンコンテストに出場したX。何度回転しても同じ形に見えるため、ちょっと意外な方法で審査員を驚かせます。"
+        "en": "Uncle Center attempts a spectacular makeover, but rotational symmetry makes every spin look the same.",
+        "ja": "イメチェンコンテストに出場した、まんなかおじさん。何度回転しても同じ形に見えるため、ちょっと意外な方法で審査員を驚かせます。"
       },
       "durationSeconds": 28
     },
@@ -286,8 +297,8 @@
       "youtubeId": "3EwAX5yFiH8",
       "thumbnail": null,
       "description": {
-        "en": "U offers free hugs to everyone, although some friends need to turn around to find the perfect fit.",
-        "ja": "みんなにハグをプレゼントするU。すんなりはまる仲間もいれば、向きを変えてぴったりフィットする仲間もいます。"
+        "en": "Auntie Hug offers free hugs to everyone, although some friends need to turn around to find the perfect fit.",
+        "ja": "みんなにハグをプレゼントする、ぎゅーおばさん。すんなりはまる仲間もいれば、向きを変えてぴったりフィットする仲間もいます。"
       },
       "durationSeconds": 27
     },
@@ -301,8 +312,8 @@
       "youtubeId": "J-xkRci5xoU",
       "thumbnail": null,
       "description": {
-        "en": "V searches for a comfortable spot in a round café and discovers an unexpected little corner.",
-        "ja": "丸い家具ばかりのカフェにやってきたV。自分の形にぴったり合う、意外な居場所を見つけます。"
+        "en": "Auntie Corner searches for a comfortable spot in a round café and discovers an unexpected little corner.",
+        "ja": "丸い家具ばかりのカフェにやってきた、かどっこおばさん。自分の形にぴったり合う、意外な居場所を見つけます。"
       },
       "durationSeconds": 28
     },
@@ -316,8 +327,8 @@
       "youtubeId": "fsRjXhgbhEo",
       "thumbnail": null,
       "description": {
-        "en": "W patiently lays tiles, one at a time, creating a new path that connects two roads.",
-        "ja": "Wが一枚ずつ丁寧にタイルを敷き、2本の道路をつなぐ近道を作ります。"
+        "en": "Auntie Step patiently lays tiles, one at a time, creating a new path that connects two roads.",
+        "ja": "こつこつおばさんが一枚ずつ丁寧にタイルを敷き、2本の道路をつなぐ近道を作ります。"
       },
       "durationSeconds": 35
     },
@@ -331,8 +342,8 @@
       "youtubeId": "KjKuOdWJx9Q",
       "thumbnail": null,
       "description": {
-        "en": "F tries different orientations and accessories before heading out in a familiar favourite style.",
-        "ja": "鏡の前で向きを変えながら、さまざまな小物を試すF。最後はいつものお気に入りのスタイルで出かけます。"
+        "en": "Little Fidget tries different orientations and accessories before heading out in a familiar favourite style.",
+        "ja": "鏡の前で向きを変えながら、さまざまな小物を試す、くねくねちゃん。最後はいつものお気に入りのスタイルで出かけます。"
       },
       "durationSeconds": 20
     },
@@ -346,8 +357,8 @@
       "youtubeId": "0RhJfqKpTP0",
       "thumbnail": null,
       "description": {
-        "en": "Six friends try to take a group photo, but getting everyone into the picture takes a little more than moving one square.",
-        "ja": "6人で集合写真を撮ることに。全員の顔が写るように、あと1マスずれてみますが、なかなかうまくいきません。"
+        "en": "Six friends try to take a group photo. Auntie Tidy does her best to arrange everyone, but it takes a little more than moving one square.",
+        "ja": "6人で集合写真を撮ることに。しきりやおばさんがはりきってみんなを並べますが、あと1マスがなかなかうまくいきません。"
       },
       "durationSeconds": 24
     },
@@ -361,8 +372,8 @@
       "youtubeId": "2uc6qx3OAMw",
       "thumbnail": null,
       "description": {
-        "en": "P packs a picnic trunk so efficiently that it becomes too heavy to move, then finds a much simpler way to enjoy the picnic.",
-        "ja": "ピクニックの荷物を隙間なく詰め込んだP。でも、トランクが重すぎて運べません。そこで、もっと身軽に楽しむ方法を見つけます。"
+        "en": "Little Squeeze packs a picnic trunk so efficiently that it becomes too heavy to move, then finds a much simpler way to enjoy the picnic.",
+        "ja": "ピクニックの荷物を隙間なく詰め込んだ、ぎゅっとくん。でも、トランクが重すぎて運べません。そこで、もっと身軽に楽しむ方法を見つけます。"
       },
       "durationSeconds": 20
     },
@@ -376,8 +387,8 @@
       "youtubeId": "PPtay7opPXM",
       "thumbnail": null,
       "description": {
-        "en": "Y takes a different path at a fork in the road, discovers a delicious surprise and brings the other friends along.",
-        "ja": "Y字路で仲間とは違う道を選んだY。おいしいごちそうが並ぶ広場を見つけ、仲間たちも誘いに戻ります。"
+        "en": "Little Detour takes a different path at a fork in the road, discovers a delicious surprise and brings the other friends along.",
+        "ja": "Y字路で仲間とは違う道を選んだ、はみだしくん。おいしいごちそうが並ぶ広場を見つけ、仲間たちも誘いに戻ります。"
       },
       "durationSeconds": 25
     },
@@ -391,8 +402,8 @@
       "youtubeId": "HS3Jc4VrBEc",
       "thumbnail": null,
       "description": {
-        "en": "Z brings five separate square tables together into one large table so everyone can share a meal.",
-        "ja": "離れていた5つの正方形のテーブルを、Zのアイデアでひとつにつなげ、みんなで食事を楽しみます。"
+        "en": "Auntie Link brings five separate square tables together into one large table so everyone can share a meal.",
+        "ja": "離れていた5つの正方形のテーブルを、つなぎおばさんのアイデアでひとつにつなげ、みんなで食事を楽しみます。"
       },
       "durationSeconds": 29
     }

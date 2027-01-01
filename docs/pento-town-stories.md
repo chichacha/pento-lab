@@ -33,11 +33,11 @@ The Japanese titles and bilingual summaries are suggested editorial copy for the
 
 **Short description (EN)**
 
-A little red car is stranded at a canal. I becomes a bridge and helps it cross.
+A little red car is stranded at a canal. Uncle Straight becomes a bridge and helps it cross.
 
 **あらすじ（日本語）**
 
-橋のない運河で立ち往生する赤い車。Iが自分の体を橋にして、向こう岸へ渡るのを助けます。
+橋のない運河で立ち往生する赤い車。まっすぐおじさんが自分の体を橋にして、向こう岸へ渡るのを助けます。
 
 **YouTube title**
 
@@ -97,11 +97,11 @@ Five squares. Endless possibilities.
 
 **Short description (EN)**
 
-When Y's balloon gets stuck in a tree, L offers a little lift to help retrieve it.
+When Little Detour's balloon gets stuck in a tree, Little Reach offers a lift to help get it back.
 
 **あらすじ（日本語）**
 
-Yの風船が木の枝に引っかかってしまいます。Lが踏み台になり、二人で風船を取り戻します。
+はみだしくんの風船が木の枝に引っかかってしまいます。のびのびちゃんが踏み台になり、二人で風船を取り戻します。
 
 **YouTube title**
 
@@ -129,11 +129,11 @@ Five squares. Endless possibilities.
 
 **Short description (EN)**
 
-X attempts a spectacular makeover, but rotational symmetry makes every spin look the same.
+Uncle Center attempts a spectacular makeover, but rotational symmetry makes every spin look the same.
 
 **あらすじ（日本語）**
 
-イメチェンコンテストに出場したX。何度回転しても同じ形に見えるため、ちょっと意外な方法で審査員を驚かせます。
+イメチェンコンテストに出場した、まんなかおじさん。何度回転しても同じ形に見えるため、ちょっと意外な方法で審査員を驚かせます。
 
 **YouTube title**
 
@@ -161,11 +161,11 @@ Five squares. Endless possibilities.
 
 **Short description (EN)**
 
-U offers free hugs to everyone, although some friends need to turn around to find the perfect fit.
+Auntie Hug offers free hugs to everyone, although some friends need to turn around to find the perfect fit.
 
 **あらすじ（日本語）**
 
-みんなにハグをプレゼントするU。すんなりはまる仲間もいれば、向きを変えてぴったりフィットする仲間もいます。
+みんなにハグをプレゼントする、ぎゅーおばさん。すんなりはまる仲間もいれば、向きを変えてぴったりフィットする仲間もいます。
 
 **YouTube title**
 
@@ -195,11 +195,11 @@ Five squares. Endless possibilities.
 
 **Short description (EN)**
 
-V searches for a comfortable spot in a round café and discovers an unexpected little corner.
+Auntie Corner searches for a comfortable spot in a round café and discovers an unexpected little corner.
 
 **あらすじ（日本語）**
 
-丸い家具ばかりのカフェにやってきたV。自分の形にぴったり合う、意外な居場所を見つけます。
+丸い家具ばかりのカフェにやってきた、かどっこおばさん。自分の形にぴったり合う、意外な居場所を見つけます。
 
 **YouTube title**
 
@@ -227,11 +227,11 @@ Five squares. Endless possibilities.
 
 **Short description (EN)**
 
-W patiently lays tiles, one at a time, creating a new path that connects two roads.
+Auntie Step patiently lays tiles, one at a time, creating a new path that connects two roads.
 
 **あらすじ（日本語）**
 
-Wが一枚ずつ丁寧にタイルを敷き、2本の道路をつなぐ近道を作ります。
+こつこつおばさんが一枚ずつ丁寧にタイルを敷き、2本の道路をつなぐ近道を作ります。
 
 **YouTube title**
 
@@ -261,11 +261,11 @@ Five squares. Endless possibilities.
 
 **Short description (EN)**
 
-F tries different orientations and accessories before heading out in a familiar favourite style.
+Little Fidget tries different orientations and accessories before heading out in a familiar favourite style.
 
 **あらすじ（日本語）**
 
-鏡の前で向きを変えながら、さまざまな小物を試すF。最後はいつものお気に入りのスタイルで出かけます。
+鏡の前で向きを変えながら、さまざまな小物を試す、くねくねちゃん。最後はいつものお気に入りのスタイルで出かけます。
 
 **YouTube title**
 
@@ -293,11 +293,11 @@ Five squares. Endless possibilities.
 
 **Short description (EN)**
 
-Six friends try to take a group photo, but getting everyone into the picture takes a little more than moving one square.
+Six friends try to take a group photo. Auntie Tidy does her best to arrange everyone, but it takes a little more than moving one square.
 
 **あらすじ（日本語）**
 
-6人で集合写真を撮ることに。全員の顔が写るように、あと1マスずれてみますが、なかなかうまくいきません。
+6人で集合写真を撮ることに。しきりやおばさんがはりきってみんなを並べますが、あと1マスがなかなかうまくいきません。
 
 **YouTube title**
 
@@ -325,11 +325,11 @@ Five squares. Endless possibilities.
 
 **Short description (EN)**
 
-P packs a picnic trunk so efficiently that it becomes too heavy to move, then finds a much simpler way to enjoy the picnic.
+Little Squeeze packs a picnic trunk so efficiently that it becomes too heavy to move, then finds a much simpler way to enjoy the picnic.
 
 **あらすじ（日本語）**
 
-ピクニックの荷物を隙間なく詰め込んだP。でも、トランクが重すぎて運べません。そこで、もっと身軽に楽しむ方法を見つけます。
+ピクニックの荷物を隙間なく詰め込んだ、ぎゅっとくん。でも、トランクが重すぎて運べません。そこで、もっと身軽に楽しむ方法を見つけます。
 
 **YouTube title**
 
@@ -357,11 +357,11 @@ Five squares. Endless possibilities.
 
 **Short description (EN)**
 
-Y takes a different path at a fork in the road, discovers a delicious surprise and brings the other friends along.
+Little Detour takes a different path at a fork in the road, discovers a delicious surprise and brings the other friends along.
 
 **あらすじ（日本語）**
 
-Y字路で仲間とは違う道を選んだY。おいしいごちそうが並ぶ広場を見つけ、仲間たちも誘いに戻ります。
+Y字路で仲間とは違う道を選んだ、はみだしくん。おいしいごちそうが並ぶ広場を見つけ、仲間たちも誘いに戻ります。
 
 **YouTube title**
 
@@ -389,11 +389,11 @@ Five squares. Endless possibilities.
 
 **Short description (EN)**
 
-Z brings five separate square tables together into one large table so everyone can share a meal.
+Auntie Link brings five separate square tables together into one large table so everyone can share a meal.
 
 **あらすじ（日本語）**
 
-離れていた5つの正方形のテーブルを、Zのアイデアでひとつにつなげ、みんなで食事を楽しみます。
+離れていた5つの正方形のテーブルを、つなぎおばさんのアイデアでひとつにつなげ、みんなで食事を楽しみます。
 
 **YouTube title**
 

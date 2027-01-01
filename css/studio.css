@@ -13,9 +13,6 @@
 *{box-sizing:border-box}
 body{margin:0;background-image:linear-gradient(#dbe3f499 1px,transparent 1px),linear-gradient(90deg,#dbe3f499 1px,transparent 1px);background-size:24px 24px}
 .studio{max-width:1150px;margin:auto;padding:0 clamp(18px,5vw,52px) 50px}
-.mast{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;border-bottom:2px solid var(--ink);padding:17px 0 13px}
-.wordmark{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;font-weight:900;font-size:1.12rem;margin:0}
-.wordmark span{font-family:"Atkinson Hyperlegible",system-ui,sans-serif;font-size:.78rem;font-weight:700;letter-spacing:.095em;text-transform:uppercase}
 .hero{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(240px,1fr);align-items:center;gap:clamp(24px,5vw,58px);padding:clamp(34px,6vw,70px) 0 clamp(30px,5vw,52px)}
 .subtitle{font-family:"Shantell Sans","Zen Maru Gothic",system-ui,sans-serif;font-weight:700;font-size:clamp(1rem,2vw,1.3rem);margin:0 0 10px;color:#53618b}
 .hero h1{font-family:"Shantell Sans","Zen Maru Gothic",system-ui,sans-serif;font-size:clamp(2.35rem,5.1vw,4.25rem);line-height:1.13;letter-spacing:-.045em;margin:0 0 20px;font-weight:700;text-wrap:balance}

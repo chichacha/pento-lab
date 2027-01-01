@@ -26,11 +26,6 @@ button:hover:not(:disabled) { background: #f0e7df; border-color: #bfb0b1; }
 button[aria-pressed="true"]:not(.picker button) { background: var(--ink); color: white; border-color: var(--ink); }
 button:disabled { opacity: .45; cursor: not-allowed; }
 .shell { max-width: 1240px; padding: 0 clamp(1rem,4vw,3rem) 1.5rem; margin: auto; }
-.masthead { display:flex; align-items:center; justify-content:space-between; gap: .7rem 1.5rem; flex-wrap:wrap; padding: 1.1rem 0; border-bottom:1px solid var(--line); }
-.wordmark { text-decoration:none; font-size: 1.05rem; font-weight:900; }
-nav { display:flex; gap: .7rem 1.4rem; align-items:center; flex-wrap:wrap; }
-nav a { font-size:.9rem; font-weight:700; text-decoration:none; }
-nav a[aria-current="page"] { text-decoration:underline; }
 .intro { margin: 2rem 0 1.6rem; }
 h1 { line-height: 1.12; font-size: clamp(2rem,5vw,3.9rem); font-weight:900; margin: 0 0 .7rem; letter-spacing:-.055em; }
 .intro p { font-size:clamp(.98rem,2vw,1.14rem); color:var(--muted); margin:0; line-height:1.75; }
@@ -85,8 +80,6 @@ footer { margin-top:2rem; border-top:1px solid var(--line); padding:1rem 0; text
   .cast { max-width:560px; width:100%; margin:auto; }
 }
 @media(max-width: 440px) {
-  .masthead { padding:.9rem 0; }
-  nav { gap:.6rem 1rem; }
   .intro { margin:1.4rem 0 1.15rem; }
   .stage { height:350px; }
   .turn-controls button { padding:.5rem .65rem; font-size:.87rem; }
