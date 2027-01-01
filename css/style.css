@@ -68,10 +68,34 @@ footer { margin-top:2rem; border-top:1px solid var(--line); padding:1rem 0; text
 .level { background:#f1e9e1; padding:.4rem .8rem; border-radius:99px; font-weight:700; white-space:nowrap; }
 .puzzle-stage { aspect-ratio: 10 / 6.6; background:radial-gradient(ellipse,#fffdf8,#eee5dd); border-radius:20px; }
 .hint-stage { aspect-ratio: 21 / 9.8; }
-@media (max-width:700px) { .hint-stage { aspect-ratio: 12 / 14.3; } }
+@media (max-width:700px) { .hint-stage { aspect-ratio: 12 / 16.9; } }
 .solution-controls { padding:.8rem .25rem .25rem; }
-.hint-status { margin:.55rem 0 0; text-align:center; color:var(--muted); font-size:.85rem; }
-.hint-status:empty { display:none; }
+.hint-stage canvas { touch-action:pan-y; }
+/* A hidden way into the Toolbox, laid over the two dice under the board. */
+.dice-door { position:absolute; z-index:2; width:clamp(118px,21%,190px); aspect-ratio:2.1; transform:translate(-50%,-50%); border-radius:20px; }
+.dice-door[hidden] { display:none; }
+.dice-door.is-away { pointer-events:none; }
+.hint-top { display:flex; align-items:center; justify-content:space-between; gap:.5rem 1rem; flex-wrap:wrap; padding:0 .25rem .8rem; }
+.hint-number { margin:0; font-size:1.15rem; font-weight:900; font-variant-numeric:tabular-nums; }
+.hint-top .dice-button { background:#ffd23f; border-color:#d9ab14; }
+.hint-top .dice-button:hover:not(:disabled) { background:#ffdc66; }
+.hint-status { margin:0 0 .7rem; text-align:center; font-weight:700; line-height:1.5; min-height:1.5em; }
+.hint-pieces { display:flex; flex-wrap:wrap; justify-content:center; gap:.45rem; margin-top:.8rem; }
+.hint-pieces button { display:inline-flex; align-items:center; gap:.4rem; padding:.4rem .8rem; font-size:.88rem; }
+.hint-pieces .is-placed { opacity:.65; }
+.hint-dot { width:.85em; height:.85em; border-radius:.25em; border:1px solid #302b3240; }
+.hint-keys { display:none; margin:.7rem 0 0; text-align:center; color:var(--muted); font-size:.85rem; }
+.uses-keys .hint-pieces:focus-within + .hint-keys { display:block; }
+.puzzle-exhibit:not(.uses-keys) .hint-pieces button:focus-visible { outline:none; }
+.hint-status { text-wrap:balance; word-break:auto-phrase; }
+@media (max-width:700px) {
+  .hint-top { flex-wrap:nowrap; }
+  .hint-number { font-size:1rem; white-space:nowrap; }
+  .hint-top .dice-button { font-size:.84rem; padding-right:.7rem; }
+  .hint-top .dice-preview { width:44px; height:38px; }
+  .hint-pieces { display:grid; grid-template-columns:1fr 1fr; }
+  .hint-pieces button { justify-content:center; padding-inline:.4rem; }
+}
 .hint-app { border-top:1px solid var(--line); margin-top:.9rem; padding:.9rem .25rem .25rem; text-align:center; }
 .hint-app p { margin:0 0 .55rem; font-weight:700; }
 .hint-app-cta { display:inline-block; padding:.7rem 1.15rem; border-radius:100px; background:var(--ink); color:white; font-weight:700; text-decoration:none; }
