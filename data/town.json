@@ -1,4 +1,16 @@
 {
+  "season": {
+    "youtubeId": "c0xE4JQ5o-8",
+    "aspectRatio": [
+      16,
+      9
+    ],
+    "poster": "data/town-images/season-1.webp",
+    "title": {
+      "en": "Season 1: all 12 episodes",
+      "ja": "シーズン1 全12話"
+    }
+  },
   "opening": {
     "youtubeId": "rgO5n8DNNPE",
     "aspectRatio": [
@@ -6,7 +18,6 @@
       10
     ],
     "poster": "data/town-images/pento-island.webp",
-    "placeholder": false,
     "title": {
       "en": "Pento Town opening film",
       "ja": "ペントタウン オープニング"

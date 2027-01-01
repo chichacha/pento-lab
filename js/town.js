@@ -9,7 +9,6 @@ let activeImageIndex = 0;
 const status = $('#town-status');
 const episodes = $('#episode-gallery');
 const episodeStatus = $('#episodes-status');
-const openingPlayer = $('#opening-player');
 const dialog = $('#town-dialog');
 const episodeDialog = $('#episode-dialog');
 const episodePlayer = $('#episode-player');
@@ -85,42 +84,39 @@ function playOverlay(button) {
   button.append(icon);
 }
 
-function renderOpening(opening) {
-  if (!opening || !youtubeID(opening.youtubeId)) {
-    Pento.set($('#opening-status'), 'Opening film coming soon.', 'オープニングは制作中です。');
+// The season film at the top and the opening flight share one player.
+function renderFilm(figure, film, lead = false) {
+  const player = figure.querySelector('.town-opening-player');
+  if (!film || !youtubeID(film.youtubeId)) {
+    Pento.set(player.querySelector('.town-film-status'), 'Film coming soon.', '映像は準備中です。');
     return;
   }
-  const [w, h] = opening.aspectRatio || [16, 10];
+  const [w, h] = film.aspectRatio || [16, 9];
   if (Number.isFinite(w) && Number.isFinite(h) && w > 0 && h > 0) {
-    openingPlayer.style.aspectRatio = w + ' / ' + h;
-    if (w < h) openingPlayer.style.maxWidth = 'min(100%, 360px)';
+    player.style.aspectRatio = w + ' / ' + h;
   }
-  const title = opening.title || pair('Pento Town opening film', 'ペントタウン オープニング');
   const button = element('button', 'town-opening-play');
   button.type = 'button';
-  localize(button, opening.placeholder
-    ? pair('Play the preview video', '仮の映像を再生')
-    : pair('Play opening film', 'オープニングを再生'), 'aria-label');
-  if (opening.poster) {
+  localize(button, pair('Play ' + film.title.en, film.title.ja + 'を再生'), 'aria-label');
+  if (film.poster) {
     const img = element('img');
     img.alt = ''; // The button already has a descriptive accessible label.
-    img.src = opening.poster;
-    img.fetchPriority = 'high';
+    if (lead) img.fetchPriority = 'high';
+    else img.loading = 'lazy';
+    img.src = film.poster;
     img.addEventListener('error', () => img.remove(), { once: true });
     button.append(img);
   }
   playOverlay(button);
   button.addEventListener('click', () => {
-    const frame = iframeFor(opening.youtubeId, opening.placeholder
-      ? pair('Opening film preview video', 'オープニングの仮映像') : title);
-    openingPlayer.replaceChildren(frame);
+    const frame = iframeFor(film.youtubeId, film.title);
+    player.replaceChildren(frame);
     frame.focus();
   });
-  openingPlayer.replaceChildren(button);
-  const watch = $('#opening-watch');
-  watch.href = watchUrl(opening.youtubeId);
+  player.replaceChildren(button);
+  const watch = figure.querySelector('.town-film-watch');
+  watch.href = watchUrl(film.youtubeId);
   watch.hidden = false;
-  $('#opening-note').hidden = !opening.placeholder;
 }
 
 function updateLightbox(entry) {
@@ -307,10 +303,11 @@ function renderEpisode(entry) {
 
 async function loadTown() {
   try {
-    const response = await fetch('data/town.json');
+    const response = await fetch('data/town.json', { cache: 'no-cache' });
     if (!response.ok) throw new Error('Could not load town.json');
     const config = await response.json();
-    renderOpening(config.opening);
+    renderFilm($('#season-film'), config.season, true);
+    renderFilm($('#opening-film'), config.opening);
     if (Array.isArray(config.entries) && config.entries.length) {
       renderTownGallery(config.entries);
       status.hidden = true;
@@ -325,7 +322,7 @@ async function loadTown() {
     }
   } catch (error) {
     console.error(error);
-    if ($('#opening-status')) Pento.set($('#opening-status'), 'Could not load the film.', '映像を読み込めませんでした。');
+    for (const el of document.querySelectorAll('.town-film-status')) Pento.set(el, 'Could not load the film.', '映像を読み込めませんでした。');
     if (!status.hidden) Pento.set(status, 'The town could not be loaded. Please try again later.', 'まちをよみこめませんでした。またあとでためしてね。');
     if (!episodeStatus.hidden) Pento.set(episodeStatus, 'Could not load the episodes.', 'エピソードを読み込めませんでした。');
   }

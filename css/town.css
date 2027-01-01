@@ -66,6 +66,7 @@
   min-width: 0; margin: 0; padding: .65rem; background: var(--card);
   border: 1px solid var(--line); border-radius: 24px; box-shadow: 0 8px 30px #315b5612;
 }
+.town-flight { max-width: 760px; margin: 0 auto clamp(2rem, 4.5vw, 3.4rem); }
 .town-opening-player {
   display: grid; place-items: center; position: relative; aspect-ratio: 16 / 10;
   border-radius: 17px; background: #cfe1da; overflow: hidden; isolation: isolate;
@@ -79,6 +80,10 @@
 .town-opening-play img, .town-episode-play img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .town-opening-play::after, .town-episode-play::after { content: ""; position: absolute; inset: 0; background: #253b3920; }
 .town-opening-play:hover::after, .town-episode-play:hover::after { background: #253b3935; }
+/* The season cover is a pale group portrait: no tint, and a smaller button on phones. */
+#season-film .town-opening-play::after { background: transparent; }
+#season-film .town-opening-play:hover::after { background: #253b3912; }
+@media (max-width: 680px) { #season-film .town-play-icon { width: 46px; } }
 .town-play-icon {
   z-index: 1; display: grid; place-items: center; width: 68px; aspect-ratio: 1;
   border-radius: 50%; background: #fffdf9f5; color: var(--town-ink);
@@ -89,7 +94,7 @@
   border-bottom: 12px solid transparent; border-left: 19px solid currentColor; margin-left: 4px;
 }
 .town-opening-caption { display:flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .4rem 1rem; padding: .85rem .45rem .35rem; }
-.town-opening-caption h2 { font-size: 1.18rem; margin: 0; letter-spacing: -.025em; }
+.town-opening-caption h2, .town-opening-caption h3 { font-size: 1.18rem; margin: 0; letter-spacing: -.025em; }
 .town-opening-caption p { font-size: .83rem; color: var(--muted); margin: .25rem 0 0; }
 .town-opening-caption a, .town-channel, .town-episode-watch { font-size: .85rem; font-weight: 700; color: var(--town-ink); }
 .town-section { padding: clamp(1.8rem, 4.5vw, 3rem) 0; border-top: 1px solid var(--line); scroll-margin-top: 1.2rem; }
