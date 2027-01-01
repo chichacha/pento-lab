@@ -102,7 +102,7 @@ Makes 1080 × 1920 animations:
 
 ### Box film: `pento_box_film.py`
 
-Makes a 1920 × 1080 film of about 74 seconds. A box without a lid is five squares, so it opens flat into a pentomino. Mike the die hosts: eight of the twelve friends can be a box (F, L, N, T, W, X, Y, Z), and Uncle Straight shows why the others can't.
+Makes a 1920 × 1080 film of about two minutes. A box without a lid is five squares, so it opens flat into a pentomino. Mike the die hosts: eight of the twelve friends can be a box (F, L, N, T, W, X, Y, Z), and Uncle Straight shows why the others can't. Before each box opens there is time to guess, then a 3-2-1: `THINK` near the top of the script sets how long.
 
 1. **Build the film** makes a scene called "Box film". Press Space to watch it.
 2. **Test pictures** saves 12 small pictures in `box_film/test/`.

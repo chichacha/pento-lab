@@ -25,7 +25,7 @@ from mathutils import Vector
 WORDS = {
     "title": ("この はこ、ひらくと だあれ？", "Who will this box become?"),
     "again": ("つぎの はこは、だあれ？", "Same box. Who's next?"),
-    "more": ("もっと いるよ！", "And more!"),
+    "more": ("こんどは 5つ！ だれかな？", "Five more! Who are they?"),
     "can't": ("まっすぐおじさんも なれるかな？", "Can Uncle Straight be a box?"),
     "lids": ("あれ？　ふたが ふたつ！", "Oops! Two lids!"),
     "who": ("はこに なれるのは、だあれ？", "Who can be a box?"),
@@ -513,18 +513,25 @@ def font_file(s):
     return ""  # Blender's own font also has Japanese letters
 
 
+# in the picture: 0, 0 is the middle, 3.6 is the right edge and 2 is the top
+PLACES = {"top": (0, 1.48, 0.44), "bottom": (0, -1.5, 0.33), "right": (2.35, -0.55, 1.2), "low": (0, -1.65, 0.95)}
+
+
 def say(film, camera, t, until, words, place="top"):
-    """Words pinned to the camera. They pop in at t and out again at until."""
+    """Words pinned to the camera. They pop in at t, and out again at until.
+    place is a name from PLACES, or (left-right, up-down, size)."""
     language = film.s.language
-    if language == "NONE" and place != "count":
+    number = isinstance(words[0], str) and words[0].isdigit()
+    if language == "NONE" and not number:
         return
     ja, en = (w.replace("|", "\n") for w in words)
     lines = {"JA": [(ja, 1)], "EN": [(en, 1)], "BOTH": [(ja, 1), (en, 0.62)], "NONE": [(ja, 1)]}[language]
-    if place == "count":
+    if number:
         lines = lines[:1]
-    height, size = {"top": (1.48, 0.44), "bottom": (-1.5, 0.33), "count": (-1.6, 0.95)}[place]
-    holder = film.empty(f"Words {lines[0][0][:12]}", camera.obj, (0, height, -10))
-    write(film, holder, lines, size)
+    across, height, size = PLACES.get(place, place)
+    near = 0.35  # close to the camera, so that the floor never covers them
+    holder = film.empty(f"Words {lines[0][0][:12]}", camera.obj, (across * near, height * near, -10 * near))
+    write(film, holder, lines, size * near)
     pop(holder, t, until)
 
 
@@ -556,25 +563,13 @@ def pop(holder, t, until=None):
         appear(holder.children_recursive, until, t)
 
 
-def sign(film, name, loc, t, size=0.95):
-    """Words that stand on the floor."""
-    language = film.s.language
-    if language == "NONE":
-        return
-    ja, en = WORDS[name]
-    holder = film.empty(f"Sign {name}", None, loc)
-    holder.rotation_euler.x = math.radians(80)
-    write(film, holder, {"JA": [(ja, 1)], "EN": [(en, 1)], "BOTH": [(ja, 1), (en, 0.62)]}[language], size)
-    pop(holder, t)
-
-
-def guess(film, camera, mike, t):
+def guess(film, camera, mike, t, place="right"):
     """Time to think, and then 3, 2, 1. Gives back the time when the answer comes."""
     if THINK > 3.5:
         mike.jump(t + THINK - 1.6, 0.4)
     for i, number in enumerate("321"):
         start = t + THINK + i
-        say(film, camera, start, start + 0.95, (number, number), "count")
+        say(film, camera, start, start + 0.95, (number, number), place)
         mike.jump(start, 0.35)
     return t + THINK + 3
 
@@ -637,7 +632,7 @@ def many_boxes(film, camera, mike, backdrop, x, t):
     camera.at(t + 1.2, wide, 27.5, 24)
     mike.travel(t, (x - 9.7, -0.6, 0))
     mike.turn(t + 2.2, 52)
-    answer = guess(film, camera, mike, t + 2.6)
+    answer = guess(film, camera, mike, t + 2.6, "low")
     say(film, camera, t + 2.0, answer - 0.1, WORDS["more"])
     for i, friend in enumerate(friends):
         friend.knock(t + 2.6 + i * 0.12)
@@ -723,7 +718,7 @@ def everyone(film, camera, mike, backdrop, x, t):
                          ((columns[first] + columns[last]) / 2, 3.2, 1.5))
         step.modifiers[0].width = 0.25
     friends = {}
-    for row, y, z in (("TLNFIP", 3.0, 3.0), ("XWZYUV", 0.0, 0.0)):
+    for row, y, z in (("LNYFIP", 3.0, 3.0), ("XWZTUV", 0.0, 0.0)):
         for column, letter in zip(columns, row):
             friend = film.empty(f"{letter} Friend", None, (column, y, z))
             cubes, details = film.parts(letter)
@@ -742,12 +737,12 @@ def everyone(film, camera, mike, backdrop, x, t):
     mike.turn(t + 1.5, 25)
 
     # 1. everybody is standing there: who can be a box?
-    answer = guess(film, camera, mike, t + 2.2)
+    answer = guess(film, camera, mike, t + 2.2, "low")
     say(film, camera, t + 1.6, answer - 0.1, WORDS["who"])
 
     # 2. count the eight as they fold up into boxes
     film.marks.append((answer, "Count the eight"))
-    beat, order = 0.9, "TLNFXWZY"
+    beat, order = 0.9, "LNYFXWZT"
     done = answer + 0.4 + beat * len(order)
     back = done + 4.0
     say(film, camera, answer, done - 0.1, WORDS["count"])
@@ -781,7 +776,7 @@ def everyone(film, camera, mike, backdrop, x, t):
 
     # 3. eight boxes, and four friends still standing
     say(film, camera, done, back + 1.6, WORDS["eight"])
-    sign(film, "sign 8", ((columns[0] + columns[3]) / 2, -2.6, 0.45), done + 0.3)
+    say(film, camera, done + 0.3, None, WORDS["sign 8"], (-0.82, -1.35, 0.3))
     for i, letter in enumerate(order):
         hop(letter, back + 0.6 + (i % 4) * 0.1)
 
@@ -789,7 +784,7 @@ def everyone(film, camera, mike, backdrop, x, t):
     four = back + 2.0
     film.marks.append((four, "The other four"))
     say(film, camera, four, four + 4.0, WORDS["four"])
-    sign(film, "sign 4", ((columns[4] + columns[5]) / 2, -2.6, 0.45), four + 0.3)
+    say(film, camera, four + 0.3, None, WORDS["sign 4"], (1.95, -1.35, 0.3))
     for i, letter in enumerate("IPUV"):
         wiggle(friends[letter][0], four + 0.6 + i * 0.15, 5, 3, 0.18)
     camera.at(four + 4.0, view, 42, 10)
@@ -798,7 +793,7 @@ def everyone(film, camera, mike, backdrop, x, t):
     end = four + 4.3
     say(film, camera, end, end + 8.0, WORDS["paper"])
     mike.jump(end + 0.2, 1.2)
-    for row in ("TLNFIP", "XWZYUV"):
+    for row in ("LNYFIP", "XWZTUV"):
         for i, letter in enumerate(row):
             hop(letter, end + 0.9 + i * 0.12)
     camera.at(end + 7.9, view, 41.4, 10)
