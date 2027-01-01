@@ -109,6 +109,8 @@ Makes a 1920 × 1080 film of about two minutes. A box without a lid is five squa
 3. **Render the film** saves every frame in `box_film/frames/`. Press Esc to stop and press it again to continue. After changing the film, turn off **Skip pictures already saved**.
 4. **Make the video** joins them into `box_film/who-will-this-box-become.mp4`, with music if you chose a file.
 
+5. **Build the thumbnail** makes a separate scene, "Box thumbnail", for YouTube's cover picture. Move things as you like, then **Render the thumbnail** saves `box_film/thumbnail.jpg` with Cycles.
+
 Words can be Japanese, English, both or none. They are in `WORDS` and `NAMES` near the top of the script.
 
 ### Pento Town

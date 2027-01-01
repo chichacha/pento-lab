@@ -11,14 +11,16 @@ Mike the die shows box after box, and each one opens up and becomes a friend.
 4. Press Space to watch it. Then "Test pictures" for a quick look at how it renders.
 5. "Render the film" saves one picture per frame. You can stop with Esc and continue later.
 6. "Make the video" joins the pictures into one MP4 (with your music, if you chose a file).
+7. "Build the thumbnail" makes a separate scene for YouTube's cover picture, rendered with Cycles.
+   Move things as you like, then "Render the thumbnail".
 
-Build makes its own Scene called "Box film" and only ever replaces that one.
+The two Build buttons only ever replace their own scenes, "Box film" and "Box thumbnail".
 """
 import math
 import os
 
 import bpy
-from mathutils import Vector
+from mathutils import Matrix, Vector
 
 # ------------------------------------------------------------------ EDIT ME
 # What the film says: (Japanese, English). "|" is a line break.
@@ -32,6 +34,7 @@ WORDS = {
     "count": ("かぞえて みよう！", "Let's count them!"),
     "eight": ("この 8人は、はこに なれる！", "These eight can be a box!"),
     "four": ("この 4人は、かべが かさなっちゃう！", "These four can't: two sides overlap!"),
+    "thumbnail": ("このはこ|だあれ？", "Who's in|the box?"),
     "sign 8": ("はこに なれる 8人", "Can be a box"),
     "sign 4": ("なれない 4人", "Can't be a box"),
     "paper": ("かみで つくって みよう！", "Try it with paper!"),
@@ -61,7 +64,7 @@ CELLS = {
 FACE = {"F": (1, 0), "I": (0, 0), "L": (0, 0), "N": (1, 0), "T": (1, 0), "W": (0, 0), "X": (1, 1),
         "Y": (1, 0), "Z": (1, 0)}
 
-SCENE = "Box film"
+SCENE, COVER = "Box film", "Box thumbnail"
 LIBRARY = "PentoBox_Library"
 SIDE, THICK = 0.985, 0.06   # one square of a box, and how thick its walls are
 SLIM = 0.01                # how flat the cubes are before they puff up
@@ -219,6 +222,23 @@ class Film:
         top = list(body.children)
         cubes = [o for o in top if o.type == "MESH" and all(abs(d - 0.96) < 0.02 for d in mesh_size(o))]
         return cubes, [o for o in top if o not in cubes]
+
+    def tool(self, name, loc, height):
+        """A prop from data/props-models, standing on the floor and as tall as you say."""
+        place = self.empty(name.title(), None, loc)
+        inside = self.empty(f"{name.title()} size", place)
+        found = [o for o in self.model(f"props-models/{name}.glb")]
+
+        def where(obj):
+            return (where(obj.parent) if obj.parent else Matrix()) @ obj.matrix_basis
+        corners = [where(o) @ Vector(c) for o in found if o.type == "MESH" for c in o.bound_box]
+        low, high = [Vector([pick(p[i] for p in corners) for i in range(3)]) for pick in (min, max)]
+        for obj in [o for o in found if not o.parent]:
+            self.copy(obj, inside)
+        size = height / (high.z - low.z)
+        inside.scale = (size,) * 3
+        inside.location = -size * Vector(((low.x + high.x) / 2, (low.y + high.y) / 2, low.z))
+        return place
 
     def slab(self, name, size, mat, parent, loc):
         x, y, z = (v / 2 for v in size)
@@ -448,8 +468,8 @@ class Mike:
 
 
 # ------------------------------------------------------------------ STAGE, CAMERA AND WORDS
-def add_stage(film):
-    mat = material("Box backdrop", rgba("#ffffff"))
+def add_stage(film, name="Box backdrop", colour="#ffffff"):
+    mat = material(name, rgba(colour))
     bend = [(9 + 9 * math.sin(a), 9 - 9 * math.cos(a)) for a in (math.pi / 2 * i / 24 for i in range(25))]
     profile = [(-60, 0)] + bend + [(18, 90)]
     mesh = bpy.data.meshes.new("Backdrop")
@@ -745,6 +765,8 @@ def everyone(film, camera, mike, backdrop, x, t):
     beat, order = 0.9, "LNYFXWZT"
     done = answer + 0.4 + beat * len(order)
     back = done + 4.0
+    four = back + 2.0
+    end = four + 4.3
     say(film, camera, answer, done - 0.1, WORDS["count"])
     tiny = (0.001,) * 3
     for i, letter in enumerate(order):
@@ -776,23 +798,28 @@ def everyone(film, camera, mike, backdrop, x, t):
 
     # 3. eight boxes, and four friends still standing
     say(film, camera, done, back + 1.6, WORDS["eight"])
-    say(film, camera, done + 0.3, None, WORDS["sign 8"], (-0.82, -1.35, 0.3))
+    say(film, camera, done + 0.3, end, WORDS["sign 8"], (-0.82, -1.35, 0.3))
     for i, letter in enumerate(order):
         hop(letter, back + 0.6 + (i % 4) * 0.1)
 
     # 4. why the others can't
-    four = back + 2.0
     film.marks.append((four, "The other four"))
     say(film, camera, four, four + 4.0, WORDS["four"])
-    say(film, camera, four + 0.3, None, WORDS["sign 4"], (1.95, -1.35, 0.3))
+    say(film, camera, four + 0.3, end, WORDS["sign 4"], (1.95, -1.35, 0.3))
     for i, letter in enumerate("IPUV"):
         wiggle(friends[letter][0], four + 0.6 + i * 0.15, 5, 3, 0.18)
     camera.at(four + 4.0, view, 42, 10)
 
     # 5. your turn. The last seconds are quiet: room for YouTube's end screen
-    end = four + 4.3
     say(film, camera, end, end + 8.0, WORDS["paper"])
     mike.jump(end + 0.2, 1.2)
+    film.marks.append((end, "Your turn"))
+    for i, (name, across, height) in enumerate((("scissors", -1.5, 3.0), ("glue", 1.5, 2.3))):
+        spot = (x + across, -7, 0)
+        tool = film.tool(name, spot, height)
+        pop(tool, end + 0.3 + i * 0.3)
+        for beat in (1.6, 4.0):
+            leap(tool, end + beat + i * 0.25, spot, spot, 0.7, 0.55)
     for row in ("LNYFIP", "XWZTUV"):
         for i, letter in enumerate(row):
             hop(letter, end + 0.9 + i * 0.12)
@@ -813,34 +840,108 @@ def tell_story(film):
 
 
 # ------------------------------------------------------------------ BUILD AND RENDER
-def build(settings):
-    old = bpy.data.scenes.get(SCENE)
-    scene = bpy.data.scenes.new("Box film (new)")
-    film = Film(scene, settings)
-    window = bpy.context.window
-    if window:
-        window.scene = scene
-    if old:  # only ever replace our own scene, and tidy up what it used
-        for name, value in settings_of(old).items():
-            setattr(scene.pento_box, name, value)
-        film.s = scene.pento_box
+def fresh_scene(name, settings):
+    """An empty scene with this name. It replaces only the one we built before."""
+    old = bpy.data.scenes.get(name)
+    scene = bpy.data.scenes.new(f"{name} (new)")
+    for setting, value in settings_of(settings.id_data).items():
+        setattr(scene.pento_box, setting, value)
+    if bpy.context.window:
+        bpy.context.window.scene = scene
+    if old:
         for obj in list(old.collection.all_objects):
             bpy.data.objects.remove(obj)
         bpy.data.scenes.remove(old)
-        for name in ("Box backdrop",):
-            if bpy.data.materials.get(name):
-                bpy.data.materials.remove(bpy.data.materials[name])
-    else:
-        for name, value in settings_of(settings.id_data).items():
-            setattr(scene.pento_box, name, value)
-        film.s = scene.pento_box
-    scene.name = SCENE
+        backdrop = bpy.data.materials.get("Box backdrop" if name == SCENE else "Box cover")
+        if backdrop:
+            bpy.data.materials.remove(backdrop)
+    scene.name = name
+    return scene
+
+
+def build(settings):
+    data_folder(settings)  # complain before anything is replaced
+    scene = fresh_scene(SCENE, settings)
+    film = Film(scene, scene.pento_box)
     end = tell_story(film)
     scene.frame_start, scene.frame_end = 1, frame_at(end)
     for t, name in film.marks:
         scene.timeline_markers.new(name, frame=frame_at(t))
     render_settings(scene)
     scene.frame_set(1)
+    return scene
+
+
+def build_thumbnail(settings):
+    """One still picture: Little Reach pops out of a box, and Mike asks who it is."""
+    data_folder(settings)
+    scene = fresh_scene(COVER, settings)
+    film = Film(scene, scene.pento_box)
+    add_stage(film, "Box cover", "#8FD3F4")
+    for light in [o.data for o in scene.collection.objects if o.type == "LIGHT"]:
+        light.energy *= 0.85
+    camera = Camera(film)
+    camera.target.location, camera.obj.location = (0, 0, 1.5), (0, 0, 9.2)
+    camera.target.rotation_euler.x = math.radians(90 - 13)
+
+    place = film.empty("Open box", None, (1.55, 0, 0))
+    box = Friend(film, "X", 0, body=False)  # four walls round the bottom, like a flower
+    box.stand.parent, middle = place, box.spot[box.bottom]
+    box.stand.location = (-middle.x, -middle.z, 0.5)
+    place.scale, place.rotation_euler.z = (1.2,) * 3, math.radians(-12)
+    for hinge, folded, _ in box.hinges:  # the front stays up, and the others fall open
+        front = folded[0] < 0
+        hinge.rotation_euler = [a * (0.97 if front else 0.66) for a in folded]
+    yellow = film.parts("L")[0][0].data.materials[0]
+    for side in box.sides[1::2]:  # the insides
+        side.data.materials[0] = yellow
+    star = film.empty("Little Reach", place, (0, 0, -1.25 * 0.82))
+    star.scale, star.rotation_euler.y = (0.82,) * 3, math.radians(5)
+    cubes, details = film.parts("L")
+    for part in cubes + details:  # only the top of Little Reach fits in the box
+        low = part.location.z < 1.2 and part.location.length > 0
+        if not low:
+            film.copy(part, star).location.x += 0.5
+
+    mike = Mike(film, (-1.9, -0.45, 0), 0.66)
+    mike.body.animation_data_clear()
+    mike.body.rotation_euler = (0, math.radians(-4), math.radians(30))
+
+    near = 0.35
+    ja, en = WORDS["thumbnail"]
+    big = {"JA": ja, "BOTH": ja, "EN": en, "NONE": ""}[scene.pento_box.language].split("|")
+    lines = [(big[0], 0.66), (big[1], 0.98)] if len(big) > 1 else [(big[0], 0.5)]
+    if scene.pento_box.language == "BOTH":
+        lines.append((en.replace("|", " "), 0.4))
+    height = 1.86
+    for body, size in lines:
+        height -= size * 0.9
+        # the words, and white copies in a ring behind them: a smooth white edge
+        edge = [(math.cos(a) * size * 0.085, math.sin(a) * size * 0.085, -10.05 - i * 0.001, "#ffffff")
+                for i, a in enumerate(math.tau * n / 24 for n in range(24))]
+        for right, up, depth, colour in [(0, 0, -10, INK)] + edge:
+            curve = bpy.data.curves.new("Words", "FONT")
+            curve.body, curve.size, curve.align_x = body, size * near, "CENTER"
+            if font_file(scene.pento_box):
+                curve.font = bpy.data.fonts.load(font_file(scene.pento_box), check_existing=True)
+            curve.bevel_depth, curve.bevel_resolution = size * near * 0.014, 2  # a little bolder
+            curve.materials.append(material(f"Box words {colour}", rgba(colour), glow=True))
+            words = film.add(bpy.data.objects.new("Words", curve), camera.obj, ((right - 1.72) * near, (height + up) * near, depth * near))
+            words.visible_shadow = False
+        height -= size * 0.18
+
+    r = scene.render
+    r.engine = "CYCLES"
+    scene.cycles.samples, scene.cycles.use_denoising = 256, True
+    gpu = bpy.context.preferences.addons.get("cycles")
+    if gpu and gpu.preferences.compute_device_type != "NONE":
+        scene.cycles.device = "GPU"
+    r.resolution_x, r.resolution_y, r.resolution_percentage = 1920, 1080, 100
+    scene.view_settings.view_transform = "Standard"
+    if hasattr(r.image_settings, "media_type"):
+        r.image_settings.media_type = "IMAGE"
+    r.image_settings.file_format, r.image_settings.color_mode, r.image_settings.quality = "JPEG", "RGB", 92
+    r.filepath = os.path.join(scene.pento_box.out, "thumbnail.jpg")
     return scene
 
 
@@ -1027,6 +1128,41 @@ class PENTO_OT_box_video(bpy.types.Operator):
         return {"FINISHED"}
 
 
+class PENTO_OT_box_cover(bpy.types.Operator):
+    bl_idname = "pento_box.cover"
+    bl_label = "Build the thumbnail"
+    bl_description = "Make the scene for YouTube's cover picture. Replaces the last one you built"
+
+    def execute(self, context):
+        try:
+            build_thumbnail(context.scene.pento_box)
+        except ValueError as problem:
+            self.report({"ERROR"}, str(problem))
+            return {"CANCELLED"}
+        for area in context.window.screen.areas if context.window else []:
+            if area.type == "VIEW_3D":
+                area.spaces.active.region_3d.view_perspective = "CAMERA"
+        return {"FINISHED"}
+
+
+class PENTO_OT_box_cover_render(bpy.types.Operator):
+    bl_idname = "pento_box.cover_render"
+    bl_label = "Render the thumbnail"
+    bl_description = "Save the cover picture with Cycles, exactly as the scene is now"
+
+    def execute(self, context):
+        scene = bpy.data.scenes.get(COVER)
+        if not scene:
+            self.report({"ERROR"}, "Press Build the thumbnail first")
+            return {"CANCELLED"}
+        if scene.render.filepath.startswith("//") and not bpy.data.filepath:
+            self.report({"ERROR"}, "Save your .blend first, so the picture has a home")
+            return {"CANCELLED"}
+        bpy.ops.render.render(write_still=True, scene=scene.name)
+        self.report({"INFO"}, f"Saved {bpy.path.abspath(scene.render.filepath)}")
+        return {"FINISHED"}
+
+
 class PENTO_PT_box(bpy.types.Panel):
     bl_label = "Who will this box become?"
     bl_space_type = "VIEW_3D"
@@ -1046,10 +1182,13 @@ class PENTO_PT_box(bpy.types.Panel):
         layout.separator()
         layout.prop(s, "music")
         layout.operator("pento_box.video", icon="FILE_MOVIE")
+        layout.separator()
+        layout.operator("pento_box.cover", icon="IMAGE_PLANE")
+        layout.operator("pento_box.cover_render", icon="RENDER_STILL")
 
 
 CLASSES = (PentoBoxSettings, PENTO_OT_box_build, PENTO_OT_box_test, PENTO_OT_box_render, PENTO_OT_box_video,
-           PENTO_PT_box)
+           PENTO_OT_box_cover, PENTO_OT_box_cover_render, PENTO_PT_box)
 
 
 def register():
