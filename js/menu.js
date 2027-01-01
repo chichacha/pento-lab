@@ -8,7 +8,7 @@
     ['models.html', 'The twelve', '12人の仲間'],
     ['town.html', 'Pento Town', 'ペントタウン'],
     ['castles.html', 'Castles', 'お城'],
-    ['puzzle.html', 'Solutions', '解のギャラリー'],
+    ['puzzle.html', 'Hint Gallery', 'ヒントギャラリー'],
     ['gomasu_utility_2d.html', 'PentoFigure', 'PentoFigure'],
     ['gomasu_utility_3d.html', 'PentoStack', 'PentoStack']
   ];
