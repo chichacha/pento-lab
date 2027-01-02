@@ -143,7 +143,7 @@ pento-lab/
 │   ├── utility.css         # PentoFigure and PentoStack
 │   ├── menu.css            # The menu at the top of every page
 │   └── i18n.css            # Language switch styling
-├── brand/                  # Every version of the logo (SVG and PNG)
+├── brand/                  # Every version of the logo (SVG and PNG, and 3D in logo-3d/)
 ├── web/                    # Browser tab and home-screen icons
 ├── docs/
 │   └── pento-town-stories.md # Editorial episode guide and YouTube copy
