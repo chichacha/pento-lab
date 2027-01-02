@@ -10,6 +10,7 @@ Each script is a single file that adds its own tab to Blender's sidebar. There i
 | --- | --- | --- |
 | The twelve characters, puzzle board, website models, YouTube banner and profile pictures | [`pento_char.py`](pento_char.py) | Characters |
 | Sixteen maths and stationery props, still or animated | [`math_props.py`](math_props.py) | Pento Props |
+| The Pento Lab logo in 3D, still or animated, for films and .glb files | [`pento_logo.py`](pento_logo.py) | Pento Logo |
 | Link-preview (Open Graph) images for the website | [`pento_og.py`](pento_og.py) | Pento OGP |
 | Vertical videos for YouTube Shorts and Instagram Reels | [`pento_reels.py`](pento_reels.py) | Pento Reels |
 | The widescreen film "Who will this box become?" for YouTube and the website | [`pento_box_film.py`](pento_box_film.py) | Pento Box |
@@ -54,10 +55,11 @@ solutions CSV ──► pento_char.py ──► data/models/*.glb, solutions.jso
                                            └──► pento_town_merger.py ──► pento_town_intro.py
 
 math_props.py ──► data/props-models/*.glb ──► website
+pento_logo.py ──► brand/logo-3d/*.glb
 blueprint_me.py ──► drawings, home data (JSON + CSV)
 ```
 
-The models are already in this repository, so you only need `pento_char.py` when you want to change the characters. `math_props.py` and `blueprint_me.py` work without any other files.
+The models are already in this repository, so you only need `pento_char.py` when you want to change the characters. `math_props.py`, `pento_logo.py` and `blueprint_me.py` work without any other files.
 
 ## The scripts
 
@@ -80,6 +82,16 @@ Pencil, eraser, ruler, two set squares, protractor, compass, notebook, paper cli
 - **Add this prop** puts it at the 3D cursor. **Build a stage for this prop** makes a separate scene with a camera and lights.
 - **Export all as GLB** saves one file per prop in `props/`. **Render frames** saves numbered images in `prop_frames/`.
 - Props match the scale of scenes made by `pento_og.py` and `pento_reels.py`. Add them last, because rebuilding those scenes removes them.
+
+### 3D logo: `pento_logo.py`
+
+The logo with real depth and soft edges, in one line, two lines or only the P, and in navy or white. Tick **Animated** and it builds itself in 4.5 seconds: the cubes drop in, the smile lands last, the letters pop up, and the smile jumps for joy.
+
+- **Add the logo** puts it at the 3D cursor of the scene you are in. Move or resize the empty called "Pento Logo" and everything comes along.
+- **Build a stage** makes a scene called "Logo" with a camera and lights. **Render** saves numbered PNGs in `logo_frames/`. Tick **See-through background** before building to lay the logo over a film.
+- **Export all as GLB** saves 12 files in `logo/`: every shape in both colours, still and animated. Finished copies are in [`brand/logo-3d/`](../../brand/logo-3d).
+
+Colours, depth and timing are under `EDIT ME`.
 
 ### Link-preview images: `pento_og.py`
 
@@ -175,6 +187,7 @@ Exports do not change the website until you copy them into place:
 | --- | --- |
 | `models/*.glb`, `models/solutions.json` | `data/models/` |
 | `props/*.glb` | `data/props-models/` |
+| `logo/*.glb` | `brand/logo-3d/` |
 | A chosen `og/og-<page>-<variation>.jpg` | `images/og-<page>.jpg` |
 | Town stills, resized for the web | `data/town-images/`, with an entry in `data/town.json` |
 

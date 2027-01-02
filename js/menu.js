@@ -24,7 +24,20 @@
     const a = document.createElement('a');
     a.href = file;
     if (file === here) a.setAttribute('aria-current', 'page');
-    Pento.set(a, en, ja);
+    if (en) Pento.set(a, en, ja);
+    return a;
+  }
+
+  // The logo, which leads home. All its versions are in brand/.
+  function logo(className) {
+    const a = link('index.html');
+    a.className = className;
+    const image = document.createElement('img');
+    image.src = 'brand/logo-horizontal/pento-lab-horizontal-navy.svg';
+    image.width = 5154;
+    image.height = 1040;
+    image.alt = 'Pento Lab';
+    a.append(image);
     return a;
   }
 
@@ -32,8 +45,7 @@
   menu.className = 'site-menu';
   Pento.set(menu, 'Pento Lab pages', 'Pento Labのページ', 'aria-label');
 
-  const home = link('index.html', 'Pento Lab');
-  home.className = 'site-menu-home';
+  const home = logo('site-menu-home');
 
   const list = document.createElement('ul');
   for (const page of pages) {
@@ -57,7 +69,7 @@
   label.id = 'site-tools-label';
   Pento.set(label, 'Drawing tools', 'お絵描きの道具');
   footer.setAttribute('aria-labelledby', label.id);
-  footer.append(label, ...tools.map((tool) => link(...tool)));
+  footer.append(logo('site-tools-home'), label, ...tools.map((tool) => link(...tool)));
   document.addEventListener('DOMContentLoaded', () => document.body.append(footer));
 })();
 
