@@ -143,6 +143,8 @@ pento-lab/
 │   ├── utility.css         # PentoFigure and PentoStack
 │   ├── menu.css            # The menu at the top of every page
 │   └── i18n.css            # Language switch styling
+├── brand/                  # Every version of the logo (SVG and PNG)
+├── web/                    # Browser tab and home-screen icons
 ├── docs/
 │   └── pento-town-stories.md # Editorial episode guide and YouTube copy
 ├── scripts/
@@ -176,6 +178,7 @@ pento-lab/
 - Piece identity comes from the pentomino letter in the data rather than the position of an entry in the JSON array.
 - The illustration tools automatically load the shared kit and use stand-in pieces if the asset is unavailable. Both support browser downloads, plus writing directly to a user-selected folder on compatible browsers.
 - The menu on every page comes from the list at the top of `js/menu.js`. Add, rename or reorder pages there, in both languages.
+- The logo at the top and bottom of every page is `brand/logo-horizontal/pento-lab-horizontal-navy.svg`, added by `js/menu.js`. `brand/` holds every version of the logo. `web/` holds the browser tab and home-screen icons, linked from each page’s `<head>`; copy those lines into any new page.
 - To edit the language copy, see `js/i18n.js` for static text, `Pento.set` calls for changing UI messages, and `data/characters.json` for the character profiles. The homepage repeats the twelve names and quotes in `index.html`, so change them there too.
 
 ## Origins
