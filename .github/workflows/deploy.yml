@@ -23,7 +23,8 @@ jobs:
       - name: Pack the site
         run: |
           # blender/ は制作用なので公開しない (Blender sources are not part of the site)
-          git -c core.quotepath=off ls-files -- . ':!blender' > all.txt
+          # PDF は、サーバー側で受け取れるようになるまで送らない。再開: ':!*.pdf' を消し、js/box.js の pdfsReady を true に
+          git -c core.quotepath=off ls-files -- . ':!blender' ':!*.pdf' > all.txt
           grep -E '^([A-Za-z0-9_-]+/)*[A-Za-z0-9_-]+\.(html|css|js|json|glb|png|jpg|webp|svg|gif|ico|woff2|mp4|pdf)$' all.txt > send.txt
           grep -vxFf send.txt all.txt | grep -vE '(^|/)(README\.md|LICENSE|\.git[a-z]*)$|^\.github/' > skipped.txt || true
           if [ -s skipped.txt ]; then
