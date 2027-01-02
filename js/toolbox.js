@@ -1,6 +1,6 @@
 import { THREE, $, json, prop, displayAsset, createStage } from './scene.js';
 import { motionEnvelope, projectedEnvelope } from './toolbox-framing.js';
-import { createDiceGame } from './dice-game.js?v=3';
+import { createDiceGame } from './dice-game.js?v=4';
 import { getDiscovery, discoveryPath } from './discoveries.js';
 
 const from = new URLSearchParams(location.search).get('from');

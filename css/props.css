@@ -238,30 +238,59 @@
 .guest-name {padding:.6rem .4rem .6rem .55rem;font-size:.84rem;line-height:1.4;font-weight:800;overflow-wrap:anywhere}
 .guest-arrow {padding-right:.55rem;font-weight:900;font-size:.91rem}
 
-/* "Who's hiding behind?" — the dice game in the Toolbox. */
+/* "The secret of the dice" — the dice game in the Toolbox. */
 .dice-invite[hidden],.dice-game[hidden],.dice-stage[hidden]{display:none}
 .dice-invite{margin:.8rem 0 0}
 .dice-go{background:#ffd23f;border-color:#d9ab14;font-size:1.05rem;padding:.75rem 1.4rem}
 a.dice-go{display:inline-block;border:1px solid #d9ab14;border-radius:100px;font-weight:700;text-decoration:none}
 .dice-go:hover:not(:disabled){background:#ffdc66;border-color:#d9ab14}
 .is-playing>:is(.tool-stage,.turn-controls,.hint,.tool-info){display:none}
-.dice-game-top{display:flex;justify-content:space-between;align-items:center;gap:.5rem 1rem;flex-wrap:wrap;margin-bottom:.8rem}
-.dice-game-top h2{margin:0;font-size:clamp(1.3rem,2.5vw,1.7rem)}
-.dice-game-top button{font-size:.88rem}
-.dice-speaker{display:inline-block;position:relative;z-index:1;margin:0 0 -.75rem 1rem;padding:.15rem .8rem;border-radius:100px;background:#ffd23f;font-size:.9rem;font-weight:900}
-.dice-speaker:has(+.from-pink){background:#f0b6df}
-.dice-say{position:relative;margin:0 0 1rem;padding:.85rem 1.1rem;border:2px solid #d9cfd2;border-radius:20px;background:#fff;font-size:1.2rem;font-weight:900;line-height:1.5;min-height:calc(3em + 1.7rem);display:flex;align-items:center;text-wrap:balance}
+.dice-game-top{display:flex;justify-content:space-between;align-items:flex-end;gap:.5rem 1rem}
+.dice-game-top button{font-size:.88rem;margin-bottom:.5rem}
+.dice-speaker{position:relative;z-index:1;margin:0 0 -.75rem 1rem;padding:.15rem .8rem;border-radius:100px;background:#ffd23f;font-size:.9rem;font-weight:900}
+.dice-game:has(.from-pink) .dice-speaker{background:#f0b6df}
+.dice-say{position:relative;margin:0 0 1rem;padding:.9rem 1.1rem .8rem;border:2px solid #d9cfd2;border-radius:20px;background:#fff;font-size:clamp(1.3rem,2.5vw,1.7rem);font-weight:900;line-height:1.35}
 .dice-say::after{content:"";position:absolute;left:18%;bottom:-10px;width:16px;height:16px;background:#fff;border:solid #d9cfd2;border-width:0 2px 2px 0;transform:rotate(45deg)}
 .dice-say.from-pink::after{left:62%}
-.dice-stage{height:clamp(220px,26vw,320px);cursor:default;touch-action:auto;background:radial-gradient(ellipse,#fffdfb,#f6dfe9)}
-.dice-keys{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:.6rem;margin-top:1rem;min-height:60px;outline:none}
+.dice-game{scroll-margin-top:.6rem}
+.dice-hint{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.dice-stage{height:clamp(210px,24vw,300px);cursor:default;touch-action:auto;background:radial-gradient(ellipse,#fffdfb,#f6dfe9)}
+.dice-face{display:block;width:44px;height:44px;flex:none}
+.dice-face rect{fill:#fff;stroke:#22356f;stroke-width:5}
+.dice-face.is-hiding rect{fill:#ffd23f;stroke-dasharray:13 9}
+.dice-face.is-smile rect{fill:#f5b8d0}
+.dice-sums{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:clamp(.6rem,1.6vw,1.2rem)}
+.dice-sums[hidden],.dice-pairs[hidden]{display:none}
+.dice-sums p{display:flex;align-items:center;gap:clamp(.4rem,1.2vw,.8rem);margin:0;color:#22356f}
+.dice-sums .dice-face{width:clamp(76px,8.4vw,104px);height:auto}
+.dice-sums i{font-style:normal;font-size:2rem;font-weight:900}
+.dice-total{display:grid;place-items:center;width:clamp(64px,7vw,84px);aspect-ratio:1;border:3px dashed #22356f;border-radius:50%;background:#ffd23f;font-size:2.4rem;font-weight:900}
+.dice-total.is-found{border-style:solid}
+.dice-count{animation:dice-count .01s both;animation-delay:calc(var(--i)*.28s)}
+.dice-keys{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:.6rem;margin-top:.8rem;min-height:64px;outline:none}
 .dice-number{width:58px;height:58px;padding:0;border:2px solid #b98aa6;border-radius:16px;font-size:1.5rem;font-weight:900}
-.dice-number.is-tried{opacity:.4}
-.dice-pairs{display:flex;flex-wrap:wrap;justify-content:center;gap:.6rem;margin:.9rem 0 0;padding:0;min-height:2.6rem;list-style:none;font-size:1.15rem;font-weight:900}
-.dice-pairs li{padding:.35rem .9rem;border-radius:12px;background:#f6dfe9}
+.dice-number.is-face{border:0;background:none;display:grid;place-items:center}
+.dice-number.is-face .dice-face{width:58px;height:58px}
+.dice-number.is-face:hover .dice-face rect{fill:#fff3c9}
+.dice-number.is-tried{opacity:.35}
+.dice-pairs{display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem;margin:.8rem 0 0;padding:0;list-style:none;font-size:1.15rem;font-weight:900;color:#22356f}
+.dice-pairs li{display:flex;align-items:center;gap:.25rem;padding:.3rem .5rem;border-radius:12px;background:#f6dfe9}
+.dice-pairs i{font-style:normal}
+.dice-pairs b{min-width:2.1em;text-align:center;white-space:nowrap}
+.dice-pairs .dice-face{width:34px;height:34px}
+.dice-pairs .is-asking{background:#fff;box-shadow:0 0 0 3px #ffd23f}
+.dice-pairs .is-wrong{background:#fff;box-shadow:0 0 0 3px #d9cfd2}
+@keyframes dice-count{from{opacity:0}to{opacity:1}}
+@keyframes dice-pop{50%{transform:scale(1.25)}}
+@keyframes dice-shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+@media (prefers-reduced-motion:no-preference){
+  .dice-total.is-found{animation:dice-pop .45s}
+  .dice-pairs .is-wrong,.dice-number.is-tried{animation:dice-shake .18s 2}
+}
+@media (prefers-reduced-motion:reduce){.dice-count{animation:none}}
 .dice-more{margin:.6rem 0 0;text-align:center;line-height:1.7}
 /* Young readers: break Japanese lines only at the spaces between words. */
-.dice-say,.dice-more,.dice-go,.dice-game-top h2{word-break:keep-all;overflow-wrap:anywhere;text-wrap:balance}
+.dice-say,.dice-more,.dice-go{word-break:keep-all;overflow-wrap:anywhere;text-wrap:balance}
 
 /* Paper boxes to print (box.html). */
 .box-hello{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(1rem,3vw,2rem);align-items:center;margin:1.2rem 0 1rem}

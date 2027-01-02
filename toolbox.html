@@ -23,7 +23,7 @@
   <meta name="twitter:image:alt" content="ペントの どうぐばこ / Pento Toolbox. Two smiling dice with a rose, surrounded by a soroban, a pencil, scissors and other tools.">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700;900&display=swap">
   <link rel="stylesheet" href="css/style.css?v=2">
-  <link rel="stylesheet" href="css/props.css?v=5">
+  <link rel="stylesheet" href="css/props.css?v=6">
   <link rel="stylesheet" href="css/i18n.css?v=2">
   <link rel="stylesheet" href="css/menu.css?v=2">
   <script src="js/i18n.js"></script>
@@ -56,13 +56,14 @@
         </section>
         <p class="dice-invite" id="dice-invite" hidden><button type="button" class="dice-go" id="dice-play"></button></p>
         <p class="dice-invite" id="box-invite" hidden><a class="dice-go" id="box-go" href="box.html"></a></p>
-        <section class="dice-game" id="dice-game" aria-labelledby="dice-title" hidden>
-          <div class="dice-game-top"><h2 id="dice-title"></h2><button type="button" id="dice-close"></button></div>
-          <p class="dice-speaker" id="dice-speaker"></p>
-          <p class="dice-say" id="dice-say" aria-live="polite" aria-atomic="true"></p>
+        <section class="dice-game" id="dice-game" hidden>
+          <div class="dice-game-top"><p class="dice-speaker" id="dice-speaker"></p><button type="button" id="dice-close"></button></div>
+          <h2 class="dice-say" id="dice-say" aria-live="polite" aria-atomic="true"></h2>
+          <p class="dice-hint" id="dice-hint" aria-live="polite"></p>
           <div class="stage dice-stage" id="dice-stage" role="img"></div>
+          <div class="stage dice-stage dice-sums" id="dice-sums" role="img" hidden></div>
+          <ul class="dice-pairs" id="dice-pairs" aria-hidden="true"></ul>
           <div class="dice-keys" id="dice-keys" role="group" aria-labelledby="dice-say" tabindex="-1"></div>
-          <ul class="dice-pairs" id="dice-pairs"></ul>
           <p class="dice-more" id="dice-more" hidden></p>
         </section>
       </section>
@@ -76,7 +77,7 @@
   </main>
   <script>Pento.init();</script>
   <script type="module">
-    import('./js/toolbox.js?v=6').catch(error => {
+    import('./js/toolbox.js?v=7').catch(error => {
       console.error(error);
       Pento.set(document.getElementById('tool-status'), 'Could not start the toolbox. Check your internet connection.', 'どうぐばこをひらけませんでした。ネットにつながっているか、たしかめてね。');
     });
