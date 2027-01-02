@@ -91,6 +91,10 @@ body{margin:0;background-image:linear-gradient(#dbe3f499 1px,transparent 1px),li
 .town-feature:focus-visible{outline:4px solid var(--coral);outline-offset:4px}
 .town-feature-art{min-width:0;overflow:hidden;border:1.5px solid var(--ink);border-radius:13px;background:#baded9}
 .town-feature-art img{display:block;width:100%;height:auto}
+/* The four apps, each on its own colour as on apps.html. */
+.apps-feature-art{display:grid;grid-template:repeat(2,minmax(0,1fr))/repeat(2,minmax(0,1fr));aspect-ratio:1200/630}
+.apps-feature-art span{display:grid;place-items:center;min-width:0;min-height:0;overflow:hidden;background:color-mix(in srgb,var(--fill) 55%,#fffdf8)}
+.apps-feature-art img{width:44%;border:1.5px solid var(--ink);border-radius:12px}
 .town-feature-text{min-width:0;padding:clamp(6px,1vw,12px) 0}
 .town-feature h3{
   margin:0 0 10px;font-family:"Shantell Sans","Zen Maru Gothic",system-ui,sans-serif;

@@ -46,3 +46,23 @@
   .site-menu li a { padding-inline:5px; }
   .site-menu ul { margin-inline:-5px; }
 }
+/* Drawing tools, at the very bottom of every page. */
+.site-tools {
+  --ink:#22356f;
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:center;
+  gap:0 6px;
+  padding:10px 16px 14px;
+  border-top:1px solid #22356f40;
+  background:#fbfaf5;
+  color:var(--ink);
+  font:500 14px/1.3 "Zen Maru Gothic","Hiragino Maru Gothic ProN",system-ui,sans-serif;
+}
+.site-tools span { margin-right:6px; }
+.site-tools a { display:inline-flex; align-items:center; min-height:44px; padding:4px 8px; border-radius:9px; color:inherit; font-weight:700; text-underline-offset:.25em; }
+.site-tools a:hover { background:#22356f14; }
+.site-tools a[aria-current="page"] { background:#ffd23f; text-decoration:none; }
+.site-tools a:focus-visible { outline:3px solid #ff6f61; outline-offset:1px; }
+@media(max-width:480px) { .site-tools span { flex:0 0 100%; margin:0; text-align:center; } }
