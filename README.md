@@ -95,6 +95,7 @@ The live site is [shonan-mlab.com/prom](https://shonan-mlab.com/prom/). **Every 
 - The `blender/` folder is never published.
 - After uploading, the workflow checks that the live homepage matches this repository.
 - It needs the `SAKURA_DEPLOY_KEY` repository secret. To publish again without a new commit, run the workflow manually from the **Actions** tab.
+- PDFs are held back for now, because publishing has failed since they were added. To bring them back, remove `':!*.pdf'` from the deploy workflow and set `pdfsReady` to `true` in `js/box.js`.
 
 All internal links and runtime asset paths are relative, so the site also works from another folder or host. The social preview tags in each page are the exception: they use the full shonan-mlab.com address.
 
