@@ -1,0 +1,94 @@
+{
+  "site": {
+    "title_j": "ペントミノ パズル シリーズ",
+    "title_e": "Pentomino Puzzle Series",
+    "subtitle_j": "アプリアイコンをタップすると、お使いの端末のストアが開きます。",
+    "subtitle_e": "Tap an app icon to open the store for your device.",
+    "pc_subtitle_j": "スマートフォン・タブレットでQRコードを読み取るか、アプリを選択してください。",
+    "pc_subtitle_e": "Scan the QR code with your phone or tablet, or select an app below.",
+    "footer_j": "© Shonan M-Lab",
+    "footer_e": "© Shonan M-Lab",
+    "fire_free_j": "Amazon Fire タブレット版は、4本とも無料です。",
+    "fire_free_e": "The Amazon Fire tablet versions of all four apps are free."
+  },
+  "apps": [
+    {
+      "name_j": "ペントミノ 6X10",
+      "name_e": "Pentomino 6X10",
+      "icon": "data/app-images/Panel_6X10.png",
+      "ios": "https://apps.apple.com/app/id6805550780",
+      "fire_j": "https://www.amazon.co.jp/dp/B0HRLB93CJ",
+      "fire_e": "https://www.amazon.com/dp/B0HRLB93CJ",
+      "android": "https://play.google.com/store/apps/details?id=com.shonanmlab.pentomino6x10",
+      "pcFallback": "https://shonan-mlab.com/info",
+      "color": "#F0B6DF",
+      "fact_j": "6 × 10 の箱に、2,339通りの解",
+      "fact_e": "2,339 ways to fill a 6 × 10 box"
+    },
+    {
+      "name_j": "ペントミノ 5X12 & 4X15",
+      "name_e": "Pentomino 5X12 & 4X15",
+      "icon": "data/app-images/Panel_5X12.png",
+      "ios": "https://apps.apple.com/app/id6840878949",
+      "fire_j": "https://www.amazon.co.jp/dp/B0HRS791HT",
+      "fire_e": "https://www.amazon.com/dp/B0HRS791HT",
+      "android": "https://play.google.com/store/apps/details?id=com.shonanmlab.pentomino5x12m",
+      "pcFallback": "https://shonan-mlab.com/info",
+      "color": "#85D7EF",
+      "fact_j": "5 × 12 に1,010通り、4 × 15 に368通りの解",
+      "fact_e": "1,010 ways to fill 5 × 12, and 368 for 4 × 15"
+    },
+    {
+      "name_j": "立体ペントミノ 4X5X3",
+      "name_e": "3D Pentomino 4X5X3",
+      "icon": "data/app-images/Panel_4X5X3.png",
+      "ios": "https://apps.apple.com/app/id6820561533",
+      "fire_j": "https://www.amazon.co.jp/dp/B0HKK22BQX",
+      "fire_e": "https://www.amazon.com/dp/B0HKK22BQX",
+      "android": "https://play.google.com/store/apps/details?id=com.shonanmlab.pentomino4x5x3",
+      "pcFallback": "https://shonan-mlab.com/info",
+      "color": "#FEE1A7",
+      "fact_j": "4 × 5 × 3 の箱に、3,940通りの解",
+      "fact_e": "3,940 ways to fill a 4 × 5 × 3 box"
+    },
+    {
+      "name_j": "立体ペントミノ 5X6X2, テトラキューブ 4X4X2",
+      "name_e": "3D Pentomino 5X6X2, Tetracube 4x4x2",
+      "icon": "data/app-images/Panel_5X6X2.png",
+      "ios": "https://apps.apple.com/app/id6840879710",
+      "fire_j": "https://www.amazon.co.jp/dp/B0HG4T77MH",
+      "fire_e": "https://www.amazon.com/dp/B0HG4T77MH",
+      "android": "https://play.google.com/store/apps/details?id=com.shonanmlab.pentomino5x6x2m",
+      "pcFallback": "https://shonan-mlab.com/info",
+      "color": "#D2E3AD",
+      "fact_j": "5 × 6 × 2 の箱に、264通りの解",
+      "fact_e": "264 ways to fill a 5 × 6 × 2 box"
+    }
+  ],
+  "sale": {
+    "_note": "日時は日本時間。end は終了日の翌日 0 時。show_from から告知を出し、android.end を過ぎると自動で消える。bundle_j/e を空にするとバンドルの行は出ない。",
+    "show_from": "2026-12-10T00:00:00+09:00",
+    "ios": {
+      "start": "2026-12-21T00:00:00+09:00",
+      "end": "2027-01-09T00:00:00+09:00",
+      "dates_j": "App Store：2026年12月21日〜2027年1月8日",
+      "dates_e": "App Store: Dec 21, 2026 – Jan 8, 2027"
+    },
+    "android": {
+      "start": "2026-12-26T00:00:00+09:00",
+      "end": "2027-01-09T00:00:00+09:00",
+      "dates_j": "Google Play：2026年12月26日〜2027年1月8日",
+      "dates_e": "Google Play: Dec 26, 2026 – Jan 8, 2027"
+    },
+    "title_j": "年末年始セール",
+    "title_e": "Holiday Sale",
+    "soon_j": "予告",
+    "soon_e": "Coming soon",
+    "now_j": "開催中",
+    "now_e": "Now on",
+    "price_j": "1本 ¥480 → ¥100",
+    "price_e": "About 80% off every app (¥480 → ¥100 in Japan)",
+    "bundle_j": "App Store では 4本セット（バンドル）も ¥200",
+    "bundle_e": "On the App Store, the 4-app bundle is ¥200 (or local equivalent)"
+  }
+}

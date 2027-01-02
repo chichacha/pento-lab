@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pentomino Puzzle Series | Pento Lab</title>
+  <meta name="description" content="どの問題にも必ず解があるペントミノの問題集アプリ 4本。途中で止めても保存。iPhone / iPad・Android・Amazon Fire（Fire 版は無料）。">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://shonan-mlab.com/prom/apps.html">
+  <meta property="og:site_name" content="Pento Lab">
+  <meta property="og:title" content="ペントミノ パズル シリーズ | Pentomino Puzzle Series">
+  <meta property="og:description" content="どの問題にも必ず解がある問題集。途中で止めても保存。iPhone / iPad・Android・Amazon Fire（Fire 版は無料）。 / Four puzzle apps. Every puzzle has a solution.">
+  <meta property="og:image" content="https://shonan-mlab.com/prom/images/og-apps.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="ペントミノ パズル シリーズ / Pentomino Puzzle Series. A half-finished puzzle board with smiling pieces.">
+  <meta property="og:locale" content="ja_JP">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Shantell+Sans:wght@500;700&family=Zen+Maru+Gothic:wght@500;700;900&display=swap">
+  <link rel="stylesheet" href="css/studio.css?v=4">
+  <link rel="stylesheet" href="css/i18n.css?v=2">
+  <link rel="stylesheet" href="css/menu.css">
+  <link rel="stylesheet" href="css/apps.css">
+  <script>
+    // Keep ?lang=ja / ?lang=en working, and the language people chose on the old page.
+    try {
+      const asked = new URLSearchParams(location.search).get('lang');
+      const old = localStorage.getItem('pentomino_link_lang');
+      if (/^(ja|en)$/.test(asked)) localStorage.setItem('pento-lab-language', asked);
+      else if (old && !localStorage.getItem('pento-lab-language')) localStorage.setItem('pento-lab-language', old);
+    } catch { /* No storage: follow the browser's language. */ }
+  </script>
+  <script src="js/i18n.js?v=3"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
+</head>
+<body>
+<script src="js/menu.js"></script>
+  <main class="studio app-page">
+    <section class="hero app-hero">
+      <div class="hero-text">
+        <p class="subtitle" data-en="Every puzzle has a solution." data-ja="どの問題にも、必ず解があります。"></p>
+        <h1 id="page-title" data-en="Pentomino Puzzle Series" data-ja="ペントミノ パズル シリーズ"></h1>
+        <div class="hero-story">
+          <p data-en="Twelve pieces, one box, and four apps full of puzzles. Stop whenever you like: your progress is saved." data-ja="12個のピースを、箱にぴったり詰めるパズルです。アプリは4本。途中で止めても、ちゃんと保存されます。"></p>
+        </div>
+        <div class="scan" id="scan" hidden>
+          <div class="scan-code" id="qr"></div>
+          <p data-en="Scan to open this page on your phone or tablet, or choose a store below." data-ja="スマートフォンやタブレットで読み取るか、下からストアを選んでください。"></p>
+        </div>
+        <p class="device-tip" id="device-tip" hidden></p>
+      </div>
+      <div class="hero-shapes" aria-hidden="true">
+        <svg viewBox="0 0 520 460" aria-hidden="true" focusable="false">
+          <text x="50" y="42">1685</text><text x="470" y="42" text-anchor="end">Level 8</text>
+          <rect class="board" x="50" y="58" width="420" height="252" rx="6"/><g class="grid"><path d="M92 58v252"/><path d="M134 58v252"/><path d="M176 58v252"/><path d="M218 58v252"/><path d="M260 58v252"/><path d="M302 58v252"/><path d="M344 58v252"/><path d="M386 58v252"/><path d="M428 58v252"/><path d="M50 100h420"/><path d="M50 142h420"/><path d="M50 184h420"/><path d="M50 226h420"/><path d="M50 268h420"/></g>
+          <g transform="translate(50 58)"><g class="shade" transform="translate(3 4)"><rect x="1.5" y="1.5" width="39" height="39" rx="7"/><rect x="43.5" y="1.5" width="39" height="39" rx="7"/><rect x="85.5" y="1.5" width="39" height="39" rx="7"/><rect x="43.5" y="43.5" width="39" height="39" rx="7"/><rect x="85.5" y="43.5" width="39" height="39" rx="7"/></g><g class="tile" fill="#6BB091"><rect x="1.5" y="1.5" width="39" height="39" rx="7"/><rect x="43.5" y="1.5" width="39" height="39" rx="7"/><rect x="85.5" y="1.5" width="39" height="39" rx="7"/><rect x="43.5" y="43.5" width="39" height="39" rx="7"/><rect x="85.5" y="43.5" width="39" height="39" rx="7"/></g><g class="face"><ellipse cx="57.0" cy="18.0" rx="2.3" ry="3"/><ellipse cx="69.0" cy="18.0" rx="2.3" ry="3"/><path d="M58.0 25.0q5 6 10 0"/></g></g>
+          <g transform="translate(50 100)"><g class="shade" transform="translate(3 4)"><rect x="1.5" y="1.5" width="39" height="39" rx="7"/><rect x="1.5" y="43.5" width="39" height="39" rx="7"/><rect x="1.5" y="85.5" width="39" height="39" rx="7"/><rect x="1.5" y="127.5" width="39" height="39" rx="7"/><rect x="1.5" y="169.5" width="39" height="39" rx="7"/></g><g class="tile" fill="#FDCFAB"><rect x="1.5" y="1.5" width="39" height="39" rx="7"/><rect x="1.5" y="43.5" width="39" height="39" rx="7"/><rect x="1.5" y="85.5" width="39" height="39" rx="7"/><rect x="1.5" y="127.5" width="39" height="39" rx="7"/><rect x="1.5" y="169.5" width="39" height="39" rx="7"/></g><g class="face"><ellipse cx="15.0" cy="102.0" rx="2.3" ry="3"/><ellipse cx="27.0" cy="102.0" rx="2.3" ry="3"/><path d="M16.0 109.0q5 6 10 0"/></g></g>
+          <g transform="translate(92 142)"><g class="shade" transform="translate(3 4)"><rect x="1.5" y="1.5" width="39" height="39" rx="7"/><rect x="1.5" y="43.5" width="39" height="39" rx="7"/><rect x="1.5" y="85.5" width="39" height="39" rx="7"/><rect x="1.5" y="127.5" width="39" height="39" rx="7"/><rect x="43.5" y="85.5" width="39" height="39" rx="7"/></g><g class="tile" fill="#FFAFD0"><rect x="1.5" y="1.5" width="39" height="39" rx="7"/><rect x="1.5" y="43.5" width="39" height="39" rx="7"/><rect x="1.5" y="85.5" width="39" height="39" rx="7"/><rect x="1.5" y="127.5" width="39" height="39" rx="7"/><rect x="43.5" y="85.5" width="39" height="39" rx="7"/></g><g class="face"><ellipse cx="15.0" cy="102.0" rx="2.3" ry="3"/><ellipse cx="27.0" cy="102.0" rx="2.3" ry="3"/><path d="M16.0 109.0q5 6 10 0"/></g></g>
+          <g transform="translate(134 142)"><g class="shade" transform="translate(3 4)"><rect x="1.5" y="1.5" width="39" height="39" rx="7"/><rect x="43.5" y="1.5" width="39" height="39" rx="7"/><rect x="85.5" y="1.5" width="39" height="39" rx="7"/><rect x="1.5" y="43.5" width="39" height="39" rx="7"/><rect x="85.5" y="43.5" width="39" height="39" rx="7"/></g><g class="tile" fill="#85D7EF"><rect x="1.5" y="1.5" width="39" height="39" rx="7"/><rect x="43.5" y="1.5" width="39" height="39" rx="7"/><rect x="85.5" y="1.5" width="39" height="39" rx="7"/><rect x="1.5" y="43.5" width="39" height="39" rx="7"/><rect x="85.5" y="43.5" width="39" height="39" rx="7"/></g><g class="face"><ellipse cx="57.0" cy="18.0" rx="2.3" ry="3"/><ellipse cx="69.0" cy="18.0" rx="2.3" ry="3"/><path d="M58.0 25.0q5 6 10 0"/></g></g>
+          <g transform="translate(316 96) rotate(-14 63.0 63.0)"><g class="shade" transform="translate(3 4)"><rect x="43.5" y="1.5" width="39" height="39" rx="7"/><rect x="1.5" y="43.5" width="39" height="39" rx="7"/><rect x="43.5" y="43.5" width="39" height="39" rx="7"/><rect x="85.5" y="43.5" width="39" height="39" rx="7"/><rect x="43.5" y="85.5" width="39" height="39" rx="7"/></g><g class="tile" fill="#F0B6DF"><rect x="43.5" y="1.5" width="39" height="39" rx="7"/><rect x="1.5" y="43.5" width="39" height="39" rx="7"/><rect x="43.5" y="43.5" width="39" height="39" rx="7"/><rect x="85.5" y="43.5" width="39" height="39" rx="7"/><rect x="43.5" y="85.5" width="39" height="39" rx="7"/></g><g class="face"><ellipse cx="57.0" cy="60.0" rx="2.3" ry="3"/><ellipse cx="69.0" cy="60.0" rx="2.3" ry="3"/><path d="M58.0 67.0q5 6 10 0"/></g></g>
+          <g transform="translate(46 322) rotate(9 63.0 63.0)"><g class="shade" transform="translate(3 4)"><rect x="43.5" y="1.5" width="39" height="39" rx="7"/><rect x="1.5" y="43.5" width="39" height="39" rx="7"/><rect x="43.5" y="43.5" width="39" height="39" rx="7"/><rect x="85.5" y="43.5" width="39" height="39" rx="7"/><rect x="85.5" y="85.5" width="39" height="39" rx="7"/></g><g class="tile" fill="#FFADA6"><rect x="43.5" y="1.5" width="39" height="39" rx="7"/><rect x="1.5" y="43.5" width="39" height="39" rx="7"/><rect x="43.5" y="43.5" width="39" height="39" rx="7"/><rect x="85.5" y="43.5" width="39" height="39" rx="7"/><rect x="85.5" y="85.5" width="39" height="39" rx="7"/></g><g class="face"><ellipse cx="57.0" cy="60.0" rx="2.3" ry="3"/><ellipse cx="69.0" cy="60.0" rx="2.3" ry="3"/><path d="M58.0 67.0q5 6 10 0"/></g></g>
+          <g transform="translate(186 346) rotate(-7 84.0 42.0)"><g class="shade" transform="translate(3 4)"><rect x="1.5" y="1.5" width="39" height="39" rx="7"/><rect x="43.5" y="1.5" width="39" height="39" rx="7"/><rect x="85.5" y="1.5" width="39" height="39" rx="7"/><rect x="127.5" y="1.5" width="39" height="39" rx="7"/><rect x="127.5" y="43.5" width="39" height="39" rx="7"/></g><g class="tile" fill="#FEE1A7"><rect x="1.5" y="1.5" width="39" height="39" rx="7"/><rect x="43.5" y="1.5" width="39" height="39" rx="7"/><rect x="85.5" y="1.5" width="39" height="39" rx="7"/><rect x="127.5" y="1.5" width="39" height="39" rx="7"/><rect x="127.5" y="43.5" width="39" height="39" rx="7"/></g><g class="face"><ellipse cx="57.0" cy="18.0" rx="2.3" ry="3"/><ellipse cx="69.0" cy="18.0" rx="2.3" ry="3"/><path d="M58.0 25.0q5 6 10 0"/></g></g>
+          <g transform="translate(366 296) rotate(14 63.0 63.0)"><g class="shade" transform="translate(3 4)"><rect x="1.5" y="1.5" width="39" height="39" rx="7"/><rect x="1.5" y="43.5" width="39" height="39" rx="7"/><rect x="43.5" y="43.5" width="39" height="39" rx="7"/><rect x="43.5" y="85.5" width="39" height="39" rx="7"/><rect x="85.5" y="85.5" width="39" height="39" rx="7"/></g><g class="tile" fill="#CBBBE8"><rect x="1.5" y="1.5" width="39" height="39" rx="7"/><rect x="1.5" y="43.5" width="39" height="39" rx="7"/><rect x="43.5" y="43.5" width="39" height="39" rx="7"/><rect x="43.5" y="85.5" width="39" height="39" rx="7"/><rect x="85.5" y="85.5" width="39" height="39" rx="7"/></g><g class="face"><ellipse cx="57.0" cy="60.0" rx="2.3" ry="3"/><ellipse cx="69.0" cy="60.0" rx="2.3" ry="3"/><path d="M58.0 67.0q5 6 10 0"/></g></g>
+        </svg>
+      </div>
+    </section>
+
+    <section class="sale" id="sale" aria-labelledby="sale-title" hidden>
+      <div>
+        <h2><span id="sale-title"></span><span class="sale-tag" id="sale-tag"></span></h2>
+        <p class="sale-price" id="sale-price"></p>
+      </div>
+      <ul class="sale-dates" id="sale-dates"></ul>
+    </section>
+
+    <section class="collection" aria-labelledby="apps-title">
+      <div class="apps-heading"><h2 id="apps-title" data-en="Choose a box to fill" data-ja="どの箱に詰める？"></h2><p id="fire-note" hidden></p></div>
+      <div class="apps" id="apps"></div>
+    </section>
+
+    <section class="collection town-collection" aria-labelledby="story-title">
+      <a class="town-feature" href="https://shonan-mlab.com/info/preface.html">
+        <div class="town-feature-art preface-art"><img src="data/app-images/preface_01.png" width="1200" height="799" alt="" loading="lazy" decoding="async"></div>
+        <div class="town-feature-text">
+          <h3 id="story-title" data-en="The story behind the puzzles" data-ja="ペントミノの話と開発秘話"></h3>
+          <p data-en="It began with pieces cut from plywood and an early 16-bit PC, which took about ten hours to find all 2,339 ways to fill a 6 × 10 box." data-ja="始まりは、合板で作ったピースと、出始めたばかりの16bitパソコン。6 × 10 の箱に収める2,339通りの解を、10時間ほどかけて見つけました。"></p>
+          <span class="town-feature-cta" data-en="Read the story (Japanese) →" data-ja="読んでみる →"></span>
+        </div>
+      </a>
+    </section>
+
+    <section class="collection" aria-labelledby="lab-title">
+      <h2 id="lab-title" data-en="Play with the pieces in Pento Lab" data-ja="Pento Labで、ピースとあそぼう"></h2>
+      <div class="cards">
+        <a class="experience" href="models.html">
+          <div class="art"><img src="data/home-images/twelve.webp" width="400" height="400" alt="" loading="lazy" decoding="async"></div>
+          <div class="experience-text"><h3 data-en="Meet the twelve" data-ja="12人の仲間たち"></h3><p data-en="The same twelve pieces, with names, faces and personalities." data-ja="アプリと同じ12個のピースに、名前と顔と性格をつけました。"></p></div><span class="open" aria-hidden="true">↗</span>
+        </a>
+        <a class="experience" href="puzzle.html">
+          <div class="art"><img src="data/home-images/puzzle.webp" width="400" height="400" alt="" loading="lazy" decoding="async"></div>
+          <div class="experience-text"><h3 data-en="Hint Gallery" data-ja="ヒントギャラリー"></h3><p data-en="Six pieces in, six to go. Try a 6 × 10 puzzle right in your browser." data-ja="残りは6ピース。6 × 10 のパズルを、ブラウザーでためしてみよう。"></p></div><span class="open" aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </section>
+
+    <footer class="app-footer"><p id="footer-text"></p></footer>
+  </main>
+<script>
+(() => {
+  'use strict';
+  const $ = (id) => document.getElementById(id);
+  const params = new URLSearchParams(location.search);
+
+  // Fire tablets also say Android, so Fire has to be checked first. ?device=ios|fire|android|pc tests each one.
+  function findDevice() {
+    const asked = params.get('device');
+    if (['ios', 'fire', 'android', 'pc'].includes(asked)) return asked;
+    const ua = navigator.userAgent;
+    if (/iPhone|iPad|iPod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) return 'ios';
+    if (/Silk|KF[A-Z]{2,4}/i.test(ua)) return 'fire';
+    return /Android/i.test(ua) ? 'android' : 'pc';
+  }
+  const device = findDevice();
+  const safe = (url) => /^https?:/i.test(url || '') ? url : '';
+  const make = (tag, className, en, ja) => {
+    const el = document.createElement(tag);
+    if (className) el.className = className;
+    if (en !== undefined) Pento.set(el, en, ja);
+    return el;
+  };
+
+  const storeNames = {
+    ios: ['App Store', 'App Store', 'Open in App Store', 'App Store で見る'],
+    android: ['Google Play', 'Google Play', 'Open in Google Play', 'Google Play で見る'],
+    fire: ['Amazon Fire', 'Amazon Fire', 'Get it free on Amazon', 'Amazon で見る（無料）']
+  };
+
+  function storeLink(app, store, main) {
+    const en = safe(store === 'fire' ? app.fire_e || app.fire_j : app[store]);
+    const ja = safe(store === 'fire' ? app.fire_j || app.fire_e : app[store]);
+    if (!en) return null;
+    const names = storeNames[store];
+    const a = make('a', main ? 'store store-main' : 'store');
+    a.target = '_blank';
+    a.rel = 'noopener';
+    // Taps are counted by store and app, in one language. See the end of js/menu.js.
+    a.dataset.goatcounterClick = a.dataset.goatcounterTitle = `${names[0]}: ${app.name_e}`;
+    Pento.set(a, en, ja, 'href');
+    a.append(make('span', '', names[main ? 2 : 0], names[main ? 3 : 1]));
+    if (!main && store === 'fire') a.append(make('b', '', 'Free', '無料'));
+    Pento.set(a, `${app.name_e}: ${names[main ? 2 : 0]}`, `${app.name_j}：${names[main ? 3 : 1]}`, 'aria-label');
+    return a;
+  }
+
+  function showApps(apps) {
+    for (const app of apps) {
+      const card = make('article', 'app');
+      card.style.setProperty('--fill', app.color || '#FDCFAB');
+      const art = make('div', 'app-art');
+      const img = make('img');
+      img.src = app.icon;
+      img.width = img.height = 512;
+      img.alt = '';
+      art.append(img);
+      const body = make('div', 'app-body');
+      body.append(make('h3', '', app.name_e, app.name_j));
+      if (app.fact_e) body.append(make('p', 'app-fact', app.fact_e, app.fact_j));
+      const stores = make('div', 'stores');
+      for (const store of device === 'pc' ? ['ios', 'android', 'fire'] : [device]) {
+        const link = storeLink(app, store, device !== 'pc');
+        if (link) stores.append(link);
+      }
+      body.append(stores);
+      card.append(art, body);
+      $('apps').append(card);
+    }
+  }
+
+  // Same rules as the current page: dates come from apps.json, and ?date=2026-12-22 tests a day.
+  function showSale(sale) {
+    if (!sale || device === 'fire') return;
+    const now = params.get('date') ? new Date(params.get('date') + 'T12:00:00+09:00') : new Date();
+    const stores = (device === 'pc' ? [sale.ios, sale.android] : [sale[device]]).filter((s) => s && now < new Date(s.end));
+    if (!stores.length || now < new Date(sale.show_from)) return;
+    const tag = stores.some((s) => now >= new Date(s.start)) ? 'now' : 'soon';
+    Pento.set($('sale-title'), sale.title_e, sale.title_j);
+    Pento.set($('sale-tag'), sale[tag + '_e'], sale[tag + '_j']);
+    Pento.set($('sale-price'), sale.price_e, sale.price_j);
+    for (const s of stores) $('sale-dates').append(make('li', '', s.dates_e, s.dates_j));
+    if (stores.includes(sale.ios) && sale.bundle_e) $('sale-dates').append(make('li', '', sale.bundle_e, sale.bundle_j));
+    $('sale').hidden = false;
+  }
+
+  function showWayIn() {
+    if (device !== 'pc') {
+      Pento.set($('device-tip'), 'Tap an app to open the store for your device.', 'アプリをタップすると、お使いの端末のストアが開きます。');
+      $('device-tip').hidden = false;
+      return;
+    }
+    if (typeof QRCode === 'undefined') return;
+    new QRCode($('qr'), {text: 'https://shonan-mlab.com/prom/apps.html', width: 208, height: 208, colorDark: '#22356f', colorLight: '#ffffff', correctLevel: QRCode.CorrectLevel.M});
+    $('scan').hidden = false;
+  }
+
+  Pento.init();
+  for (const el of document.querySelectorAll('[data-ja]')) Pento.set(el, el.dataset.en, el.dataset.ja);
+
+  // Dad's /info/apps.json stays the one place to change apps, links and sales.
+  // data/apps.json adds this page's colours and facts, and stands in when his file can't be read (e.g. locally).
+  async function loadApps() {
+    const read = async (url) => {
+      const response = await fetch(url, {cache: 'no-cache'});
+      if (!response.ok) throw new Error(url + ' ' + response.status);
+      return response.json();
+    };
+    const ours = await read('data/apps.json');
+    try {
+      const live = await read('/info/apps.json');
+      const apps = live.apps.map((app) => {
+        const known = ours.apps.find((a) => a.ios === app.ios);
+        return known ? {...app, icon: known.icon, color: known.color, fact_e: known.fact_e, fact_j: known.fact_j}
+          : {...app, icon: '/info/' + app.icon};
+      });
+      return {site: {...ours.site, ...live.site}, apps, sale: live.sale};
+    } catch { return ours; }
+  }
+
+  addEventListener('DOMContentLoaded', async () => {
+    const {site, apps, sale} = await loadApps();
+    Pento.set(document.querySelector('title'), site.title_e + ' | Pento Lab', site.title_j + ' | Pento Lab');
+    Pento.set($('page-title'), site.title_e, site.title_j);
+    Pento.set($('footer-text'), site.footer_e, site.footer_j);
+    showWayIn();
+    showSale(sale);
+    showApps(apps);
+    window.goatcounter?.bind_events?.(); // If it loaded before the buttons did.
+    if (device === 'pc' || device === 'fire') {
+      Pento.set($('fire-note'), site.fire_free_e, site.fire_free_j);
+      $('fire-note').hidden = false;
+    }
+  });
+})();
+</script>
+</body>
+</html>
