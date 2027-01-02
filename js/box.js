@@ -5,19 +5,6 @@ for (const el of document.querySelectorAll('[data-ja]')) Pento.set(el, el.textCo
 Pento.set($('box-poster'), 'Little Reach pops out of a box, next to Mike the die', 'はこから とびだす のびのびちゃんと、サイコロの マイク', 'alt');
 Pento.set($('box-stage'), 'Scissors and glue', 'はさみと のり', 'aria-label');
 
-// The PDFs are not on the live site yet: the server has to accept them first. Then set this to true
-// and take ':!*.pdf' out of .github/workflows/deploy.yml. Until then each page can be printed on its own.
-const pdfsReady = false;
-if (!pdfsReady) {
-  document.querySelector('.box-paper').remove();
-  for (const buttons of document.querySelectorAll('.box-downloads')) {
-    const soon = document.createElement('p');
-    Pento.set(soon, 'The PDF is coming soon. For now, you can print one page at a time, further down.',
-      'PDFは もうすぐ！ いまは、したの ほうから 1ページずつ いんさつできるよ。');
-    buttons.replaceWith(soon);
-  }
-}
-
 // A4 almost everywhere, US Letter in North America.
 function choosePaper(paper) {
   for (const link of document.querySelectorAll('[data-kit]')) {
